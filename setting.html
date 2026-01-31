@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Settings - LMS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #4f46e5;
+      --primary-light: #e0e7ff;
+      --secondary-color: #6b7280;
+      --success-color: #10b981;
+      --danger-color: #ef4444;
+      --warning-color: #f59e0b;
+      --bg-color: #f9fafb;
+      --card-color: #ffffff;
+      --border-color: #e5e7eb;
+      --text-primary: #111827;
+      --text-secondary: #6b7280;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header h1 {
+      font-size: 28px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header h1 i {
+      color: var(--primary-color);
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      background-color: var(--card-color);
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-weight: bold;
+    }
+
+    /* Layout */
+    .settings-container {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 30px;
+    }
+
+    /* Sidebar Navigation */
+    .settings-nav {
+      background-color: var(--card-color);
+      border-radius: 12px;
+      padding: 20px 0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      height: fit-content;
+    }
+
+    .settings-nav ul {
+      list-style: none;
+    }
+
+    .settings-nav li {
+      margin-bottom: 5px;
+    }
+
+    .settings-nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: all 0.2s;
+      border-left: 3px solid transparent;
+    }
+
+    .settings-nav a:hover {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+    }
+
+    .settings-nav a.active {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+      border-left-color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    .settings-nav i {
+      width: 20px;
+      text-align: center;
+    }
+
+    /* Main Content */
+    .settings-content {
+      background-color: var(--card-color);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .settings-section {
+      display: none;
+    }
+
+    .settings-section.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-header {
+      margin-bottom: 30px;
+    }
+
+    .section-header h2 {
+      font-size: 22px;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    /* Form Elements */
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .form-hint {
+      display: block;
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    .checkbox-group,
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .checkbox-item,
+    .radio-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .checkbox-item input,
+    .radio-item input {
+      width: auto;
+    }
+
+    /* Profile Picture */
+    .profile-picture-container {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .profile-picture {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background-color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: var(--primary-color);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .profile-picture img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-picture-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 30px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 34px;
+    }
+
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked+.toggle-slider {
+      background-color: var(--primary-color);
+    }
+
+    input:checked+.toggle-slider:before {
+      transform: translateX(30px);
+    }
+
+    /* Notifications */
+    .notification-category {
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .notification-category h3 {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .notification-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+    }
+
+    .notification-info {
+      flex: 1;
+    }
+
+    .notification-info h4 {
+      margin-bottom: 5px;
+      font-size: 16px;
+    }
+
+    .notification-info p {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #4338ca;
+    }
+
+    .btn-secondary {
+      background-color: #f3f4f6;
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: #e5e7eb;
+    }
+
+    .btn-danger {
+      background-color: var(--danger-color);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background-color: #dc2626;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      background-color: #f9fafb;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Security */
+    .security-session {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .session-info h4 {
+      margin-bottom: 5px;
+    }
+
+    .session-info p {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .current-session {
+      border-color: var(--primary-color);
+      background-color: var(--primary-light);
+    }
+
+    /* Danger Zone */
+    .danger-zone {
+      border: 1px solid var(--danger-color);
+      border-radius: 8px;
+      padding: 25px;
+      margin-top: 40px;
+      background-color: rgba(239, 68, 68, 0.05);
+    }
+
+    .danger-zone h3 {
+      color: var(--danger-color);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .danger-zone p {
+      margin-bottom: 20px;
+      color: var(--text-secondary);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .settings-container {
+        grid-template-columns: 1fr;
+      }
+
+      .settings-nav {
+        display: flex;
+        overflow-x: auto;
+        padding: 0;
+      }
+
+      .settings-nav ul {
+        display: flex;
+        width: 100%;
+      }
+
+      .settings-nav li {
+        flex: 1;
+        margin-bottom: 0;
+      }
+
+      .settings-nav a {
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        flex-direction: column;
+        gap: 8px;
+        padding: 15px 10px;
+        font-size: 14px;
+        text-align: center;
+      }
+
+      .settings-nav a.active {
+        border-left-color: transparent;
+        border-bottom-color: var(--primary-color);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-picture-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+
+      .security-session {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1><i class="fas fa-user-cog"></i> Student Settings</h1>
+      <div class="user-profile">
+        <div class="user-avatar">JS</div>
+        <div>
+          <div class="user-name">Jane Smith</div>
+          <div class="user-role">Student</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-container">
+      <!-- Navigation Sidebar -->
+      <nav class="settings-nav">
+        <ul>
+          <li><a href="#profile" class="active" data-section="profile"><i class="fas fa-user"></i> Profile</a></li>
+          <li><a href="#account" data-section="account"><i class="fas fa-cog"></i> Account</a></li>
+          <li><a href="#notifications" data-section="notifications"><i class="fas fa-bell"></i> Notifications</a></li>
+          <li><a href="#privacy" data-section="privacy"><i class="fas fa-shield-alt"></i> Privacy & Security</a></li>
+          <li><a href="#preferences" data-section="preferences"><i class="fas fa-sliders-h"></i> Preferences</a></li>
+          <li><a href="#accessibility" data-section="accessibility"><i class="fas fa-universal-access"></i>
+              Accessibility</a></li>
+        </ul>
+      </nav>
+
+      <!-- Main Content Area -->
+      <main class="settings-content">
+        <!-- Profile Section -->
+        <section id="profile" class="settings-section active">
+          <div class="section-header">
+            <h2>Profile Information</h2>
+            <p>Update your personal information and profile picture</p>
+          </div>
+
+          <div class="form-group">
+            <div class="profile-picture-container">
+              <div class="profile-picture">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="profile-picture-actions">
+                <button class="btn btn-secondary"><i class="fas fa-upload"></i> Upload New Photo</button>
+                <button class="btn btn-outline"><i class="fas fa-trash"></i> Remove Photo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-row">
+              <div>
+                <label for="first-name">First Name</label>
+                <input type="text" id="first-name" value="Jane">
+              </div>
+              <div>
+                <label for="last-name">Last Name</label>
+                <input type="text" id="last-name" value="Smith">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" value="jane.smith@student.edu">
+            <span class="form-hint">This email will be used for course communications</span>
+          </div>
+
+          <div class="form-group">
+            <label for="bio">Bio</label>
+            <textarea id="bio" rows="4"
+              placeholder="Tell us about yourself...">Computer Science student with interest in AI and web development. Currently in my third year.</textarea>
+          </div>
+
+          <div class="button-group">
+            <button class="btn btn-primary">Save Changes</button>
+            <button class="btn btn-secondary">Cancel</button>
+          </div>
+        </section>
+
+        <!-- Account Section -->
+        <section id="account" class="settings-section">
+          <div class="section-header">
+            <h2>Account Settings</h2>
+            <p>Manage your account preferences and login details</p>
+          </div>
+
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" value="janesmith2023">
+            <span class="form-hint">This is your unique identifier in the LMS</span>
+          </div>
+
+          <div class="form-group">
+            <label for="timezone">Timezone</label>
+            <select id="timezone">
+              <option>(UTC-05:00) Eastern Time</option>
+              <option>(UTC-06:00) Central Time</option>
+              <option>(UTC-07:00) Mountain Time</option>
+              <option selected>(UTC-08:00) Pacific Time</option>
+              <option>(UTC-09:00) Alaska Time</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="language">Language</label>
+            <select id="language">
+              <option selected>English (US)</option>
+              <option>English (UK)</option>
+              <option>Español</option>
+              <option>Français</option>
+              <option>Deutsch</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <h3>Connected Accounts</h3>
+            <div class="checkbox-group">
+              <div class="checkbox-item">
+                <input type="checkbox" id="connect-google" checked>
+                <label for="connect-google">Google Account (jane.smith@gmail.com)</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="connect-microsoft">
+                <label for="connect-microsoft">Microsoft Account</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="connect-github">
+                <label for="connect-github">GitHub Account</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="button-group">
+            <button class="btn btn-primary">Update Account</button>
+          </div>
+        </section>
+
+        <!-- Notifications Section -->
+        <section id="notifications" class="settings-section">
+          <div class="section-header">
+            <h2>Notification Preferences</h2>
+            <p>Control how and when you receive notifications</p>
+          </div>
+
+          <div class="notification-category">
+            <h3>Course Notifications</h3>
+            <div class="notification-item">
+              <div class="notification-info">
+                <h4>New announcements</h4>
+                <p>Get notified when instructors post new announcements</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="notification-item">
+              <div class="notification-info">
+                <h4>Assignment deadlines</h4>
+                <p>Reminders before assignment due dates</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="notification-item">
+              <div class="notification-info">
+                <h4>Grade updates</h4>
+                <p>When instructors publish new grades or feedback</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="notification-category">
+            <h3>Communication</h3>
+            <div class="notification-item">
+              <div class="notification-info">
+                <h4>Direct messages</h4>
+                <p>When peers or instructors send you direct messages</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="notification-item">
+              <div class="notification-info">
+                <h4>Discussion replies</h4>
+                <p>When someone replies to your forum posts</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <h3>Notification Methods</h3>
+            <div class="checkbox-group">
+              <div class="checkbox-item">
+                <input type="checkbox" id="notify-email" checked>
+                <label for="notify-email">Email notifications</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="notify-push" checked>
+                <label for="notify-push">Push notifications</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="notify-sms">
+                <label for="notify-sms">SMS alerts</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="button-group">
+            <button class="btn btn-primary">Save Preferences</button>
+          </div>
+        </section>
+
+        <!-- Privacy & Security Section -->
+        <section id="privacy" class="settings-section">
+          <div class="section-header">
+            <h2>Privacy & Security</h2>
+            <p>Manage your privacy settings and secure your account</p>
+          </div>
+
+          <div class="form-group">
+            <h3>Profile Visibility</h3>
+            <div class="radio-group">
+              <div class="radio-item">
+                <input type="radio" id="visibility-public" name="visibility">
+                <label for="visibility-public">Public - Anyone can see your profile</label>
+              </div>
+              <div class="radio-item">
+                <input type="radio" id="visibility-classmates" name="visibility" checked>
+                <label for="visibility-classmates">Classmates only - Only enrolled students can see your profile</label>
+              </div>
+              <div class="radio-item">
+                <input type="radio" id="visibility-private" name="visibility">
+                <label for="visibility-private">Private - Only you and instructors can see your profile</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <h3>Active Sessions</h3>
+            <p>Manage devices that are logged into your account</p>
+
+            <div class="security-session current-session">
+              <div class="session-info">
+                <h4>Current Session</h4>
+                <p><i class="fas fa-desktop"></i> Chrome on Windows • San Francisco, CA</p>
+                <p>Last active: Just now</p>
+              </div>
+              <button class="btn btn-outline" disabled>Current</button>
+            </div>
+
+            <div class="security-session">
+              <div class="session-info">
+                <h4>Mobile Device</h4>
+                <p><i class="fas fa-mobile-alt"></i> Safari on iPhone • San Jose, CA</p>
+                <p>Last active: 2 hours ago</p>
+              </div>
+              <button class="btn btn-secondary">Revoke</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <h3>Change Password</h3>
+            <div class="form-row">
+              <div>
+                <label for="current-password">Current Password</label>
+                <input type="password" id="current-password">
+              </div>
+              <div>
+                <label for="new-password">New Password</label>
+                <input type="password" id="new-password">
+              </div>
+            </div>
+            <button class="btn btn-secondary" style="margin-top: 15px;">Change Password</button>
+          </div>
+
+          <div class="danger-zone">
+            <h3><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3>
+            <p>Once you delete your account, there is no going back. Please be certain.</p>
+            <button class="btn btn-danger">Delete My Account</button>
+          </div>
+        </section>
+
+        <!-- Preferences Section -->
+        <section id="preferences" class="settings-section">
+          <div class="section-header">
+            <h2>Learning Preferences</h2>
+            <p>Customize your learning experience</p>
+          </div>
+
+          <div class="form-group">
+            <h3>Default View</h3>
+            <div class="radio-group">
+              <div class="radio-item">
+                <input type="radio" id="view-card" name="default-view" checked>
+                <label for="view-card">Card view - See courses as cards</label>
+              </div>
+              <div class="radio-item">
+                <input type="radio" id="view-list" name="default-view">
+                <label for="view-list">List view - See courses in a list</label>
+              </div>
+              <div class="radio-item">
+                <input type="radio" id="view-calendar" name="default-view">
+                <label for="view-calendar">Calendar view - Focus on due dates</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <h3>Content Preferences</h3>
+            <div class="checkbox-group">
+              <div class="checkbox-item">
+                <input type="checkbox" id="auto-play" checked>
+                <label for="auto-play">Auto-play video lectures</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="download-available">
+                <label for="download-available">Automatically download available course materials</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="transcripts">
+                <label for="transcripts">Show video transcripts by default</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="dark-mode">
+                <label for="dark-mode">Enable dark mode (if available)</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <h3>Weekly Digest</h3>
+            <div class="radio-group">
+              <div class="radio-item">
+                <input type="radio" id="digest-sunday" name="digest-day" checked>
+                <label for="digest-sunday">Sunday evening</label>
+              </div>
+              <div class="radio-item">
+                <input type="radio" id="digest-monday" name="digest-day">
+                <label for="digest-monday">Monday morning</label>
+              </div>
+              <div class="radio-item">
+                <input type="radio" id="digest-friday" name="digest-day">
+                <label for="digest-friday">Friday afternoon</label>
+              </div>
+              <div class="radio-item">
+                <input type="radio" id="digest-none" name="digest-day">
+                <label for="digest-none">Don't send weekly digest</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="button-group">
+            <button class="btn btn-primary">Save Preferences</button>
+          </div>
+        </section>
+
+        <!-- Accessibility Section -->
+        <section id="accessibility" class="settings-section">
+          <div class="section-header">
+            <h2>Accessibility Settings</h2>
+            <p>Adjust the LMS to meet your accessibility needs</p>
+          </div>
+
+          <div class="form-group">
+            <h3>Text Size</h3>
+            <div class="radio-group">
+              <div class="radio-item">
+                <input type="radio" id="text-small" name="text-size">
+                <label for="text-small">Small</label>
+              </div>
+              <div class="radio-item">
+                <input type="radio" id="text-medium" name="text-size" checked>
+                <label for="text-medium">Medium (Default)</label>
+              </div>
+              <div class="radio-item">
+                <input type="radio" id="text-large" name="text-size">
+                <label for="text-large">Large</label>
+              </div>
+              <div class="radio-item">
+                <input type="radio" id="text-xlarge" name="text-size">
+                <label for="text-xlarge">Extra Large</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <h3>High Contrast Mode</h3>
+            <label class="toggle-switch">
+              <input type="checkbox">
+              <span class="toggle-slider"></span>
+            </label>
+            <span class="form-hint">Increase contrast for better visibility</span>
+          </div>
+
+          <div class="form-group">
+            <h3>Animation Preferences</h3>
+            <div class="checkbox-group">
+              <div class="checkbox-item">
+                <input type="checkbox" id="reduce-motion">
+                <label for="reduce-motion">Reduce motion and animations</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="simplified-layout">
+                <label for="simplified-layout">Use simplified layout</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <h3>Keyboard Navigation</h3>
+            <label class="toggle-switch">
+              <input type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+            <span class="form-hint">Enable enhanced keyboard navigation support</span>
+          </div>
+
+          <div class="form-group">
+            <h3>Screen Reader Support</h3>
+            <div class="radio-group">
+              <div class="radio-item">
+                <input type="radio" id="reader-basic" name="reader-support" checked>
+                <label for="reader-basic">Basic support</label>
+              </div>
+              <div class="radio-item">
+                <input type="radio" id="reader-enhanced" name="reader-support">
+                <label for="reader-enhanced">Enhanced support (may affect performance)</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="button-group">
+            <button class="btn btn-primary">Apply Accessibility Settings</button>
+            <button class="btn btn-secondary">Reset to Defaults</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching functionality
+    document.querySelectorAll('.settings-nav a').forEach(link => {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        // Get target section
+        const targetSection = this.getAttribute('data-section');
+
+        // Update active nav link
+        document.querySelectorAll('.settings-nav a').forEach(navLink => {
+          navLink.classList.remove('active');
+        });
+        this.classList.add('active');
+
+        // Show target section
+        document.querySelectorAll('.settings-section').forEach(section => {
+          section.classList.remove('active');
+        });
+        document.getElementById(targetSection).classList.add('active');
+      });
+    });
+
+    // Form submission handling
+    document.querySelectorAll('.btn-primary').forEach(button => {
+      button.addEventListener('click', function () {
+        const section = this.closest('.settings-section').id;
+        const btnText = this.textContent;
+
+        // Show saving state
+        this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+        this.disabled = true;
+
+        // Simulate API call
+        setTimeout(() => {
+          this.innerHTML = '<i class="fas fa-check"></i> Saved!';
+
+          // Revert after 2 seconds
+          setTimeout(() => {
+            this.innerHTML = btnText;
+            this.disabled = false;
+          }, 2000);
+        }, 800);
+      });
+    });
+
+    // Password change simulation
+    const changePasswordBtn = document.querySelector('#privacy .btn-secondary');
+    if (changePasswordBtn && changePasswordBtn.textContent.includes('Password')) {
+      changePasswordBtn.addEventListener('click', function () {
+        const currentPass = document.getElementById('current-password').value;
+        const newPass = document.getElementById('new-password').value;
+
+        if (!currentPass || !newPass) {
+          alert('Please fill in both password fields');
+          return;
+        }
+
+        this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Changing...';
+        this.disabled = true;
+
+        setTimeout(() => {
+          this.innerHTML = '<i class="fas fa-check"></i> Password Changed!';
+          document.getElementById('current-password').value = '';
+          document.getElementById('new-password').value = '';
+
+          setTimeout(() => {
+            this.innerHTML = 'Change Password';
+            this.disabled = false;
+          }, 2000);
+        }, 1000);
+      });
+    }
+
+    // Toggle switch state changes
+    document.querySelectorAll('.toggle-switch input').forEach(toggle => {
+      toggle.addEventListener('change', function () {
+        const label = this.closest('.notification-item')?.querySelector('h4')?.textContent;
+        if (label) {
+          console.log(`${label} notifications: ${this.checked ? 'enabled' : 'disabled'}`);
+        }
+      });
+    });
+
+    // Handle profile picture upload simulation
+    const uploadBtn = document.querySelector('.profile-picture-actions .btn-secondary');
+    if (uploadBtn) {
+      uploadBtn.addEventListener('click', function () {
+        alert('In a real application, this would open a file picker to upload a new profile picture.');
+      });
+    }
+
+    // Handle delete account button
+    const deleteAccountBtn = document.querySelector('.btn-danger');
+    if (deleteAccountBtn && deleteAccountBtn.textContent.includes('Delete')) {
+      deleteAccountBtn.addEventListener('click', function () {
+        if (confirm('Are you absolutely sure you want to delete your account? This action cannot be undone.')) {
+          this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deleting...';
+          setTimeout(() => {
+            alert('Account deletion initiated. You will receive a confirmation email.');
+            this.innerHTML = 'Delete My Account';
+          }, 1500);
+        }
+      });
+    }
+
+    // Revoke session functionality
+    document.querySelectorAll('.security-session .btn-secondary').forEach(btn => {
+      if (btn.textContent === 'Revoke') {
+        btn.addEventListener('click', function () {
+          const sessionInfo = this.closest('.security-session').querySelector('h4').textContent;
+          if (confirm(`Revoke access for ${sessionInfo}?`)) {
+            this.closest('.security-session').style.opacity = '0.5';
+            this.innerHTML = '<i class="fas fa-check"></i> Revoked';
+            this.disabled = true;
+          }
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

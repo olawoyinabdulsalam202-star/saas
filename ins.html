@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instructor Dashboard - LearnHub LMS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+      --primary: #4361ee;
+      --secondary: #3a0ca3;
+      --accent: #4cc9f0;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #94a3b8;
+      --border: #e2e8f0;
+      --instructor: #8b5cf6;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--instructor), var(--secondary));
+      color: white;
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: white;
+    }
+
+    .logo i {
+      color: var(--accent);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .header-nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.3s;
+    }
+
+    .header-nav a:hover {
+      opacity: 0.9;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .badge-instructor {
+      background-color: var(--warning);
+      color: var(--dark);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 12px;
+      margin-left: 0.3rem;
+    }
+
+    /* Sidebar */
+    .container {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+    }
+
+    .instructor-profile-card {
+      background: linear-gradient(135deg, var(--instructor), var(--primary));
+      border-radius: 12px;
+      padding: 1.8rem;
+      color: white;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    .instructor-avatar-large {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      border: 3px solid white;
+    }
+
+    .instructor-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .instructor-title {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 1rem;
+    }
+
+    .instructor-stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .sidebar-nav {
+      background-color: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+      text-decoration: none;
+    }
+
+    .nav-item:hover {
+      background-color: rgba(67, 97, 238, 0.1);
+      color: var(--primary);
+    }
+
+    .nav-item.active {
+      background-color: rgba(67, 97, 238, 0.15);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-item i {
+      width: 20px;
+      text-align: center;
+    }
+
+    .create-course-btn {
+      width: 100%;
+      padding: 0.9rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+    }
+
+    .create-course-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .dashboard-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .date-range {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .date-select {
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: white;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background-color: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      transition: all 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: white;
+    }
+
+    .icon-revenue {
+      background: linear-gradient(135deg, #4ade80, #16a34a);
+    }
+
+    .icon-students {
+      background: linear-gradient(135deg, #60a5fa, #3b82f6);
+    }
+
+    .icon-courses {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    }
+
+    .icon-rating {
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    }
+
+    .stat-content h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--dark);
+    }
+
+    .stat-content p {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .stat-trend {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 0.3rem;
+    }
+
+    .trend-up {
+      color: var(--success);
+    }
+
+    .trend-down {
+      color: var(--danger);
+    }
+
+    /* Section Headers */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 2.5rem 0 1.5rem 0;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .section-title i {
+      color: var(--primary);
+    }
+
+    .view-all {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .view-all:hover {
+      text-decoration: underline;
+    }
+
+    /* Courses Grid */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .course-card {
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .course-header {
+      height: 120px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .course-header img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .course-card:hover .course-header img {
+      transform: scale(1.05);
+    }
+
+    .course-status {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background-color: var(--success);
+      color: white;
+      padding: 0.3rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .course-status.draft {
+      background-color: var(--gray);
+    }
+
+    .course-actions {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .course-action-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: white;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: var(--dark);
+    }
+
+    .course-action-btn:hover {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .course-body {
+      padding: 1.5rem;
+    }
+
+    .course-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+      color: var(--dark);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      height: 3rem;
+    }
+
+    .course-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .course-progress {
+      margin-bottom: 1rem;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background-color: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      border-radius: 3px;
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    .course-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .course-revenue {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .btn-manage {
+      background-color: rgba(67, 97, 238, 0.1);
+      color: var(--primary);
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-manage:hover {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    /* Recent Students Table */
+    .recent-students {
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    .table-header {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      padding: 1.2rem 1.5rem;
+      background-color: var(--light);
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .table-row:last-child {
+      border-bottom: none;
+    }
+
+    .table-row:hover {
+      background-color: rgba(67, 97, 238, 0.03);
+    }
+
+    .student-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .student-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    .student-name {
+      font-weight: 600;
+    }
+
+    .student-course {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .enrollment-date {
+      color: var(--gray);
+    }
+
+    .student-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .rating-stars {
+      color: var(--warning);
+    }
+
+    /* Recent Reviews */
+    .reviews-container {
+      background-color: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    .review-card {
+      display: flex;
+      gap: 1.2rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .review-card:last-child {
+      border-bottom: none;
+    }
+
+    .reviewer-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .review-content h4 {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .review-course {
+      color: var(--primary);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .review-text {
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .review-date {
+      color: var(--gray);
+      font-size: 0.8rem;
+    }
+
+    /* Performance Chart Placeholder */
+    .performance-chart {
+      background-color: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      margin-bottom: 2rem;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: var(--gray);
+    }
+
+    .performance-chart i {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      color: var(--border);
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .action-card {
+      background-color: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: all 0.3s;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--dark);
+    }
+
+    .action-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      background-color: rgba(67, 97, 238, 0.05);
+    }
+
+    .action-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.3rem;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--dark);
+      color: white;
+      padding: 3rem 2rem 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .footer-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-column h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+      color: var(--accent);
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column li {
+      margin-bottom: 0.7rem;
+    }
+
+    .footer-column a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-column a:hover {
+      color: white;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid #475569;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      display: none;
+    }
+
+    .modal {
+      background-color: white;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 600px;
+      overflow: hidden;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      padding: 1.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 2rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+      }
+
+      .courses-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      }
+
+      .table-header,
+      .table-row {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+
+      .table-header .header-rating,
+      .table-row .student-rating {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem 0;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .table-header,
+      .table-row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+
+      .student-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .container {
+        padding: 0 1rem;
+      }
+
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .modal {
+        width: 95%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <a href="home.html" class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        <span>LMS</span>
+      </a>
+
+      <div class="header-nav">
+        <a href="#">Dashboard</a>
+        <a href="#">My Courses</a>
+        <a href="#">Students</a>
+        <a href="#">Analytics</a>
+        <div class="user-profile">
+          <div class="avatar">DR</div>
+          <div>
+            <div style="display: flex; align-items: center;">
+              <span>Dr. Rebecca Moore</span>
+              <span class="badge-instructor">Instructor</span>
+            </div>
+            <div style="font-size: 0.8rem; opacity: 0.9;">Professor of Computer Science</div>
+          </div>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="instructor-profile-card">
+        <div class="instructor-avatar-large">RM</div>
+        <div class="instructor-name">Dr. Rebecca Moore</div>
+        <div class="instructor-title">Professor of Computer Science</div>
+
+        <div class="instructor-stats">
+          <div class="stat-item">
+            <div class="stat-value">4.9</div>
+            <div class="stat-label">Rating</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">8.2K</div>
+            <div class="stat-label">Students</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">12</div>
+            <div class="stat-label">Courses</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-nav">
+        <a href="#" class="nav-item active">
+          <i class="fas fa-tachometer-alt"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fas fa-book"></i>
+          <span>My Courses</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fas fa-users"></i>
+          <span>Students</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fas fa-chart-line"></i>
+          <span>Analytics</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fas fa-comments"></i>
+          <span>Reviews</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fas fa-wallet"></i>
+          <span>Earnings</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fas fa-cog"></i>
+          <span>Settings</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fas fa-question-circle"></i>
+          <span>Help & Support</span>
+        </a>
+
+        <button class="create-course-btn" onclick="openCreateCourseModal()">
+          <i class="fas fa-plus-circle"></i>
+          Create New Course
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Instructor Dashboard</h1>
+        <div class="date-range">
+          <select class="date-select">
+            <option>Last 7 days</option>
+            <option selected>Last 30 days</option>
+            <option>Last 90 days</option>
+            <option>This year</option>
+            <option>All time</option>
+          </select>
+          <button class="btn-manage" onclick="exportReport()">
+            <i class="fas fa-download"></i>
+            Export Report
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon icon-revenue">
+            <i class="fas fa-dollar-sign"></i>
+          </div>
+          <div class="stat-content">
+            <h3>$12,458</h3>
+            <p>Total Revenue</p>
+            <div class="stat-trend trend-up">
+              <i class="fas fa-arrow-up"></i> 18% from last month
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon icon-students">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <div class="stat-content">
+            <h3>8,247</h3>
+            <p>Total Students</p>
+            <div class="stat-trend trend-up">
+              <i class="fas fa-arrow-up"></i> 12% from last month
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon icon-courses">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <div class="stat-content">
+            <h3>12</h3>
+            <p>Published Courses</p>
+            <div class="stat-trend trend-up">
+              <i class="fas fa-arrow-up"></i> 2 new this month
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon icon-rating">
+            <i class="fas fa-star"></i>
+          </div>
+          <div class="stat-content">
+            <h3>4.92</h3>
+            <p>Average Rating</p>
+            <div class="stat-trend trend-up">
+              <i class="fas fa-arrow-up"></i> 0.1 from last month
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-bolt"></i>
+          Quick Actions
+        </h2>
+      </div>
+
+      <div class="quick-actions">
+        <a href="#" class="action-card">
+          <div class="action-icon">
+            <i class="fas fa-video"></i>
+          </div>
+          <div>
+            <h3>Add New Lecture</h3>
+            <p>Upload video content</p>
+          </div>
+        </a>
+
+        <a href="#" class="action-card">
+          <div class="action-icon">
+            <i class="fas fa-tasks"></i>
+          </div>
+          <div>
+            <h3>Create Assignment</h3>
+            <p>Set up student tasks</p>
+          </div>
+        </a>
+
+        <a href="#" class="action-card">
+          <div class="action-icon">
+            <i class="fas fa-comment-dots"></i>
+          </div>
+          <div>
+            <h3>Respond to Q&A</h3>
+            <p>Answer student questions</p>
+          </div>
+        </a>
+
+        <a href="#" class="action-card">
+          <div class="action-icon">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <div>
+            <h3>View Analytics</h3>
+            <p>Check course performance</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- My Courses Section -->
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-book"></i>
+          My Courses
+        </h2>
+        <a href="#" class="view-all">
+          View All Courses
+          <i class="fas fa-chevron-right"></i>
+        </a>
+      </div>
+
+      <div class="courses-grid">
+        <!-- Course 1 -->
+        <div class="course-card">
+          <div class="course-header">
+            <img
+              src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+              alt="Web Development">
+            <div class="course-status">Published</div>
+            <div class="course-actions">
+              <button class="course-action-btn" title="Edit">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="course-action-btn" title="Settings">
+                <i class="fas fa-cog"></i>
+              </button>
+            </div>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Advanced Web Development Bootcamp</h3>
+            <div class="course-meta">
+              <div class="meta-item">
+                <i class="fas fa-user-graduate"></i>
+                <span>2,458 students</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-star"></i>
+                <span>4.9 (1,247)</span>
+              </div>
+            </div>
+            <div class="course-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 85%"></div>
+              </div>
+              <div class="progress-text">
+                <span>Content Completion</span>
+                <span>85%</span>
+              </div>
+            </div>
+            <div class="course-footer">
+              <div class="course-revenue">$4,250</div>
+              <button class="btn-manage">Manage Course</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 2 -->
+        <div class="course-card">
+          <div class="course-header">
+            <img
+              src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+              alt="Data Science">
+            <div class="course-status">Published</div>
+            <div class="course-actions">
+              <button class="course-action-btn" title="Edit">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="course-action-btn" title="Settings">
+                <i class="fas fa-cog"></i>
+              </button>
+            </div>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Machine Learning Fundamentals</h3>
+            <div class="course-meta">
+              <div class="meta-item">
+                <i class="fas fa-user-graduate"></i>
+                <span>3,142 students</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-star"></i>
+                <span>4.8 (892)</span>
+              </div>
+            </div>
+            <div class="course-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 100%"></div>
+              </div>
+              <div class="progress-text">
+                <span>Content Completion</span>
+                <span>100%</span>
+              </div>
+            </div>
+            <div class="course-footer">
+              <div class="course-revenue">$5,780</div>
+              <button class="btn-manage">Manage Course</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 3 -->
+        <div class="course-card">
+          <div class="course-header">
+            <img
+              src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+              alt="React Development">
+            <div class="course-status draft">Draft</div>
+            <div class="course-actions">
+              <button class="course-action-btn" title="Edit">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="course-action-btn" title="Settings">
+                <i class="fas fa-cog"></i>
+              </button>
+            </div>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">React & Redux Masterclass</h3>
+            <div class="course-meta">
+              <div class="meta-item">
+                <i class="fas fa-user-graduate"></i>
+                <span>0 students</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-star"></i>
+                <span>No ratings</span>
+              </div>
+            </div>
+            <div class="course-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 45%"></div>
+              </div>
+              <div class="progress-text">
+                <span>Content Completion</span>
+                <span>45%</span>
+              </div>
+            </div>
+            <div class="course-footer">
+              <div class="course-revenue">$0</div>
+              <button class="btn-manage">Continue Editing</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Performance Chart -->
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-chart-line"></i>
+          Performance Overview
+        </h2>
+      </div>
+
+      <div class="performance-chart">
+        <i class="fas fa-chart-bar"></i>
+        <h3>Revenue & Enrollment Analytics</h3>
+        <p>Interactive chart would appear here with data visualization</p>
+      </div>
+
+      <!-- Recent Students -->
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-user-graduate"></i>
+          Recent Students
+        </h2>
+        <a href="#" class="view-all">
+          View All Students
+          <i class="fas fa-chevron-right"></i>
+        </a>
+      </div>
+
+      <div class="recent-students">
+        <div class="table-header">
+          <div>Student</div>
+          <div>Course</div>
+          <div>Enrollment Date</div>
+          <div class="header-rating">Progress</div>
+        </div>
+
+        <div class="table-row">
+          <div class="student-info">
+            <div class="student-avatar">MJ</div>
+            <div>
+              <div class="student-name">Michael Johnson</div>
+              <div class="student-course">Web Development</div>
+            </div>
+          </div>
+          <div>Advanced Web Development</div>
+          <div class="enrollment-date">Jun 12, 2024</div>
+          <div class="student-rating">
+            <div class="rating-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="far fa-star"></i>
+            </div>
+            <span>85%</span>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="student-info">
+            <div class="student-avatar">SP</div>
+            <div>
+              <div class="student-name">Sarah Parker</div>
+              <div class="student-course">Data Science</div>
+            </div>
+          </div>
+          <div>Machine Learning</div>
+          <div class="enrollment-date">Jun 10, 2024</div>
+          <div class="student-rating">
+            <div class="rating-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+            <span>92%</span>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="student-info">
+            <div class="student-avatar">RK</div>
+            <div>
+              <div class="student-name">Robert Kim</div>
+              <div class="student-course">Web Development</div>
+            </div>
+          </div>
+          <div>Advanced Web Development</div>
+          <div class="enrollment-date">Jun 8, 2024</div>
+          <div class="student-rating">
+            <div class="rating-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <span>100%</span>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="student-info">
+            <div class="student-avatar">ED</div>
+            <div>
+              <div class="student-name">Emily Davis</div>
+              <div class="student-course">Data Science</div>
+            </div>
+          </div>
+          <div>Machine Learning</div>
+          <div class="enrollment-date">Jun 5, 2024</div>
+          <div class="student-rating">
+            <div class="rating-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="far fa-star"></i>
+              <i class="far fa-star"></i>
+            </div>
+            <span>68%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Reviews -->
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-comment-dots"></i>
+          Recent Student Reviews
+        </h2>
+        <a href="#" class="view-all">
+          View All Reviews
+          <i class="fas fa-chevron-right"></i>
+        </a>
+      </div>
+
+      <div class="reviews-container">
+        <div class="review-card">
+          <div class="reviewer-avatar">MJ</div>
+          <div class="review-content">
+            <h4>Michael Johnson</h4>
+            <div class="review-course">Advanced Web Development Bootcamp</div>
+            <div class="rating-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="far fa-star"></i>
+            </div>
+            <p class="review-text">This course completely transformed my understanding of modern web development. The
+              projects were challenging but incredibly rewarding. Dr. Moore explains complex concepts in a way that's
+              easy to understand.</p>
+            <div class="review-date">June 14, 2024</div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="reviewer-avatar">SP</div>
+          <div class="review-content">
+            <h4>Sarah Parker</h4>
+            <div class="review-course">Machine Learning Fundamentals</div>
+            <div class="rating-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+            <p class="review-text">As someone transitioning from web development to data science, this course was
+              perfect. The balance between theory and practical application is excellent. The instructor's feedback on
+              assignments was very helpful.</p>
+            <div class="review-date">June 12, 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Course Modal -->
+  <div class="modal-overlay" id="createCourseModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 style="margin: 0;">Create New Course</h2>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="courseForm">
+          <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Course Title</label>
+            <input type="text"
+              style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border);"
+              placeholder="Enter course title">
+          </div>
+
+          <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Category</label>
+            <select style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border);">
+              <option>Web Development</option>
+              <option>Data Science</option>
+              <option>Mobile Development</option>
+              <option>Programming</option>
+              <option>Business</option>
+              <option>Design</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Course Description</label>
+            <textarea
+              style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border); height: 120px;"
+              placeholder="Describe what students will learn in this course"></textarea>
+          </div>
+
+          <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Course Level</label>
+            <div style="display: flex; gap: 1rem;">
+              <label style="display: flex; align-items: center; gap: 0.5rem;">
+                <input type="radio" name="level" checked>
+                <span>Beginner</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 0.5rem;">
+                <input type="radio" name="level">
+                <span>Intermediate</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 0.5rem;">
+                <input type="radio" name="level">
+                <span>Advanced</span>
+              </label>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Course Price ($)</label>
+            <input type="number" min="0" step="0.01"
+              style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border);"
+              placeholder="0.00">
+          </div>
+
+          <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="button" class="btn-manage" style="flex: 1;" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn-primary"
+              style="flex: 1; padding: 0.9rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">Create
+              Course</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>LearnHub LMS</h3>
+        <p>Empowering instructors to create transformative learning experiences. Join our community of 5,000+ educators.
+        </p>
+      </div>
+      <div class="footer-column">
+        <h3>Instructor Resources</h3>
+        <ul>
+          <li><a href="#">Teaching Center</a></li>
+          <li><a href="#">Course Creation Guide</a></li>
+          <li><a href="#">Instructor Community</a></li>
+          <li><a href="#">Marketing Resources</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="help.html">Help Center</a></li>
+          <li><a href="teach.html">Instructor Support</a></li>
+          <li><a href="conctact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="cookie.html">Cookie Policy</a></li>
+          <li><a href="site.html">Site Map</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2026  Learning Management System. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Open create course modal
+    function openCreateCourseModal() {
+      document.getElementById('createCourseModal').style.display = 'flex';
+    }
+
+    // Close modal
+    function closeModal() {
+      document.getElementById('createCourseModal').style.display = 'none';
+    }
+
+    // Export report
+    function exportReport() {
+      alert('Exporting instructor report... This would generate a PDF/CSV file with your dashboard data.');
+    }
+
+    // Handle course form submission
+    document.getElementById('courseForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('Course created successfully! You will be redirected to the course editor.');
+      closeModal();
+    });
+
+    // Update date range selection
+    document.querySelector('.date-select').addEventListener('change', function () {
+      const period = this.value;
+      console.log(`Date range changed to: ${period}`);
+      // In a real app, this would trigger a data refresh
+      alert(`Loading data for: ${period}`);
+    });
+
+    // Close modal when clicking outside
+    document.getElementById('createCourseModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+
+    // Initialize dashboard with some interactive elements
+    document.addEventListener('DOMContentLoaded', function () {
+      // Add click handlers to course action buttons
+      document.querySelectorAll('.course-action-btn').forEach(button => {
+        button.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const action = this.title;
+          const courseTitle = this.closest('.course-card').querySelector('.course-title').textContent;
+
+          if (action === 'Edit') {
+            alert(`Editing course: ${courseTitle}`);
+          } else if (action === 'Settings') {
+            alert(`Opening settings for: ${courseTitle}`);
+          }
+        });
+      });
+
+      // Add click handlers to course cards
+      document.querySelectorAll('.course-card').forEach(card => {
+        card.addEventListener('click', function (e) {
+          if (!e.target.closest('.course-action-btn') && !e.target.closest('.btn-manage')) {
+            const courseTitle = this.querySelector('.course-title').textContent;
+            console.log(`Viewing course: ${courseTitle}`);
+          }
+        });
+      });
+
+      // Add click handlers to manage course buttons
+      document.querySelectorAll('.btn-manage').forEach(button => {
+        if (!button.onclick) {
+          button.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const courseTitle = this.closest('.course-card')?.querySelector('.course-title')?.textContent || 'Course';
+            alert(`Managing course: ${courseTitle}`);
+          });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

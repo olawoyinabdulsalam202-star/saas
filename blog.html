@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog - LMS | Insights & Learning Resources</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary: #007bff;
+    --primary-dark: #0056b3;
+    --secondary: #6c757d;
+    --light: #f8f9fa;
+    --dark: #343a40;
+    --accent: #17a2b8;
+    --success: #28a745;
+    --warning: #ffc107;
+    --danger: #dc3545;
+    --purple: #6f42c1;
+    --orange: #fd7e14;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Styles */
+header {
+    background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 1.2rem 0;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.logo i {
+    font-size: 2rem;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0.8rem;
+    border-radius: 5px;
+    transition: var(--transition);
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.mobile-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Hero Section */
+.blog-hero {
+    padding: 5rem 0;
+    background: linear-gradient(rgba(0, 123, 255, 0.85), rgba(0, 86, 179, 0.9)), url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    opacity: 0.9;
+}
+
+.search-box {
+    max-width: 600px;
+    margin: 2rem auto 0;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 1.2rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.search-box button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.search-box button:hover {
+    background-color: var(--primary-dark);
+}
+
+/* Featured Posts */
+.featured-section {
+    padding: 5rem 0 3rem;
+    background-color: white;
+}
+
+.section-title {
+    margin-bottom: 3rem;
+    color: var(--dark);
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 0.8rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    border-radius: 2px;
+}
+
+.section-title p {
+    color: var(--secondary);
+    font-size: 1.1rem;
+    margin-top: 1rem;
+}
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.featured-post {
+    background-color: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    height: 100%;
+}
+
+.featured-post:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.featured-image {
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+}
+
+.featured-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.featured-post:hover .featured-image img {
+    transform: scale(1.1);
+}
+
+.category-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: var(--primary);
+    color: white;
+    padding: 0.3rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.featured-content {
+    padding: 1.8rem;
+}
+
+.post-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: var(--secondary);
+}
+
+.post-meta i {
+    margin-right: 5px;
+}
+
+.featured-content h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: var(--dark);
+    line-height: 1.4;
+}
+
+.featured-content p {
+    color: var(--secondary);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.read-more {
+    display: inline-block;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.read-more:hover {
+    color: var(--primary-dark);
+    gap: 12px;
+}
+
+/* Blog Layout */
+.blog-layout {
+    display: flex;
+    gap: 3rem;
+    padding: 3rem 0 5rem;
+    background: linear-gradient(rgba(0, 123, 255, 0.03), rgba(0, 123, 255, 0.03));
+}
+
+.blog-main {
+    flex: 2;
+}
+
+.blog-sidebar {
+    flex: 1;
+}
+
+/* Categories Widget */
+.widget {
+    background-color: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+}
+
+.widget-title {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: var(--dark);
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--light);
+}
+
+.categories-list {
+    list-style: none;
+}
+
+.categories-list li {
+    margin-bottom: 0.8rem;
+}
+
+.categories-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--dark);
+    text-decoration: none;
+    padding: 0.8rem;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.categories-list a:hover {
+    background-color: #f0f7ff;
+    color: var(--primary);
+    padding-left: 1.2rem;
+}
+
+.category-count {
+    background-color: var(--light);
+    color: var(--secondary);
+    padding: 0.2rem 0.6rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+}
+
+/* Recent Posts Widget */
+.recent-post {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.recent-post:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.recent-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.recent-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.recent-content h4 {
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+.recent-content span {
+    font-size: 0.8rem;
+    color: var(--secondary);
+}
+
+/* Newsletter Widget */
+.newsletter-widget {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: white;
+    text-align: center;
+}
+
+.newsletter-widget .widget-title {
+    color: white;
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.newsletter-widget p {
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+}
+
+.newsletter-form input {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.newsletter-form button {
+    width: 100%;
+    padding: 1rem;
+    background-color: white;
+    color: var(--primary);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.newsletter-form button:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-3px);
+}
+
+/* Blog Posts Grid */
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.blog-post {
+    background-color: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.blog-post:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.post-image {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.blog-post:hover .post-image img {
+    transform: scale(1.1);
+}
+
+.post-content {
+    padding: 1.5rem;
+}
+
+.post-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.tag {
+    background-color: var(--light);
+    color: var(--secondary);
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.tag.technology { background-color: #e3f2fd; color: #1565c0; }
+.tag.education { background-color: #f3e5f5; color: #7b1fa2; }
+.tag.tips { background-color: #e8f5e9; color: #2e7d32; }
+.tag.trends { background-color: #fff3e0; color: #ef6c00; }
+
+.post-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--dark);
+    line-height: 1.4;
+}
+
+.post-excerpt {
+    color: var(--secondary);
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.post-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+    font-size: 0.85rem;
+    color: var(--secondary);
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.author-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 3rem;
+}
+
+.pagination a, .pagination span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.pagination a {
+    background-color: white;
+    color: var(--dark);
+    box-shadow: var(--shadow);
+}
+
+.pagination a:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+.pagination .current {
+    background-color: var(--primary);
+    color: white;
+    font-weight: 600;
+}
+
+.pagination .prev, .pagination .next {
+    width: auto;
+    padding: 0 1.5rem;
+}
+
+/* Popular Tags */
+.tags-widget {
+    margin-top: 2rem;
+}
+
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.tag-link {
+    background-color: var(--light);
+    color: var(--secondary);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.tag-link:hover {
+    background-color: var(--primary);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark);
+    color: white;
+    padding: 3rem 0 1.5rem;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-column h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: white;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: white;
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.social-icons a:hover {
+    background-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.featured-post, .blog-post, .widget {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.featured-post:nth-child(1) { animation-delay: 0.1s; }
+.featured-post:nth-child(2) { animation-delay: 0.2s; }
+.featured-post:nth-child(3) { animation-delay: 0.3s; }
+
+.blog-post:nth-child(1) { animation-delay: 0.1s; }
+.blog-post:nth-child(2) { animation-delay: 0.2s; }
+.blog-post:nth-child(3) { animation-delay: 0.3s; }
+.blog-post:nth-child(4) { animation-delay: 0.4s; }
+.blog-post:nth-child(5) { animation-delay: 0.5s; }
+.blog-post:nth-child(6) { animation-delay: 0.6s; }
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .blog-layout {
+        flex-direction: column;
+    }
+    
+    .blog-sidebar {
+        order: -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .mobile-toggle {
+        display: block;
+        position: absolute;
+        top: 1.2rem;
+        right: 20px;
+    }
+    
+    nav {
+        width: 100%;
+        display: none;
+    }
+    
+    nav.active {
+        display: block;
+    }
+    
+    nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+    
+    .blog-hero {
+        padding: 3rem 0;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .featured-section, .blog-layout {
+        padding: 3rem 0;
+    }
+    
+    .section-title h2 {
+        font-size: 2rem;
+    }
+    
+    .posts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .widget {
+        padding: 1.5rem;
+    }
+    
+    .featured-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="container header-content">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>LMS Blog</span>
+        </div>
+        <div class="mobile-toggle" id="mobileToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="#featured">Featured</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#subscribe">Subscribe</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="blog-hero">
+        <div class="container hero-content">
+            <h1>Insights & Learning Resources</h1>
+            <p>Stay updated with the latest industry news, tutorials, learning tips, and expert insights to boost your skills and advance your career.</p>
+            
+            <div class="search-box">
+                <input type="text" placeholder="Search articles, tutorials, or topics...">
+                <button type="submit">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-section" id="featured">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Posts</h2>
+                <p>Handpicked articles with the most valuable insights for learners and educators</p>
+            </div>
+            
+            <div class="featured-grid">
+                <article class="featured-post">
+                    <div class="featured-image">
+                        <div style="width:100%;height:100%;background:linear-gradient(135deg, #007bff 0%, #0056b3 100%);"></div>
+                        <span class="category-badge">Online Learning</span>
+                    </div>
+                    <div class="featured-content">
+                        <div class="post-meta">
+                            <span><i class="far fa-calendar"></i> May 15, 2026</span>
+                            <span><i class="far fa-clock"></i> 8 min read</span>
+                        </div>
+                        <h3>The Future of Online Education: Trends to Watch in 2026</h3>
+                        <p>Explore how AI, VR, and personalized learning are transforming digital education and what it means for students and instructors.</p>
+                        <a href="#" class="read-more">
+                            Read Full Article
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <article class="featured-post">
+                    <div class="featured-image">
+                        <div style="width:100%;height:100%;background:linear-gradient(135deg, #28a745 0%, #1e7e34 100%);"></div>
+                        <span class="category-badge">Learning Tips</span>
+                    </div>
+                    <div class="featured-content">
+                        <div class="post-meta">
+                            <span><i class="far fa-calendar"></i> April 28, 2026</span>
+                            <span><i class="far fa-clock"></i> 6 min read</span>
+                        </div>
+                        <h3>10 Proven Strategies for Effective Online Learning</h3>
+                        <p>Master the art of remote education with these evidence-based techniques to improve focus, retention, and productivity.</p>
+                        <a href="#" class="read-more">
+                            Read Full Article
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <article class="featured-post">
+                    <div class="featured-image">
+                        <div style="width:100%;height:100%;background:linear-gradient(135deg, #6f42c1 0%, #5a32a3 100%);"></div>
+                        <span class="category-badge">EdTech</span>
+                    </div>
+                    <div class="featured-content">
+                        <div class="post-meta">
+                            <span><i class="far fa-calendar"></i> April 12, 2026</span>
+                            <span><i class="far fa-clock"></i> 10 min read</span>
+                        </div>
+                        <h3>How AI is Personalizing Education for Every Student</h3>
+                        <p>Discover how artificial intelligence is creating customized learning paths and revolutionizing the educational experience.</p>
+                        <a href="#" class="read-more">
+                            Read Full Article
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="blog-layout">
+        <div class="container" style="display: flex; gap: 3rem;">
+            <div class="blog-main">
+                <div class="section-title">
+                    <h2>Latest Articles</h2>
+                    <p>Fresh content to keep you informed and inspired</p>
+                </div>
+                
+                <div class="posts-grid">
+                    <article class="blog-post">
+                        <div class="post-image">
+                            <div style="width:100%;height:100%;background:linear-gradient(135deg, #17a2b8 0%, #117a8b 100%);"></div>
+                        </div>
+                        <div class="post-content">
+                            <div class="post-tags">
+                                <span class="tag technology">Technology</span>
+                                <span class="tag trends">Trends</span>
+                            </div>
+                            <h3>Virtual Reality in Classroom: Enhancing Engagement</h3>
+                            <p class="post-excerpt">How VR technology is creating immersive learning environments that increase student participation and knowledge retention.</p>
+                            <div class="post-footer">
+                                <div class="author">
+                                    <div class="author-avatar">AS</div>
+                                    <span>Alex Smith</span>
+                                </div>
+                                <span>May 5, 2026</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article class="blog-post">
+                        <div class="post-image">
+                            <div style="width:100%;height:100%;background:linear-gradient(135deg, #fd7e14 0%, #e8590c 100%);"></div>
+                        </div>
+                        <div class="post-content">
+                            <div class="post-tags">
+                                <span class="tag tips">Tips</span>
+                                <span class="tag education">Education</span>
+                            </div>
+                            <h3>Building a Successful Online Course: A Step-by-Step Guide</h3>
+                            <p class="post-excerpt">Essential strategies for instructors to design, develop, and market effective online courses that resonate with students.</p>
+                            <div class="post-footer">
+                                <div class="author">
+                                    <div class="author-avatar">MJ</div>
+                                    <span>Maria Johnson</span>
+                                </div>
+                                <span>April 22, 2026</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article class="blog-post">
+                        <div class="post-image">
+                            <div style="width:100%;height:100%;background:linear-gradient(135deg, #dc3545 0%, #c82333 100%);"></div>
+                        </div>
+                        <div class="post-content">
+                            <div class="post-tags">
+                                <span class="tag technology">Technology</span>
+                                <span class="tag education">Education</span>
+                            </div>
+                            <h3>The Rise of Microlearning: Bite-Sized Education</h3>
+                            <p class="post-excerpt">Why short, focused learning modules are becoming increasingly popular and how they improve knowledge retention.</p>
+                            <div class="post-footer">
+                                <div class="author">
+                                    <div class="author-avatar">RK</div>
+                                    <span>Robert Kim</span>
+                                </div>
+                                <span>April 18, 2026</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article class="blog-post">
+                        <div class="post-image">
+                            <div style="width:100%;height:100%;background:linear-gradient(135deg, #6f42c1 0%, #5a32a3 100%);"></div>
+                        </div>
+                        <div class="post-content">
+                            <div class="post-tags">
+                                <span class="tag tips">Tips</span>
+                                <span class="tag trends">Trends</span>
+                            </div>
+                            <h3>Balancing Screen Time: Healthy Digital Learning Habits</h3>
+                            <p class="post-excerpt">Practical advice for students and professionals to maintain wellbeing while engaging in extensive online learning.</p>
+                            <div class="post-footer">
+                                <div class="author">
+                                    <div class="author-avatar">SR</div>
+                                    <span>Sarah Rodriguez</span>
+                                </div>
+                                <span>April 10, 2026</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article class="blog-post">
+                        <div class="post-image">
+                            <div style="width:100%;height:100%;background:linear-gradient(135deg, #28a745 0%, #1e7e34 100%);"></div>
+                        </div>
+                        <div class="post-content">
+                            <div class="post-tags">
+                                <span class="tag education">Education</span>
+                                <span class="tag trends">Trends</span>
+                            </div>
+                            <h3>Gamification in Learning: Making Education Fun</h3>
+                            <p class="post-excerpt">How game elements like points, badges, and leaderboards are being used to motivate learners and improve outcomes.</p>
+                            <div class="post-footer">
+                                <div class="author">
+                                    <div class="author-avatar">DK</div>
+                                    <div>David Kumar</div>
+                                </div>
+                                <span>April 5, 2026</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article class="blog-post">
+                        <div class="post-image">
+                            <div style="width:100%;height:100%;background:linear-gradient(135deg, #007bff 0%, #0056b3 100%);"></div>
+                        </div>
+                        <div class="post-content">
+                            <div class="post-tags">
+                                <span class="tag technology">Technology</span>
+                                <span class="tag tips">Tips</span>
+                            </div>
+                            <h3>Essential Tools for Online Instructors in 2026</h3>
+                            <p class="post-excerpt">A comprehensive review of the latest software and platforms that are helping educators create better online experiences.</p>
+                            <div class="post-footer">
+                                <div class="author">
+                                    <div class="author-avatar">EJ</div>
+                                    <span>Emily Jones</span>
+                                </div>
+                                <span>March 28, 2026</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                
+                <div class="pagination">
+                    <a href="#" class="prev"><i class="fas fa-chevron-left"></i> Previous</a>
+                    <a href="#">1</a>
+                    <span class="current">2</span>
+                    <a href="#">3</a>
+                    <a href="#">4</a>
+                    <a href="#">5</a>
+                    <a href="#" class="next">Next <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="blog-sidebar">
+                <div class="widget" id="categories">
+                    <h3 class="widget-title">Categories</h3>
+                    <ul class="categories-list">
+                        <li>
+                            <a href="#">
+                                <span>Online Learning</span>
+                                <span class="category-count">24</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Learning Tips</span>
+                                <span class="category-count">18</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>EdTech</span>
+                                <span class="category-count">15</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Teaching Strategies</span>
+                                <span class="category-count">12</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Industry News</span>
+                                <span class="category-count">9</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Student Success</span>
+                                <span class="category-count">7</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="widget">
+                    <h3 class="widget-title">Recent Posts</h3>
+                    <div class="recent-post">
+                        <div class="recent-image">
+                            <div style="width:100%;height:100%;background:linear-gradient(135deg, #17a2b8 0%, #117a8b 100%);"></div>
+                        </div>
+                        <div class="recent-content">
+                            <h4>How to Stay Motivated While Learning Online</h4>
+                            <span>May 8, 2026</span>
+                        </div>
+                    </div>
+                    <div class="recent-post">
+                        <div class="recent-image">
+                            <div style="width:100%;height:100%;background:linear-gradient(135deg, #6f42c1 0%, #5a32a3 100%);"></div>
+                        </div>
+                        <div class="recent-content">
+                            <h4>The Impact of Social Learning in Digital Education</h4>
+                            <span>April 30, 2026</span>
+                        </div>
+                    </div>
+                    <div class="recent-post">
+                        <div class="recent-image">
+                            <div style="width:100%;height:100%;background:linear-gradient(135deg, #fd7e14 0%, #e8590c 100%);"></div>
+                        </div>
+                        <div class="recent-content">
+                            <h4>5 Common Mistakes New Online Learners Make</h4>
+                            <span>April 25, 2026</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="widget newsletter-widget" id="subscribe">
+                    <h3 class="widget-title">Subscribe to Newsletter</h3>
+                    <p>Get the latest articles, tips, and resources delivered directly to your inbox.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                    <p style="font-size: 0.8rem; margin-top: 1rem; opacity: 0.8;">No spam, unsubscribe at any time.</p>
+                </div>
+                
+                <div class="widget tags-widget">
+                    <h3 class="widget-title">Popular Tags</h3>
+                    <div class="tags-container">
+                        <a href="#" class="tag-link">Online Learning</a>
+                        <a href="#" class="tag-link">EdTech</a>
+                        <a href="#" class="tag-link">Tips</a>
+                        <a href="#" class="tag-link">AI</a>
+                        <a href="#" class="tag-link">VR</a>
+                        <a href="#" class="tag-link">Microlearning</a>
+                        <a href="#" class="tag-link">Gamification</a>
+                        <a href="#" class="tag-link">Productivity</a>
+                        <a href="#" class="tag-link">Trends</a>
+                        <a href="#" class="tag-link">Tools</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>LMS Blog</h3>
+                <p>Your source for the latest insights, trends, and resources in online education and learning technology.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="teach.html">Teach on LMS</a></li>
+                    <li><a href="app.html">Get the App</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Blog Categories</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Online Learning</a></li>
+                    <li><a href="#">Learning Tips</a></li>
+                    <li><a href="#">EdTech</a></li>
+                    <li><a href="#">Teaching Strategies</a></li>
+                    <li><a href="#">Industry News</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul class="footer-links">
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="cookie.html">Cookie Policy</a></li>
+                    <li><a href="accessibility.html">Accessibility</a></li>
+                    <li><a href="site.html">Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 LMS - Learning Management System. All rights reserved. | <a href="privacy.html" style="color: #aaa;">Privacy Policy</a> | <a href="terms.html" style="color: #aaa;">Terms</a></p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">This is a demo page for educational purposes.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mainNav = document.getElementById('mainNav');
+    
+    mobileToggle.addEventListener('click', function() {
+        mainNav.classList.toggle('active');
+        const icon = mobileToggle.querySelector('i');
+        if (mainNav.classList.contains('active')) {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+        } else {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            if(this.getAttribute('href') === '#') return;
+            
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if(targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if(targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                if(mainNav.classList.contains('active')) {
+                    mainNav.classList.remove('active');
+                    mobileToggle.querySelector('i').classList.remove('fa-times');
+                    mobileToggle.querySelector('i').classList.add('fa-bars');
+                }
+            }
+        });
+    });
+    
+    // Blog search functionality
+    const searchBox = document.querySelector('.search-box input');
+    const searchButton = document.querySelector('.search-box button');
+    
+    searchButton.addEventListener('click', function() {
+        const query = searchBox.value.trim();
+        if (query) {
+            performSearch(query);
+        }
+    });
+    
+    searchBox.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            const query = searchBox.value.trim();
+            if (query) {
+                performSearch(query);
+            }
+        }
+    });
+    
+    function performSearch(query) {
+        // Show loading state
+        const originalButtonHTML = searchButton.innerHTML;
+        searchButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+        searchButton.disabled = true;
+        
+        // Simulate search
+        setTimeout(() => {
+            searchButton.innerHTML = originalButtonHTML;
+            searchButton.disabled = false;
+            
+            // Show search results notification
+            showMessage(`Searching for: "${query}" - Found 12 relevant articles`, 'success');
+            
+            // In a real application, you would filter or fetch search results here
+        }, 1500);
+    }
+    
+    // Newsletter subscription
+    const newsletterForm = document.getElementById('newsletterForm');
+    newsletterForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const emailInput = this.querySelector('input[type="email"]');
+        const email = emailInput.value.trim();
+        
+        if (!email || !validateEmail(email)) {
+            showMessage('Please enter a valid email address', 'error');
+            return;
+        }
+        
+        // Show loading state
+        const submitButton = this.querySelector('button');
+        const originalButtonText = submitButton.textContent;
+        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subscribing...';
+        submitButton.disabled = true;
+        
+        // Simulate subscription
+        setTimeout(() => {
+            submitButton.textContent = originalButtonText;
+            submitButton.disabled = false;
+            emailInput.value = '';
+            
+            showMessage('Thank you for subscribing! Check your email for confirmation.', 'success');
+        }, 2000);
+    });
+    
+    // Email validation function
+    function validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+    
+    // Show message function
+    function showMessage(message, type) {
+        // Remove any existing message
+        const existingMessage = document.querySelector('.notification');
+        if (existingMessage) {
+            existingMessage.remove();
+        }
+        
+        // Create message element
+        const messageEl = document.createElement('div');
+        messageEl.className = `notification notification-${type}`;
+        messageEl.textContent = message;
+        
+        // Style based on type
+        let backgroundColor;
+        switch(type) {
+            case 'error': backgroundColor = '#dc3545'; break;
+            case 'warning': backgroundColor = '#ffc107'; break;
+            default: backgroundColor = '#28a745'; break;
+        }
+        
+        messageEl.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: slideInRight 0.3s ease-out;
+            background-color: ${backgroundColor};
+        `;
+        
+        // Add animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        document.body.appendChild(messageEl);
+        
+        // Remove message after 4 seconds
+        setTimeout(() => {
+            messageEl.style.animation = 'slideOutRight 0.3s ease-out forwards';
+            
+            // Add slide out animation
+            const slideOutStyle = document.createElement('style');
+            slideOutStyle.textContent = `
+                @keyframes slideOutRight {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(slideOutStyle);
+            
+            setTimeout(() => {
+                messageEl.remove();
+            }, 300);
+        }, 4000);
+    }
+    
+    // Category filtering simulation
+    const categoryLinks = document.querySelectorAll('.categories-list a');
+    categoryLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const category = this.querySelector('span:first-child').textContent;
+            
+            // Highlight selected category
+            categoryLinks.forEach(l => l.style.backgroundColor = '');
+            this.style.backgroundColor = '#f0f7ff';
+            
+            // Show filtering message
+            showMessage(`Filtering articles by: ${category}`, 'success');
+            
+            // In a real application, you would filter the blog posts here
+        });
+    });
+    
+    // Post interaction tracking
+    const readMoreLinks = document.querySelectorAll('.read-more');
+    readMoreLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const postTitle = this.closest('.featured-content').querySelector('h3').textContent;
+            
+            // Simulate reading the article
+            showMessage(`Opening: "${postTitle}"`, 'success');
+            
+            // In a real application, you would navigate to the article page
+        });
+    });
+    
+    // Tag filtering
+    const tagLinks = document.querySelectorAll('.tag-link');
+    tagLinks.forEach(tag => {
+        tag.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const tagName = this.textContent;
+            
+            // Highlight selected tag
+            tagLinks.forEach(t => t.style.backgroundColor = '');
+            tagLinks.forEach(t => t.style.color = '');
+            this.style.backgroundColor = 'var(--primary)';
+            this.style.color = 'white';
+            
+            // Show filtering message
+            showMessage(`Filtering by tag: ${tagName}`, 'success');
+            
+            // In a real application, you would filter the blog posts by tag
+        });
+    });
+    
+    // Pagination interaction
+    const paginationLinks = document.querySelectorAll('.pagination a');
+    paginationLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const pageText = this.classList.contains('prev') ? 'Previous Page' :
+                            this.classList.contains('next') ? 'Next Page' :
+                            `Page ${this.textContent}`;
+            
+            showMessage(`Loading ${pageText}...`, 'success');
+            
+            // In a real application, you would load the corresponding page
+        });
+    });
+});
+</script>
+</body>
+</html>

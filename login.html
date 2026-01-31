@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register & Login</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+<style>
+/* your CSS unchanged */
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  background: linear-gradient(to right,#e2e2e2,#c9d6ff);
+}
+
+.container{
+  background: #fff;
+  width: 450px;
+  padding: 1.5rem;
+  margin: 50px auto;
+  border-radius: 10px;
+  box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+  display: none;
+}
+
+.container.active{
+  display: block;
+}
+
+.form-title{
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.input-group{
+  padding: 1rem 0;
+  position: relative;
+}
+
+input{
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid #757575;
+  padding-left: 1.5rem;
+  font-size: 15px;
+}
+
+.input-group i{
+  position: absolute;
+  left: 0;
+  top: 8px;
+  color: black;
+}
+
+input:focus{
+  outline: none;
+  border-bottom: 2px solid #7d7deb;
+}
+
+label{
+  position: absolute;
+  left: 1.5rem;
+  top: 0.3rem;
+  color: #757575;
+  transition: .3s ease;
+}
+
+input:focus ~ label,
+input:not(:placeholder-shown) ~ label{
+  top: -1rem;
+  font-size: 14px;
+  color: #7d7deb;
+}
+
+.btn{
+  margin-top: 10px;
+  padding: 8px;
+  width: 100%;
+  border-radius: 5px;
+  border: none;
+  background: #7d7deb;
+  color: white;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.btn:hover{
+  background: #07001f;
+}
+
+.or{
+  text-align: center;
+  margin-top: 10px;
+}
+
+.icons{
+  text-align: center;
+  margin-top: 10px;
+}
+
+.icons i{
+  font-size: 1.5rem;
+  color: #7d7deb;
+  padding: 10px;
+  border: 2px solid #ececec;
+  border-radius: 10px;
+  margin: 0 10px;
+  transition: .3s;
+}
+
+.icons i:hover{
+  background: #07001f;
+  color: white;
+}
+
+.links{
+  text-align: center;
+  margin-top: 10px;
+}
+
+.links button{
+  border: none;
+  background: none;
+  color: #7d7deb;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.links button:hover{
+  text-decoration: underline;
+  color: blue;
+}
+</style>
+
+</head>
+<body>
+
+<!-- REGISTER FORM -->
+<div class="container active" id="registerForm">
+  <h1 class="form-title">Register</h1>
+
+  <form method="post" action="#">
+
+    <div class="input-group">
+      <i class="fas fa-user"></i>
+      <input type="text" name="fName" placeholder=" " required>
+      <label>First Name</label>
+    </div>
+
+    <div class="input-group">
+      <i class="fas fa-user"></i>
+      <input type="text" name="lName" placeholder=" " required>
+      <label>Last Name</label>
+    </div>
+
+    <div class="input-group">
+      <i class="fas fa-envelope"></i>
+      <input type="email" name="email" placeholder="" required>
+      <label>Email</label>
+    </div>
+
+    <div class="input-group">
+      <i class="fas fa-lock"></i>
+      <input type="password" name="password" placeholder=" " required>
+      <label>Password</label>
+    </div>
+
+    <button class="btn" name="sign_up">Sign Up</button>
+
+    <p class="or">--------- or ---------</p>
+
+    <div class="icons">
+      <i class="fab fa-google"></i>
+      <i class="fab fa-facebook"></i>
+    </div>
+  </form>
+
+  <div class="links">
+    Already have an account?
+    <button onclick="showLogin()">Sign In</button>
+  </div>
+</div>
+
+
+
+<!-- LOGIN FORM -->
+<div class="container" id="loginForm">
+  <h1 class="form-title">Login</h1>
+
+  <form method="post" action="#">
+
+    <div class="input-group">
+      <i class="fas fa-envelope"></i>
+      <input type="email" name="email" placeholder=" " required>
+      <label>Email</label>
+    </div>
+
+    <div class="input-group">
+      <i class="fas fa-lock"></i>
+      <input type="password" name="password" placeholder=" " required>
+      <label>Password</label>
+    </div>
+
+    <p class="recover"><a href="#">Recover Password</a></p>
+
+    <button class="btn" name="login">Login</button>
+
+    <p class="or">--------- or ---------</p>
+
+    <div class="icons">
+      <i class="fab fa-google"></i>
+      <i class="fab fa-facebook"></i>
+    </div>
+  </form>
+
+  <div class="links">
+    Don't have an account yet?
+    <button onclick="showRegister()">Sign Up</button>
+  </div>
+</div>
+
+
+<script>
+  
+/* REGISTER */
+document.querySelector('[name="sign_up"]').addEventListener("click", function(e){
+  e.preventDefault();
+
+  const fName = document.querySelector('[name="fName"]').value.trim();
+  const lName = document.querySelector('[name="lName"]').value.trim();
+  const email = document.querySelector('#registerForm [name="email"]').value.trim();
+  const password = document.querySelector('#registerForm [name="password"]').value.trim();
+
+  if(!fName || !lName || !email || !password){
+    alert("Please fill all fields");
+    return;
+  }
+
+  const user = {name: fName+" "+lName, email, password};
+  localStorage.setItem("lmsUser", JSON.stringify(user));
+
+  alert("Account created successfully!");
+  showLogin();
+});
+
+
+/* LOGIN */
+document.querySelector('[name="login"]').addEventListener("click", function(e){
+  e.preventDefault();
+
+  const email = document.querySelector('#loginForm [name="email"]').value.trim();
+  const password = document.querySelector('#loginForm [name="password"]').value.trim();
+
+  const user = JSON.parse(localStorage.getItem("lmsUser"));
+
+  if(!user){
+    alert("No account found. Please register first.");
+    return;
+  }
+
+  if(user.email === email && user.password === password){
+    localStorage.setItem("lmsLoggedIn","true");
+    location.href = "index.html";   // your LMS homepage
+  }else{
+    alert("Invalid email or password");
+  }
+});
+
+
+/* AUTO REDIRECT IF ALREADY LOGGED */
+if(localStorage.getItem("lmsLoggedIn")==="true"){
+  location.href="home.html";
+}
+
+function showLogin() {
+  document.getElementById("registerForm").classList.remove("active");
+  document.getElementById("loginForm").classList.add("active");
+}
+
+function showRegister() {
+  document.getElementById("loginForm").classList.remove("active");
+  document.getElementById("registerForm").classList.add("active");
+}
+
+
+</script>
+
+</body>
+</html>

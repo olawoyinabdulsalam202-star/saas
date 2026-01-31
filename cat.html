@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programming Courses | LearnHub LMS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+      --primary: #4361ee;
+      --secondary: #3a0ca3;
+      --accent: #4cc9f0;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #94a3b8;
+      --border: #e2e8f0;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .logo i {
+      color: var(--accent);
+    }
+
+    .user-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      background-color: white;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .breadcrumb-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    /* Sidebar Filters */
+    .sidebar {
+      width: 300px;
+      flex-shrink: 0;
+    }
+
+    .search-box {
+      background-color: white;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .filter-card {
+      background-color: white;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .filter-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .filter-title i {
+      color: var(--gray);
+      transition: transform 0.3s;
+    }
+
+    .filter-title.active i {
+      transform: rotate(180deg);
+    }
+
+    .filter-options {
+      max-height: 300px;
+      overflow-y: auto;
+      transition: max-height 0.3s;
+    }
+
+    .filter-options.collapsed {
+      max-height: 0;
+      overflow: hidden;
+    }
+
+    .filter-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-option:last-child {
+      border-bottom: none;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .option-count {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .level-indicator {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .level-beginner {
+      background-color: var(--success);
+    }
+
+    .level-intermediate {
+      background-color: var(--warning);
+    }
+
+    .level-advanced {
+      background-color: var(--danger);
+    }
+
+    .price-range {
+      margin-top: 1rem;
+    }
+
+    .price-slider {
+      width: 100%;
+      margin: 1rem 0;
+    }
+
+    .price-values {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    .filter-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      flex: 1;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .category-info h1 {
+      font-size: 2.2rem;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .category-description {
+      color: var(--gray);
+      max-width: 700px;
+    }
+
+    .sort-filter {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .sort-select {
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: white;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .course-stats {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background-color: rgba(67, 97, 238, 0.1);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Course Grid */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .course-card {
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .course-image {
+      height: 180px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .course-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .course-card:hover .course-image img {
+      transform: scale(1.05);
+    }
+
+    .course-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background-color: var(--primary);
+      color: white;
+      padding: 0.3rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .course-info {
+      padding: 1.5rem;
+    }
+
+    .course-category {
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .course-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+      color: var(--dark);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      height: 3rem;
+    }
+
+    .course-instructor {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .instructor-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .instructor-name {
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    .course-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .course-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .rating-stars {
+      color: var(--warning);
+    }
+
+    .rating-value {
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .rating-count {
+      color: var(--gray);
+    }
+
+    .course-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .course-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .course-price.free {
+      color: var(--success);
+    }
+
+    .original-price {
+      font-size: 1rem;
+      color: var(--gray);
+      text-decoration: line-through;
+      margin-right: 0.5rem;
+    }
+
+    .btn-enroll {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-enroll:hover {
+      background-color: var(--secondary);
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      margin-top: 3rem;
+      gap: 0.5rem;
+    }
+
+    .pagination-btn {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .pagination-btn.active {
+      background-color: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .pagination-btn:hover:not(.active) {
+      background-color: var(--light);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--dark);
+      color: white;
+      padding: 3rem 2rem 1.5rem;
+    }
+
+    .footer-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-column h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+      color: var(--accent);
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column li {
+      margin-bottom: 0.7rem;
+    }
+
+    .footer-column a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-column a:hover {
+      color: white;
+    }
+
+    .newsletter input {
+      padding: 0.7rem;
+      border-radius: 6px;
+      border: none;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid #475569;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+      }
+
+      .course-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem 0;
+      }
+
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .course-stats {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .container {
+        padding: 0 1rem;
+      }
+
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        <span>LMS</span>
+      </div>
+
+      <div class="user-actions">
+        <div class="user-profile">
+          <div class="avatar">JS</div>
+          <span>John Student</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb">
+    <div class="breadcrumb-container">
+      <a href="#"><i class="fas fa-home"></i> Home</a>
+      <i class="fas fa-chevron-right"></i>
+      <a href="#">Categories</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>Programming & Development</span>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Sidebar Filters -->
+    <aside class="sidebar">
+      <div class="search-box">
+        <input type="text" placeholder="Search courses...">
+        <i class="fas fa-search"></i>
+      </div>
+
+      <div class="filter-card">
+        <div class="filter-title active" id="categoryFilter">
+          <span>Categories</span>
+          <i class="fas fa-chevron-up"></i>
+        </div>
+        <div class="filter-options" id="categoryOptions">
+          <div class="filter-option">
+            <label class="option-label">
+              <input type="checkbox" checked>
+              <span>Web Development</span>
+            </label>
+            <span class="option-count">42</span>
+          </div>
+          <div class="filter-option">
+            <label class="option-label">
+              <input type="checkbox">
+              <span>Mobile Development</span>
+            </label>
+            <span class="option-count">28</span>
+          </div>
+          <div class="filter-option">
+            <label class="option-label">
+              <input type="checkbox">
+              <span>Data Science</span>
+            </label>
+            <span class="option-count">35</span>
+          </div>
+          <div class="filter-option">
+            <label class="option-label">
+              <input type="checkbox">
+              <span>Game Development</span>
+            </label>
+            <span class="option-count">19</span>
+          </div>
+          <div class="filter-option">
+            <label class="option-label">
+              <input type="checkbox">
+              <span>DevOps & Cloud</span>
+            </label>
+            <span class="option-count">22</span>
+          </div>
+          <div class="filter-option">
+            <label class="option-label">
+              <input type="checkbox">
+              <span>Cybersecurity</span>
+            </label>
+            <span class="option-count">15</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-card">
+        <div class="filter-title active" id="levelFilter">
+          <span>Difficulty Level</span>
+          <i class="fas fa-chevron-up"></i>
+        </div>
+        <div class="filter-options" id="levelOptions">
+          <div class="filter-option">
+            <label class="option-label">
+              <input type="checkbox" checked>
+              <span class="level-indicator level-beginner"></span>
+              <span>Beginner</span>
+            </label>
+            <span class="option-count">56</span>
+          </div>
+          <div class="filter-option">
+            <label class="option-label">
+              <input type="checkbox" checked>
+              <span class="level-indicator level-intermediate"></span>
+              <span>Intermediate</span>
+            </label>
+            <span class="option-count">42</span>
+          </div>
+          <div class="filter-option">
+            <label class="option-label">
+              <input type="checkbox">
+              <span class="level-indicator level-advanced"></span>
+              <span>Advanced</span>
+            </label>
+            <span class="option-count">31</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-card">
+        <div class="filter-title active" id="priceFilter">
+          <span>Price</span>
+          <i class="fas fa-chevron-up"></i>
+        </div>
+        <div class="filter-options" id="priceOptions">
+          <div class="filter-option">
+            <label class="option-label">
+              <input type="radio" name="price" checked>
+              <span>All Prices</span>
+            </label>
+          </div>
+          <div class="filter-option">
+            <label class="option-label">
+              <input type="radio" name="price">
+              <span>Free</span>
+            </label>
+            <span class="option-count">18</span>
+          </div>
+          <div class="filter-option">
+            <label class="option-label">
+              <input type="radio" name="price">
+              <span>Paid</span>
+            </label>
+            <span class="option-count">111</span>
+          </div>
+          <div class="price-range">
+            <input type="range" min="0" max="500" value="200" class="price-slider">
+            <div class="price-values">
+              <span>$0</span>
+              <span>$500</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-card">
+        <div class="filter-title active" id="ratingFilter">
+          <span>Rating</span>
+          <i class="fas fa-chevron-up"></i>
+        </div>
+        <div class="filter-options" id="ratingOptions">
+          <div class="filter-option">
+            <label class="option-label">
+              <input type="checkbox">
+              <span>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                4.5 & above
+              </span>
+            </label>
+            <span class="option-count">47</span>
+          </div>
+          <div class="filter-option">
+            <label class="option-label">
+              <input type="checkbox" checked>
+              <span>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="far fa-star"></i>
+                4.0 & above
+              </span>
+            </label>
+            <span class="option-count">68</span>
+          </div>
+          <div class="filter-option">
+            <label class="option-label">
+              <input type="checkbox">
+              <span>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="far fa-star"></i>
+                <i class="far fa-star"></i>
+                3.0 & above
+              </span>
+            </label>
+            <span class="option-count">92</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-actions">
+        <button class="btn btn-primary">Apply Filters</button>
+        <button class="btn btn-outline">Reset</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <div class="page-header">
+        <div class="category-info">
+          <h1>Programming & Development</h1>
+          <p class="category-description">Master coding skills with our comprehensive collection of programming courses.
+            From beginner to advanced levels, learn from industry experts and build real-world projects.</p>
+        </div>
+        <div class="sort-filter">
+          <span>Sort by:</span>
+          <select class="sort-select">
+            <option>Most Popular</option>
+            <option>Highest Rated</option>
+            <option>Newest</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="course-stats">
+        <div class="stat-item">
+          <div class="stat-icon">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <div>
+            <h3>129 Courses</h3>
+            <p>Available to enroll</p>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <div>
+            <h3>42,500+</h3>
+            <p>Active learners</p>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <div>
+            <h3>94%</h3>
+            <p>Satisfaction rate</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Grid -->
+      <div class="course-grid">
+        <!-- Course 1 -->
+        <div class="course-card">
+          <div class="course-image">
+            <img
+              src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+              alt="Web Development">
+            <div class="course-badge">Bestseller</div>
+          </div>
+          <div class="course-info">
+            <div class="course-category">Web Development</div>
+            <h3 class="course-title">The Complete Web Developer Bootcamp 2024</h3>
+            <div class="course-instructor">
+              <div class="instructor-avatar">AJ</div>
+              <span class="instructor-name">Alex Johnson</span>
+            </div>
+            <div class="course-meta">
+              <div class="meta-item">
+                <i class="far fa-clock"></i>
+                <span>62 hours</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-signal"></i>
+                <span>Beginner</span>
+              </div>
+              <div class="meta-item">
+                <i class="far fa-file-alt"></i>
+                <span>24 projects</span>
+              </div>
+            </div>
+            <div class="course-rating">
+              <div class="rating-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <span class="rating-value">4.7</span>
+              <span class="rating-count">(8,243)</span>
+            </div>
+            <div class="course-footer">
+              <div class="course-price">
+                <span class="original-price">$129.99</span>
+                $89.99
+              </div>
+              <button class="btn-enroll">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 2 -->
+        <div class="course-card">
+          <div class="course-image">
+            <img
+              src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+              alt="Python Programming">
+            <div class="course-badge">New</div>
+          </div>
+          <div class="course-info">
+            <div class="course-category">Data Science</div>
+            <h3 class="course-title">Python for Data Science and Machine Learning</h3>
+            <div class="course-instructor">
+              <div class="instructor-avatar">SD</div>
+              <span class="instructor-name">Sam Davis</span>
+            </div>
+            <div class="course-meta">
+              <div class="meta-item">
+                <i class="far fa-clock"></i>
+                <span>45 hours</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-signal"></i>
+                <span>Intermediate</span>
+              </div>
+              <div class="meta-item">
+                <i class="far fa-file-alt"></i>
+                <span>18 projects</span>
+              </div>
+            </div>
+            <div class="course-rating">
+              <div class="rating-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <span class="rating-value">4.9</span>
+              <span class="rating-count">(5,671)</span>
+            </div>
+            <div class="course-footer">
+              <div class="course-price">
+                <span class="original-price">$149.99</span>
+                $99.99
+              </div>
+              <button class="btn-enroll">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 3 -->
+        <div class="course-card">
+          <div class="course-image">
+            <img
+              src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+              alt="React Development">
+          </div>
+          <div class="course-info">
+            <div class="course-category">Web Development</div>
+            <h3 class="course-title">Modern React with Redux & Hooks</h3>
+            <div class="course-instructor">
+              <div class="instructor-avatar">MR</div>
+              <span class="instructor-name">Mike Rogers</span>
+            </div>
+            <div class="course-meta">
+              <div class="meta-item">
+                <i class="far fa-clock"></i>
+                <span>38 hours</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-signal"></i>
+                <span>Intermediate</span>
+              </div>
+              <div class="meta-item">
+                <i class="far fa-file-alt"></i>
+                <span>15 projects</span>
+              </div>
+            </div>
+            <div class="course-rating">
+              <div class="rating-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="far fa-star"></i>
+              </div>
+              <span class="rating-value">4.5</span>
+              <span class="rating-count">(7,892)</span>
+            </div>
+            <div class="course-footer">
+              <div class="course-price free">Free</div>
+              <button class="btn-enroll">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 4 -->
+        <div class="course-card">
+          <div class="course-image">
+            <img
+              src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+              alt="Mobile Development">
+          </div>
+          <div class="course-info">
+            <div class="course-category">Mobile Development</div>
+            <h3 class="course-title">iOS & Swift - The Complete iOS App Development Bootcamp</h3>
+            <div class="course-instructor">
+              <div class="instructor-avatar">AB</div>
+              <span class="instructor-name">Angela Brown</span>
+            </div>
+            <div class="course-meta">
+              <div class="meta-item">
+                <i class="far fa-clock"></i>
+                <span>55 hours</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-signal"></i>
+                <span>Beginner</span>
+              </div>
+              <div class="meta-item">
+                <i class="far fa-file-alt"></i>
+                <span>22 projects</span>
+              </div>
+            </div>
+            <div class="course-rating">
+              <div class="rating-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <span class="rating-value">4.8</span>
+              <span class="rating-count">(10,452)</span>
+            </div>
+            <div class="course-footer">
+              <div class="course-price">
+                <span class="original-price">$139.99</span>
+                $94.99
+              </div>
+              <button class="btn-enroll">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 5 -->
+        <div class="course-card">
+          <div class="course-image">
+            <img
+              src="https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+              alt="Java Programming">
+          </div>
+          <div class="course-info">
+            <div class="course-category">Software Engineering</div>
+            <h3 class="course-title">Java Programming Masterclass for Software Developers</h3>
+            <div class="course-instructor">
+              <div class="instructor-avatar">TW</div>
+              <span class="instructor-name">Tim Wilson</span>
+            </div>
+            <div class="course-meta">
+              <div class="meta-item">
+                <i class="far fa-clock"></i>
+                <span>80 hours</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-signal"></i>
+                <span>All Levels</span>
+              </div>
+              <div class="meta-item">
+                <i class="far fa-file-alt"></i>
+                <span>35 projects</span>
+              </div>
+            </div>
+            <div class="course-rating">
+              <div class="rating-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <span class="rating-value">4.9</span>
+              <span class="rating-count">(12,743)</span>
+            </div>
+            <div class="course-footer">
+              <div class="course-price">
+                <span class="original-price">$179.99</span>
+                $119.99
+              </div>
+              <button class="btn-enroll">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 6 -->
+        <div class="course-card">
+          <div class="course-image">
+            <img
+              src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+              alt="Game Development">
+          </div>
+          <div class="course-info">
+            <div class="course-category">Game Development</div>
+            <h3 class="course-title">Complete C# Unity Game Developer 3D</h3>
+            <div class="course-instructor">
+              <div class="instructor-avatar">RG</div>
+              <span class="instructor-name">Rick Garcia</span>
+            </div>
+            <div class="course-meta">
+              <div class="meta-item">
+                <i class="far fa-clock"></i>
+                <span>52 hours</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-signal"></i>
+                <span>Beginner</span>
+              </div>
+              <div class="meta-item">
+                <i class="far fa-file-alt"></i>
+                <span>12 projects</span>
+              </div>
+            </div>
+            <div class="course-rating">
+              <div class="rating-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <span class="rating-value">4.7</span>
+              <span class="rating-count">(6,521)</span>
+            </div>
+            <div class="course-footer">
+              <div class="course-price">
+                $89.99
+              </div>
+              <button class="btn-enroll">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <button class="pagination-btn"><i class="fas fa-chevron-left"></i></button>
+        <button class="pagination-btn active">1</button>
+        <button class="pagination-btn">2</button>
+        <button class="pagination-btn">3</button>
+        <button class="pagination-btn">4</button>
+        <button class="pagination-btn">5</button>
+        <button class="pagination-btn"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>LearnHub LMS</h3>
+        <p>Transform your career with our industry-leading courses. Learn from experts and join a community of over
+          500,000 learners worldwide.</p>
+      </div>
+      <div class="footer-column">
+        <h3>Categories</h3>
+        <ul>
+          <li><a href="#">Programming</a></li>
+          <li><a href="#">Business</a></li>
+          <li><a href="#">Design</a></li>
+          <li><a href="#">Marketing</a></li>
+          <li><a href="#">Data Science</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="help.html">Help Center</a></li>
+          <li><a href="career.html">Career Resources</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="teach.html">Teach on lms</a></li>
+          <li><a href="cf.html">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-column newsletter">
+        <h3>Stay Updated</h3>
+        <p>Subscribe to get course recommendations and learning tips.</p>
+        <input type="email" placeholder="Your email address">
+        <button class="btn btn-primary" style="margin-top: 0.7rem; width: 100%;">Subscribe</button>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2025  Learning Management System. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Toggle filter sections
+    document.querySelectorAll('.filter-title').forEach(title => {
+      title.addEventListener('click', function () {
+        this.classList.toggle('active');
+        const optionsId = this.id.replace('Filter', 'Options');
+        const options = document.getElementById(optionsId);
+        options.classList.toggle('collapsed');
+      });
+    });
+
+    // Enroll button functionality
+    document.querySelectorAll('.btn-enroll').forEach(button => {
+      button.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const courseTitle = this.closest('.course-card').querySelector('.course-title').textContent;
+        const coursePrice = this.closest('.course-card').querySelector('.course-price').textContent;
+
+        // Visual feedback
+        const originalText = this.textContent;
+        this.textContent = 'Enrolling...';
+        this.style.backgroundColor = 'var(--success)';
+
+        setTimeout(() => {
+          this.textContent = 'Enrolled!';
+          alert(`Successfully enrolled in: ${courseTitle}\nPrice: ${coursePrice}`);
+
+          // Reset button after 2 seconds
+          setTimeout(() => {
+            this.textContent = originalText;
+            this.style.backgroundColor = '';
+          }, 2000);
+        }, 1000);
+      });
+    });
+
+    // Course card click
+    document.querySelectorAll('.course-card').forEach(card => {
+      card.addEventListener('click', function (e) {
+        if (!e.target.closest('.btn-enroll')) {
+          const courseTitle = this.querySelector('.course-title').textContent;
+          console.log(`Viewing details for: ${courseTitle}`);
+          // In a real application, this would navigate to the course detail page
+        }
+      });
+    });
+
+    // Price slider
+    const priceSlider = document.querySelector('.price-slider');
+    const priceValues = document.querySelector('.price-values');
+
+    priceSlider.addEventListener('input', function () {
+      const maxPrice = priceValues.querySelector('span:last-child');
+      maxPrice.textContent = `$${this.value}`;
+    });
+
+    // Apply filters button
+    document.querySelector('.btn-primary').addEventListener('click', function () {
+      const selectedCategories = Array.from(document.querySelectorAll('#categoryOptions input:checked'))
+        .map(cb => cb.nextElementSibling.textContent);
+      const selectedLevels = Array.from(document.querySelectorAll('#levelOptions input:checked'))
+        .map(cb => cb.nextElementSibling.nextElementSibling.textContent);
+      const price = document.querySelector('.price-slider').value;
+      const rating = document.querySelector('#ratingOptions input:checked')?.nextElementSibling.textContent.trim() || 'Not specified';
+
+      alert(`Filters applied:\nCategories: ${selectedCategories.join(', ')}\nLevels: ${selectedLevels.join(', ')}\nMax Price: $${price}\nRating: ${rating}`);
+    });
+
+    // Reset filters button
+    document.querySelector('.btn-outline').addEventListener('click', function () {
+      document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+      document.querySelectorAll('input[type="radio"]').forEach(rb => {
+        if (rb.value === 'all') rb.checked = true;
+      });
+      document.querySelector('.price-slider').value = 200;
+      document.querySelector('.price-values span:last-child').textContent = '$200';
+
+      alert('All filters have been reset.');
+    });
+
+    // Sort select change
+    document.querySelector('.sort-select').addEventListener('change', function () {
+      console.log(`Sorting by: ${this.value}`);
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Development | LMS Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+      --primary: #4361ee;
+      --secondary: #3a0ca3;
+      --accent: #f72585;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --gray: #6c757d;
+      --light-gray: #e9ecef;
+      --success: #4cc9f0;
+      --warning: #ff9e00;
+    }
+
+    body {
+      background-color: #f5f7ff;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background-color: white;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .logo i {
+      color: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      transition: color 0.3s;
+      font-size: 1rem;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .current-page {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 5px;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .mobile-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      padding: 80px 0;
+      text-align: center;
+      border-radius: 0 0 20px 20px;
+      margin-bottom: 50px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      opacity: 0.9;
+    }
+
+    .search-container {
+      max-width: 700px;
+      margin: 40px auto 0;
+      display: flex;
+      background: white;
+      border-radius: 50px;
+      padding: 5px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .search-container input {
+      flex: 1;
+      border: none;
+      padding: 20px 25px;
+      border-radius: 50px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .search-container button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 0 35px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .search-container button:hover {
+      background: #e11574;
+    }
+
+    /* Main Content */
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title i {
+      color: var(--accent);
+    }
+
+    /* Categories */
+    .categories {
+      margin-bottom: 60px;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .category-card {
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .category-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--success));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+    }
+
+    .category-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .category-card p {
+      color: var(--gray);
+      margin-bottom: 15px;
+    }
+
+    .job-count {
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Job Listings */
+    .job-listings {
+      margin-bottom: 60px;
+    }
+
+    .job-filters {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      background: white;
+      border: 1px solid var(--light-gray);
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 25px;
+    }
+
+    .job-card {
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s;
+      border-left: 4px solid var(--primary);
+    }
+
+    .job-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 15px;
+    }
+
+    .job-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .job-type {
+      background: var(--light-gray);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .job-company {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .company-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .job-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+      color: var(--gray);
+    }
+
+    .job-detail {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.9rem;
+    }
+
+    .apply-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.3s;
+    }
+
+    .apply-btn:hover {
+      background: var(--secondary);
+    }
+
+    /* Skills Development */
+    .skills-dev {
+      margin-bottom: 60px;
+    }
+
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .skill-card {
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .skill-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .skill-progress {
+      height: 8px;
+      background: var(--light-gray);
+      border-radius: 4px;
+      margin-bottom: 15px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(to right, var(--primary), var(--success));
+      border-radius: 4px;
+    }
+
+    .skill-courses {
+      margin-top: 20px;
+    }
+
+    .course-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--light-gray);
+    }
+
+    .course-item:last-child {
+      border-bottom: none;
+    }
+
+    .enroll-btn {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 5px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .enroll-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 60px 0 30px;
+      margin-top: 60px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-column h3 {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      color: white;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-column ul li a {
+      color: #adb5bd;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-column ul li a:hover {
+      color: white;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid #495057;
+      color: #adb5bd;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+
+      .jobs-grid,
+      .categories-grid,
+      .skills-container {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: block;
+      }
+
+      nav {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        display: none;
+      }
+
+      nav.active {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .hero {
+        padding: 60px 0;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .search-container {
+        flex-direction: column;
+        background: transparent;
+        box-shadow: none;
+        gap: 15px;
+      }
+
+      .search-container input,
+      .search-container button {
+        border-radius: 10px;
+        width: 100%;
+        padding: 15px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero {
+        padding: 40px 0;
+      }
+
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .jobs-grid,
+      .categories-grid,
+      .skills-container {
+        grid-template-columns: 1fr;
+      }
+
+      .job-filters {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        <span>EduCareer LMS</span>
+      </div>
+
+      <div class="mobile-toggle" id="mobileToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+
+      <nav id="mainNav">
+        <ul>
+          <li><a href="index.html">Dashboard</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="career.html" class="current-page">Career</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="messages.html">Messages</a></li>
+        </ul>
+      </nav>
+
+      <div class="user-profile">
+        <div class="user-img">JS</div>
+        <span>John Student</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Build Your Career with Our Learning Platform</h1>
+      <p>Discover job opportunities, develop in-demand skills, and connect with potential employers through our
+        integrated career development system.</p>
+
+      <div class="search-container">
+        <input type="text" placeholder="Search for jobs, skills, or companies...">
+        <button><i class="fas fa-search"></i> Search</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Career Categories -->
+    <section class="categories">
+      <h2 class="section-title"><i class="fas fa-th-large"></i> Career Categories</h2>
+      <div class="categories-grid">
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-code"></i>
+          </div>
+          <h3>Technology</h3>
+          <p>Software development, IT, cybersecurity, and data science roles</p>
+          <div class="job-count">142 Jobs Available</div>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>Business</h3>
+          <p>Marketing, finance, management, and consulting positions</p>
+          <div class="job-count">89 Jobs Available</div>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-heartbeat"></i>
+          </div>
+          <h3>Healthcare</h3>
+          <p>Medical, nursing, pharmaceutical, and healthcare administration</p>
+          <div class="job-count">76 Jobs Available</div>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-paint-brush"></i>
+          </div>
+          <h3>Creative</h3>
+          <p>Design, writing, multimedia, and content creation roles</p>
+          <div class="job-count">54 Jobs Available</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Job Listings -->
+    <section class="job-listings">
+      <h2 class="section-title"><i class="fas fa-briefcase"></i> Recommended Jobs</h2>
+
+      <div class="job-filters">
+        <button class="filter-btn active">All Jobs</button>
+        <button class="filter-btn">Remote</button>
+        <button class="filter-btn">Full-time</button>
+        <button class="filter-btn">Internship</button>
+        <button class="filter-btn">Entry Level</button>
+      </div>
+
+      <div class="jobs-grid">
+        <div class="job-card">
+          <div class="job-header">
+            <h3 class="job-title">Frontend Developer</h3>
+            <span class="job-type">Remote</span>
+          </div>
+
+          <div class="job-company">
+            <div class="company-logo">TC</div>
+            <div>
+              <div class="company-name">TechCorp Inc.</div>
+              <div class="company-location">San Francisco, CA</div>
+            </div>
+          </div>
+
+          <div class="job-details">
+            <div class="job-detail"><i class="far fa-clock"></i> Full-time</div>
+            <div class="job-detail"><i class="fas fa-dollar-sign"></i> $85k - $110k</div>
+            <div class="job-detail"><i class="far fa-calendar"></i> Posted 2 days ago</div>
+          </div>
+
+          <p>Looking for a skilled frontend developer with experience in React, Vue.js, and modern CSS frameworks.</p>
+
+          <button class="apply-btn">Apply Now</button>
+        </div>
+
+        <div class="job-card">
+          <div class="job-header">
+            <h3 class="job-title">Data Analyst</h3>
+            <span class="job-type">Full-time</span>
+          </div>
+
+          <div class="job-company">
+            <div class="company-logo">DA</div>
+            <div>
+              <div class="company-name">DataAnalytics Pro</div>
+              <div class="company-location">New York, NY</div>
+            </div>
+          </div>
+
+          <div class="job-details">
+            <div class="job-detail"><i class="far fa-clock"></i> Full-time</div>
+            <div class="job-detail"><i class="fas fa-dollar-sign"></i> $70k - $95k</div>
+            <div class="job-detail"><i class="far fa-calendar"></i> Posted 5 days ago</div>
+          </div>
+
+          <p>Seeking a data analyst proficient in SQL, Python, and data visualization tools to join our growing team.
+          </p>
+
+          <button class="apply-btn">Apply Now</button>
+        </div>
+
+        <div class="job-card">
+          <div class="job-header">
+            <h3 class="job-title">UX/UI Designer</h3>
+            <span class="job-type">Hybrid</span>
+          </div>
+
+          <div class="job-company">
+            <div class="company-logo">CD</div>
+            <div>
+              <div class="company-name">Creative Designs LLC</div>
+              <div class="company-location">Austin, TX</div>
+            </div>
+          </div>
+
+          <div class="job-details">
+            <div class="job-detail"><i class="far fa-clock"></i> Full-time</div>
+            <div class="job-detail"><i class="fas fa-dollar-sign"></i> $75k - $100k</div>
+            <div class="job-detail"><i class="far fa-calendar"></i> Posted 1 week ago</div>
+          </div>
+
+          <p>Join our design team to create beautiful, user-centered digital experiences for global clients.</p>
+
+          <button class="apply-btn">Apply Now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Development -->
+    <section class="skills-dev">
+      <h2 class="section-title"><i class="fas fa-chart-line"></i> Skills Development</h2>
+      <p style="margin-bottom: 25px; color: var(--gray);">Based on your learning history and career interests, we
+        recommend developing these skills:</p>
+
+      <div class="skills-container">
+        <div class="skill-card">
+          <div class="skill-header">
+            <h3 class="skill-name">JavaScript Programming</h3>
+            <span class="skill-level">Advanced</span>
+          </div>
+
+          <div class="skill-progress">
+            <div class="progress-bar" style="width: 75%"></div>
+          </div>
+
+          <p>Your current skill level: 75%</p>
+
+          <div class="skill-courses">
+            <div class="course-item">
+              <span>Advanced JavaScript Patterns</span>
+              <button class="enroll-btn">Enroll</button>
+            </div>
+            <div class="course-item">
+              <span>React & Redux Masterclass</span>
+              <button class="enroll-btn">Continue</button>
+            </div>
+            <div class="course-item">
+              <span>Node.js Backend Development</span>
+              <button class="enroll-btn">Start</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-header">
+            <h3 class="skill-name">Data Analysis</h3>
+            <span class="skill-level">Intermediate</span>
+          </div>
+
+          <div class="skill-progress">
+            <div class="progress-bar" style="width: 60%"></div>
+          </div>
+
+          <p>Your current skill level: 60%</p>
+
+          <div class="skill-courses">
+            <div class="course-item">
+              <span>Python for Data Science</span>
+              <button class="enroll-btn">Continue</button>
+            </div>
+            <div class="course-item">
+              <span>SQL Database Management</span>
+              <button class="enroll-btn">Enroll</button>
+            </div>
+            <div class="course-item">
+              <span>Data Visualization with Tableau</span>
+              <button class="enroll-btn">Start</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>EduCareer LMS</h3>
+          <p>Your comprehensive learning and career development platform. Empowering students and professionals to
+            achieve their career goals.</p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="#">Career Services</a></li>
+            <li><a href="#">Employers</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="#">Resume Builder</a></li>
+            <li><a href="#">Interview Prep</a></li>
+            <li><a href="#">Career Counseling</a></li>
+            <li><a href="#">Job Search Guide</a></li>
+            <li><a href="#">Skill Assessments</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Contact Us</h3>
+          <ul>
+            <li><i class="fas fa-envelope"></i> careersupport@lms.edu</li>
+            <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+            <li><i class="fas fa-map-marker-alt"></i> 123 Education St, Learning City</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>&copy; 2023 EduCareer LMS. All rights reserved. | <a href="#" style="color: #adb5bd;">Privacy Policy</a> | <a
+            href="#" style="color: #adb5bd;">Terms of Service</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    mobileToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('active');
+    });
+
+    // Filter buttons functionality
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Remove active class from all buttons
+        filterBtns.forEach(b => b.classList.remove('active'));
+        // Add active class to clicked button
+        btn.classList.add('active');
+
+        // In a real application, this would filter the job listings
+        // For demo purposes, we'll just show an alert
+        if (btn.textContent !== "All Jobs") {
+          alert(`Filtering jobs by: ${btn.textContent}`);
+        }
+      });
+    });
+
+    // Apply button functionality
+    const applyBtns = document.querySelectorAll('.apply-btn');
+
+    applyBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const jobTitle = btn.closest('.job-card').querySelector('.job-title').textContent;
+        alert(`Applying for: ${jobTitle}\n\nIn a real application, this would redirect to the application form.`);
+      });
+    });
+
+    // Enroll button functionality
+    const enrollBtns = document.querySelectorAll('.enroll-btn');
+
+    enrollBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const courseName = btn.closest('.course-item').querySelector('span').textContent;
+        alert(`Enrolling in: ${courseName}\n\nIn a real application, this would add the course to your learning path.`);
+      });
+    });
+
+    // Search functionality
+    const searchInput = document.querySelector('.search-container input');
+    const searchButton = document.querySelector('.search-container button');
+
+    searchButton.addEventListener('click', () => {
+      if (searchInput.value.trim() !== '') {
+        alert(`Searching for: "${searchInput.value}"\n\nIn a real application, this would display search results.`);
+      } else {
+        alert('Please enter a search term');
+      }
+    });
+
+    // Allow pressing Enter to search
+    searchInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        searchButton.click();
+      }
+    });
+
+    // Category card click functionality
+    const categoryCards = document.querySelectorAll('.category-card');
+
+    categoryCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const categoryName = card.querySelector('h3').textContent;
+        alert(`Showing jobs in category: ${categoryName}\n\nIn a real application, this would filter job listings by this category.`);
+      });
+    });
+  </script>
+</body>
+
+</html>

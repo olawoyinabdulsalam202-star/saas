@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cart - LearnHub LMS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+      --primary: #4361ee;
+      --secondary: #3a0ca3;
+      --accent: #4cc9f0;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #94a3b8;
+      --border: #e2e8f0;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: white;
+    }
+
+    .logo i {
+      color: var(--accent);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .header-nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.3s;
+    }
+
+    .header-nav a:hover {
+      opacity: 0.9;
+    }
+
+    .cart-icon {
+      position: relative;
+      font-size: 1.3rem;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background-color: var(--accent);
+      color: white;
+      font-size: 0.7rem;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      background-color: white;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .breadcrumb-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      display: flex;
+      gap: 2rem;
+    }
+
+    /* Cart Section */
+    .cart-section {
+      flex: 1;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .section-title i {
+      color: var(--primary);
+    }
+
+    /* Cart Items */
+    .cart-items {
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      margin-bottom: 1.5rem;
+    }
+
+    .cart-header {
+      display: grid;
+      grid-template-columns: 3fr 1fr 1fr 1fr;
+      padding: 1.2rem 1.5rem;
+      background-color: var(--light);
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 3fr 1fr 1fr 1fr;
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .course-info {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .course-image {
+      width: 120px;
+      height: 80px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .course-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .course-details h3 {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .course-details p {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .course-instructor {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    .course-instructor i {
+      font-size: 0.8rem;
+    }
+
+    .price,
+    .total {
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--dark);
+    }
+
+    .original-price {
+      font-size: 0.9rem;
+      color: var(--gray);
+      text-decoration: line-through;
+      display: block;
+    }
+
+    .discount-badge {
+      display: inline-block;
+      background-color: var(--danger);
+      color: white;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      margin-top: 0.3rem;
+    }
+
+    .remove-btn {
+      background-color: transparent;
+      border: 1px solid var(--border);
+      color: var(--gray);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .remove-btn:hover {
+      background-color: var(--danger);
+      color: white;
+      border-color: var(--danger);
+    }
+
+    /* Empty Cart */
+    .empty-cart {
+      background-color: white;
+      border-radius: 12px;
+      padding: 4rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .empty-cart i {
+      font-size: 4rem;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+    }
+
+    .empty-cart h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+      color: var(--dark);
+    }
+
+    .empty-cart p {
+      color: var(--gray);
+      margin-bottom: 2rem;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn {
+      padding: 0.8rem 2rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(67, 97, 238, 0.1);
+    }
+
+    /* Cart Actions */
+    .cart-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem;
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      margin-bottom: 1.5rem;
+    }
+
+    .coupon-section {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .coupon-input {
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 200px;
+    }
+
+    .apply-coupon {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .apply-coupon:hover {
+      background-color: var(--secondary);
+    }
+
+    .continue-shopping {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .continue-shopping:hover {
+      text-decoration: underline;
+    }
+
+    /* Checkout Summary */
+    .checkout-summary {
+      width: 400px;
+      flex-shrink: 0;
+    }
+
+    .summary-card {
+      background-color: white;
+      border-radius: 12px;
+      padding: 1.8rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      margin-bottom: 1.5rem;
+      position: sticky;
+      top: 120px;
+    }
+
+    .summary-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .summary-row.total {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .discount-row {
+      color: var(--success);
+    }
+
+    .savings-msg {
+      background-color: rgba(74, 222, 128, 0.1);
+      color: var(--success);
+      padding: 0.8rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 1rem;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 1.5rem;
+    }
+
+    .checkout-btn:hover {
+      background-color: var(--secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    .payment-methods {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      justify-content: center;
+    }
+
+    .payment-method {
+      width: 50px;
+      height: 30px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+    }
+
+    /* Support Section */
+    .support-card {
+      background-color: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .support-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+
+    .support-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .support-item i {
+      color: var(--primary);
+      margin-top: 0.2rem;
+    }
+
+    /* Recommended Courses */
+    .recommended-section {
+      margin-top: 3rem;
+    }
+
+    .recommended-courses {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .rec-course-card {
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .rec-course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .rec-course-image {
+      height: 120px;
+      overflow: hidden;
+    }
+
+    .rec-course-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .rec-course-info {
+      padding: 1rem;
+    }
+
+    .rec-course-title {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .rec-course-price {
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 0.5rem;
+    }
+
+    .add-to-cart-btn {
+      width: 100%;
+      padding: 0.6rem;
+      background-color: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      border-radius: 6px;
+      margin-top: 0.8rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .add-to-cart-btn:hover {
+      background-color: rgba(67, 97, 238, 0.1);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--dark);
+      color: white;
+      padding: 3rem 2rem 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .footer-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-column h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+      color: var(--accent);
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column li {
+      margin-bottom: 0.7rem;
+    }
+
+    .footer-column a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-column a:hover {
+      color: white;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid #475569;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      display: none;
+    }
+
+    .modal {
+      background-color: white;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 500px;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 1.5rem;
+      background-color: var(--primary);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 2rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .checkout-summary {
+        width: 100%;
+      }
+
+      .cart-header,
+      .cart-item {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+
+      .cart-header .header-price,
+      .cart-item .price {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem 0;
+      }
+
+      .cart-actions {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: flex-start;
+      }
+
+      .coupon-section {
+        width: 100%;
+      }
+
+      .coupon-input {
+        flex: 1;
+      }
+
+      .cart-item {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .cart-header {
+        display: none;
+      }
+
+      .course-info {
+        flex-direction: column;
+      }
+
+      .course-image {
+        width: 100%;
+        height: 150px;
+      }
+
+      .item-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .container {
+        padding: 0 1rem;
+      }
+
+      .recommended-courses {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <a href="home.html" class="logo">
+        <span> LMS</span>
+      </a>
+
+      <div class="header-nav">
+        <a href="learning.html">Dashboard</a>
+        <a href="course.html">My Courses</a>
+        <a href="cat.html">Browse</a>
+        <div class="cart-icon">
+          <i class="fas fa-shopping-cart"></i>
+          <div class="cart-count">3</div>
+        </div>
+        <div class="user-profile">
+          <div class="avatar">JS</div>
+          <span>John Student</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb">
+    <div class="breadcrumb-container">
+      <a href="home.html"><i class="fas fa-home"></i> Home</a>
+      <i class="fas fa-chevron-right"></i>
+      <a href="learning.html">My Learning</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>Shopping Cart</span>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Cart Section -->
+    <div class="cart-section">
+      <h1 class="section-title">
+        <i class="fas fa-shopping-cart"></i>
+        Shopping Cart
+        <span style="font-size: 1rem; color: var(--gray); margin-left: 0.5rem;">(3 courses)</span>
+      </h1>
+
+      <!-- Cart Items -->
+      <div class="cart-items">
+        <div class="cart-header">
+          <div>Course</div>
+          <div class="header-price">Price</div>
+          <div>Total</div>
+          <div>Action</div>
+        </div>
+
+        <!-- Cart Item 1 -->
+        <div class="cart-item">
+          <div class="course-info">
+            <div class="course-image">
+              <img
+                src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+                alt="Web Development">
+            </div>
+            <div class="course-details">
+              <h3>The Complete Web Developer Bootcamp 2024</h3>
+              <p>Master HTML, CSS, JavaScript, React, Node.js, MongoDB and more!</p>
+              <div class="course-instructor">
+                <i class="fas fa-user"></i>
+                <span>Alex Johnson</span>
+              </div>
+            </div>
+          </div>
+          <div class="price">
+            <span class="original-price">$129.99</span>
+            $89.99
+            <div class="discount-badge">Save $40</div>
+          </div>
+          <div class="total">$89.99</div>
+          <div>
+            <button class="remove-btn" onclick="removeCourse(this)">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cart Item 2 -->
+        <div class="cart-item">
+          <div class="course-info">
+            <div class="course-image">
+              <img
+                src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+                alt="Python Programming">
+            </div>
+            <div class="course-details">
+              <h3>Python for Data Science and Machine Learning</h3>
+              <p>Become a Data Scientist and learn how to use NumPy, Pandas, and ML algorithms</p>
+              <div class="course-instructor">
+                <i class="fas fa-user"></i>
+                <span>Sam Davis</span>
+              </div>
+            </div>
+          </div>
+          <div class="price">
+            <span class="original-price">$149.99</span>
+            $99.99
+            <div class="discount-badge">Save $50</div>
+          </div>
+          <div class="total">$99.99</div>
+          <div>
+            <button class="remove-btn" onclick="removeCourse(this)">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cart Item 3 -->
+        <div class="cart-item">
+          <div class="course-info">
+            <div class="course-image">
+              <img
+                src="https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+                alt="Java Programming">
+            </div>
+            <div class="course-details">
+              <h3>Java Programming Masterclass for Software Developers</h3>
+              <p>Updated for Java 17. Learn Java In This Course And Become a Computer Programmer</p>
+              <div class="course-instructor">
+                <i class="fas fa-user"></i>
+                <span>Tim Wilson</span>
+              </div>
+            </div>
+          </div>
+          <div class="price">
+            <span class="original-price">$179.99</span>
+            $119.99
+            <div class="discount-badge">Save $60</div>
+          </div>
+          <div class="total">$119.99</div>
+          <div>
+            <button class="remove-btn" onclick="removeCourse(this)">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart Actions -->
+      <div class="cart-actions">
+        <div class="coupon-section">
+          <input type="text" class="coupon-input" placeholder="Enter coupon code" id="couponInput">
+          <button class="apply-coupon" onclick="applyCoupon()">Apply Coupon</button>
+        </div>
+        <a href="#" class="continue-shopping">
+          <i class="fas fa-arrow-left"></i>
+          Continue Shopping
+        </a>
+      </div>
+
+      <!-- Recommended Courses -->
+      <div class="recommended-section">
+        <h2 class="section-title">
+          <i class="fas fa-lightbulb"></i>
+          Recommended for You
+        </h2>
+
+        <div class="recommended-courses">
+          <!-- Recommended Course 1 -->
+          <div class="rec-course-card">
+            <div class="rec-course-image">
+              <img
+                src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+                alt="React Development">
+            </div>
+            <div class="rec-course-info">
+              <h3 class="rec-course-title">Modern React with Redux & Hooks</h3>
+              <div class="rec-course-price">$89.99</div>
+              <button class="add-to-cart-btn" onclick="addRecommendedCourse(this)">Add to Cart</button>
+            </div>
+          </div>
+
+          <!-- Recommended Course 2 -->
+          <div class="rec-course-card">
+            <div class="rec-course-image">
+              <img
+                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+                alt="Game Development">
+            </div>
+            <div class="rec-course-info">
+              <h3 class="rec-course-title">Complete C# Unity Game Developer 3D</h3>
+              <div class="rec-course-price">$79.99</div>
+              <button class="add-to-cart-btn" onclick="addRecommendedCourse(this)">Add to Cart</button>
+            </div>
+          </div>
+
+          <!-- Recommended Course 3 -->
+          <div class="rec-course-card">
+            <div class="rec-course-image">
+              <img
+                src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+                alt="Mobile Development">
+            </div>
+            <div class="rec-course-info">
+              <h3 class="rec-course-title">iOS & Swift App Development Bootcamp</h3>
+              <div class="rec-course-price">$94.99</div>
+              <button class="add-to-cart-btn" onclick="addRecommendedCourse(this)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checkout Summary -->
+    <div class="checkout-summary">
+      <div class="summary-card">
+        <h2 class="summary-title">Order Summary</h2>
+
+        <div class="summary-row">
+          <span>Subtotal (3 courses)</span>
+          <span>$309.97</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Discounts</span>
+          <span class="discount-row">-$150.00</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Taxes</span>
+          <span>$18.60</span>
+        </div>
+
+        <div class="savings-msg">
+          <i class="fas fa-tag"></i>
+          You're saving $150.00 with discounts!
+        </div>
+
+        <div class="summary-row total">
+          <span>Total</span>
+          <span>$178.57</span>
+        </div>
+
+        <button class="checkout-btn" onclick="proceedToCheckout()">
+          <i class="fas fa-lock"></i>
+          Proceed to Checkout
+        </button>
+
+        <div class="payment-methods">
+          <div class="payment-method">
+            <i class="fab fa-cc-visa"></i>
+          </div>
+          <div class="payment-method">
+            <i class="fab fa-cc-mastercard"></i>
+          </div>
+          <div class="payment-method">
+            <i class="fab fa-cc-paypal"></i>
+          </div>
+          <div class="payment-method">
+            <i class="fab fa-cc-apple-pay"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Support Section -->
+      <div class="support-card">
+        <h3 class="support-title">Need Help?</h3>
+
+        <div class="support-item">
+          <i class="fas fa-shield-alt"></i>
+          <div>
+            <strong>30-Day Money-Back Guarantee</strong>
+            <p style="font-size: 0.9rem; color: var(--gray); margin-top: 0.2rem;">Get a full refund if you're not
+              satisfied</p>
+          </div>
+        </div>
+
+        <div class="support-item">
+          <i class="fas fa-clock"></i>
+          <div>
+            <strong>Lifetime Access</strong>
+            <p style="font-size: 0.9rem; color: var(--gray); margin-top: 0.2rem;">Learn at your own pace with unlimited
+              access</p>
+          </div>
+        </div>
+
+        <div class="support-item">
+          <i class="fas fa-headset"></i>
+          <div>
+            <strong>24/7 Support</strong>
+            <p style="font-size: 0.9rem; color: var(--gray); margin-top: 0.2rem;">Our team is here to help you anytime
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 style="margin: 0;">Checkout</h2>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+          <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--success);"></i>
+          <h2 style="margin: 1rem 0;">Order Successful!</h2>
+          <p>Your enrollment has been processed successfully. You can now access your courses from "My Learning"
+            dashboard.</p>
+        </div>
+
+        <div style="background-color: var(--light); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+          <h4 style="margin-bottom: 0.5rem;">Order Details</h4>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+            <span>Order ID:</span>
+            <strong>#LMS2024-7892</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+            <span>Date:</span>
+            <strong>June 15, 2024</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span>Total:</span>
+            <strong>$178.57</strong>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width: 100%;" onclick="goToDashboard()">
+          Go to My Learning Dashboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>LearnHub LMS</h3>
+        <p>Transform your career with our industry-leading courses. Learn from experts and join a community of over
+          500,000 learners worldwide.</p>
+      </div>
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">My Courses</a></li>
+          <li><a href="#">Browse Categories</a></li>
+          <li><a href="#">Instructor Dashboard</a></li>
+          <li><a href="#">Certifications</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Connect With Us</h3>
+        <ul>
+          <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+          <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+          <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+          <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2024 LearnHub Learning Management System. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Global variables
+    let cartCount = 3;
+    let subtotal = 309.97;
+    let discount = 150.00;
+    let taxRate = 0.06;
+
+    // Update cart count display
+    function updateCartCount() {
+      document.querySelector('.cart-count').textContent = cartCount;
+    }
+
+    // Calculate and update order summary
+    function updateOrderSummary() {
+      const tax = (subtotal - discount) * taxRate;
+      const total = (subtotal - discount) + tax;
+
+      // Update summary display
+      document.querySelector('.summary-row:nth-child(1) span:last-child').textContent = `$${subtotal.toFixed(2)}`;
+      document.querySelector('.summary-row:nth-child(2) .discount-row').textContent = `-$${discount.toFixed(2)}`;
+      document.querySelector('.summary-row:nth-child(3) span:last-child').textContent = `$${tax.toFixed(2)}`;
+      document.querySelector('.summary-row.total span:last-child').textContent = `$${total.toFixed(2)}`;
+
+      // Update savings message
+      document.querySelector('.savings-msg').innerHTML = `
+                <i class="fas fa-tag"></i>
+                You're saving $${discount.toFixed(2)} with discounts!
+            `;
+
+      // Update cart count in title
+      document.querySelector('.section-title span').textContent = `(${cartCount} courses)`;
+    }
+
+    // Remove course from cart
+    function removeCourse(button) {
+      const cartItem = button.closest('.cart-item');
+      const price = parseFloat(cartItem.querySelector('.total').textContent.replace('$', ''));
+
+      // Update totals
+      cartCount--;
+      subtotal -= price;
+
+      // Remove item with animation
+      cartItem.style.opacity = '0';
+      cartItem.style.transform = 'translateX(-20px)';
+
+      setTimeout(() => {
+        cartItem.remove();
+
+        // Update UI
+        updateCartCount();
+        updateOrderSummary();
+
+        // Show empty cart message if no items left
+        if (cartCount === 0) {
+          showEmptyCart();
+        }
+      }, 300);
+    }
+
+    // Show empty cart state
+    function showEmptyCart() {
+      const cartItems = document.querySelector('.cart-items');
+      cartItems.innerHTML = `
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Your cart is empty</h3>
+                    <p>Looks like you haven't added any courses to your cart yet. Start learning today!</p>
+                    <a href="#" class="btn btn-primary">Browse Courses</a>
+                </div>
+            `;
+
+      // Hide checkout summary and recommended section
+      document.querySelector('.checkout-summary').style.display = 'none';
+      document.querySelector('.recommended-section').style.display = 'none';
+      document.querySelector('.cart-actions').style.display = 'none';
+    }
+
+    // Add recommended course to cart
+    function addRecommendedCourse(button) {
+      const courseCard = button.closest('.rec-course-card');
+      const courseTitle = courseCard.querySelector('.rec-course-title').textContent;
+      const coursePrice = parseFloat(courseCard.querySelector('.rec-course-price').textContent.replace('$', ''));
+
+      // Update cart count
+      cartCount++;
+      subtotal += coursePrice;
+
+      // Update UI
+      updateCartCount();
+      updateOrderSummary();
+
+      // Visual feedback
+      const originalText = button.textContent;
+      button.textContent = 'Added!';
+      button.style.backgroundColor = 'var(--success)';
+      button.style.color = 'white';
+      button.style.borderColor = 'var(--success)';
+
+      // Reset button after 2 seconds
+      setTimeout(() => {
+        button.textContent = originalText;
+        button.style.backgroundColor = '';
+        button.style.color = '';
+        button.style.borderColor = '';
+      }, 2000);
+
+      // Show success message
+      alert(`"${courseTitle}" has been added to your cart!`);
+    }
+
+    // Apply coupon code
+    function applyCoupon() {
+      const couponInput = document.getElementById('couponInput');
+      const couponCode = couponInput.value.trim().toUpperCase();
+
+      if (couponCode === '') {
+        alert('Please enter a coupon code');
+        return;
+      }
+
+      // Valid coupon codes
+      const validCoupons = {
+        'LEARN20': 0.2,  // 20% off
+        'STUDENT15': 0.15, // 15% off
+        'WELCOME10': 0.1,  // 10% off
+        'SUMMER25': 0.25   // 25% off
+      };
+
+      if (validCoupons[couponCode]) {
+        const discountPercent = validCoupons[couponCode];
+        const newDiscount = subtotal * discountPercent;
+
+        // Update discount
+        discount = newDiscount;
+
+        // Update UI
+        updateOrderSummary();
+
+        // Show success message
+        couponInput.value = '';
+        alert(`Coupon "${couponCode}" applied successfully! You saved $${newDiscount.toFixed(2)}`);
+      } else {
+        alert('Invalid coupon code. Please try again.');
+      }
+    }
+
+    // Proceed to checkout
+    function proceedToCheckout() {
+      if (cartCount === 0) {
+        alert('Your cart is empty. Please add courses before checking out.');
+        return;
+      }
+
+      // Show checkout modal
+      document.getElementById('checkoutModal').style.display = 'flex';
+    }
+
+    // Close modal
+    function closeModal() {
+      document.getElementById('checkoutModal').style.display = 'none';
+    }
+
+    // Go to dashboard
+      function goToDashboard() {
+        alert('Redirecting to your learning dashboard...');
+        closeModal();
+        window.location.href = "learning.html";
+      }
+
+
+    // Initialize cart on page load
+    document.addEventListener('DOMContentLoaded', function () {
+      updateOrderSummary();
+    });
+
+    // Close modal when clicking outside
+    document.getElementById('checkoutModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+
+</html>

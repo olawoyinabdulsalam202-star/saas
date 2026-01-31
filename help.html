@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help & Support - LMS | Assistance Center</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary: #007bff;
+    --primary-dark: #0056b3;
+    --secondary: #6c757d;
+    --light: #f8f9fa;
+    --dark: #343a40;
+    --accent: #17a2b8;
+    --success: #28a745;
+    --warning: #ffc107;
+    --danger: #dc3545;
+    --purple: #6f42c1;
+    --orange: #fd7e14;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Styles */
+header {
+    background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 1.2rem 0;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.logo i {
+    font-size: 2rem;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0.8rem;
+    border-radius: 5px;
+    transition: var(--transition);
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.mobile-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Hero Section */
+.support-hero {
+    padding: 5rem 0;
+    background: linear-gradient(rgba(0, 123, 255, 0.85), rgba(0, 86, 179, 0.9)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    opacity: 0.9;
+}
+
+.support-stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 3rem;
+    margin-top: 3rem;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Search Section */
+.search-section {
+    padding: 3rem 0;
+    background-color: white;
+    position: relative;
+    z-index: 10;
+    margin-top: -50px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.search-container {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.search-container h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--dark);
+}
+
+.search-box {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 1.2rem 1.5rem 1.2rem 3.5rem;
+    border: 2px solid #e9ecef;
+    border-radius: 50px;
+    font-size: 1rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 5px 20px rgba(0, 123, 255, 0.2);
+}
+
+.search-box i {
+    position: absolute;
+    left: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--secondary);
+    font-size: 1.2rem;
+}
+
+.popular-searches {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+}
+
+.popular-searches span {
+    font-size: 0.9rem;
+    color: var(--secondary);
+}
+
+.popular-searches a {
+    background-color: var(--light);
+    color: var(--dark);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.popular-searches a:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+/* Quick Help Grid */
+.quick-help {
+    padding: 5rem 0;
+    background: linear-gradient(rgba(0, 123, 255, 0.03), rgba(0, 123, 255, 0.03));
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--dark);
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.8rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    border-radius: 2px;
+}
+
+.section-title p {
+    color: var(--secondary);
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 1.5rem auto 0;
+}
+
+.help-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.help-card {
+    background-color: white;
+    padding: 2.5rem 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-top: 5px solid var(--primary);
+}
+
+.help-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.help-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    color: white;
+    font-size: 2rem;
+}
+
+.help-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
+
+.help-card p {
+    margin-bottom: 1.5rem;
+    color: var(--secondary);
+}
+
+.help-link {
+    display: inline-block;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.help-link:hover {
+    color: var(--primary-dark);
+    gap: 12px;
+}
+
+/* FAQ Sections */
+.faq-sections {
+    padding: 5rem 0;
+    background-color: white;
+}
+
+.faq-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.faq-category {
+    background-color: var(--light);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.faq-category:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.category-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.category-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.category-header h3 {
+    font-size: 1.3rem;
+    color: var(--dark);
+}
+
+.faq-items {
+    list-style: none;
+}
+
+.faq-items li {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.faq-items li:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.faq-items a {
+    display: block;
+    color: var(--dark);
+    text-decoration: none;
+    padding: 0.8rem;
+    border-radius: 8px;
+    transition: var(--transition);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-items a:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+    color: var(--primary);
+    padding-left: 1.2rem;
+}
+
+.faq-items i {
+    color: var(--secondary);
+    font-size: 0.9rem;
+}
+
+.view-all {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.view-all:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* Troubleshooting Guides */
+.troubleshooting {
+    padding: 5rem 0;
+    background: linear-gradient(rgba(0, 123, 255, 0.03), rgba(0, 123, 255, 0.03));
+}
+
+.guide-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+    transition: var(--transition);
+}
+
+.guide-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.guide-header {
+    background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.guide-header i {
+    font-size: 1.5rem;
+}
+
+.guide-header h3 {
+    font-size: 1.3rem;
+}
+
+.guide-content {
+    padding: 1.5rem;
+}
+
+.steps {
+    list-style: none;
+    counter-reset: step-counter;
+}
+
+.steps li {
+    counter-increment: step-counter;
+    margin-bottom: 1.5rem;
+    padding-left: 3rem;
+    position: relative;
+}
+
+.steps li:last-child {
+    margin-bottom: 0;
+}
+
+.steps li::before {
+    content: counter(step-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    background-color: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.steps h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+
+/* Contact Options */
+.contact-options {
+    padding: 5rem 0;
+    background-color: white;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.contact-option {
+    background-color: var(--light);
+    padding: 2.5rem 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    text-align: center;
+    position: relative;
+}
+
+.contact-option:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.contact-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    color: white;
+    font-size: 1.8rem;
+}
+
+.contact-option h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
+
+.contact-option p {
+    margin-bottom: 1.5rem;
+    color: var(--secondary);
+    font-size: 0.95rem;
+}
+
+.contact-btn {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+    background-color: var(--primary);
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.contact-btn:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
+}
+
+/* System Status */
+.system-status {
+    padding: 3rem 0 5rem;
+    background: linear-gradient(rgba(0, 123, 255, 0.03), rgba(0, 123, 255, 0.03));
+}
+
+.status-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.status-header h3 {
+    font-size: 1.5rem;
+    color: var(--dark);
+}
+
+.status-badge {
+    padding: 0.4rem 1rem;
+    background-color: var(--success);
+    color: white;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.status-item {
+    padding: 1.2rem;
+    background-color: var(--light);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.status-item i {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+}
+
+.status-item.up i {
+    color: var(--success);
+}
+
+.status-item.down i {
+    color: var(--danger);
+}
+
+.status-item.maintenance i {
+    color: var(--warning);
+}
+
+.status-item h4 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+
+.status-item span {
+    font-size: 0.9rem;
+    color: var(--secondary);
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark);
+    color: white;
+    padding: 3rem 0 1.5rem;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-column h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: white;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: white;
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.social-icons a:hover {
+    background-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.help-card, .faq-category, .contact-option {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.help-card:nth-child(1) { animation-delay: 0.1s; }
+.help-card:nth-child(2) { animation-delay: 0.2s; }
+.help-card:nth-child(3) { animation-delay: 0.3s; }
+.help-card:nth-child(4) { animation-delay: 0.4s; }
+
+.faq-category:nth-child(1) { animation-delay: 0.1s; }
+.faq-category:nth-child(2) { animation-delay: 0.2s; }
+.faq-category:nth-child(3) { animation-delay: 0.3s; }
+
+.contact-option:nth-child(1) { animation-delay: 0.1s; }
+.contact-option:nth-child(2) { animation-delay: 0.2s; }
+.contact-option:nth-child(3) { animation-delay: 0.3s; }
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .search-section {
+        margin: 0 1rem;
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .mobile-toggle {
+        display: block;
+        position: absolute;
+        top: 1.2rem;
+        right: 20px;
+    }
+    
+    nav {
+        width: 100%;
+        display: none;
+    }
+    
+    nav.active {
+        display: block;
+    }
+    
+    nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+    
+    .support-hero {
+        padding: 3rem 0;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .support-stats {
+        gap: 2rem;
+    }
+    
+    .quick-help, .faq-sections, .troubleshooting, .contact-options, .system-status {
+        padding: 3rem 0;
+    }
+    
+    .section-title h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .help-card, .contact-option {
+        padding: 1.5rem;
+    }
+    
+    .faq-category {
+        padding: 1.5rem;
+    }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="container header-content">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>LMS Support</span>
+        </div>
+        <div class="mobile-toggle" id="mobileToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="#help">Help Center</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="support-hero">
+        <div class="container hero-content">
+            <h1>How Can We Help You?</h1>
+            <p>Find answers to common questions, troubleshoot issues, or contact our support team for personalized assistance.</p>
+            
+            <div class="support-stats">
+                <div class="stat-item">
+                    <i class="fas fa-check-circle stat-icon"></i>
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">Satisfaction Rate</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-clock stat-icon"></i>
+                    <span class="stat-number">2h</span>
+                    <span class="stat-label">Avg. Response Time</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-book stat-icon"></i>
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Help Articles</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-headset stat-icon"></i>
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Support Available</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="search-section" id="help">
+        <div class="container">
+            <div class="search-container">
+                <h2>Search for Answers</h2>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="helpSearch" placeholder="Describe your issue or search for articles...">
+                </div>
+                <div class="popular-searches">
+                    <span>Popular searches:</span>
+                    <a href="#">Reset password</a>
+                    <a href="#">Course access</a>
+                    <a href="#">Payment issues</a>
+                    <a href="#">Mobile app</a>
+                    <a href="#">Certificate</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quick-help">
+        <div class="container">
+            <div class="section-title">
+                <h2>Quick Help Guides</h2>
+                <p>Get step-by-step guidance for common tasks and issues</p>
+            </div>
+            
+            <div class="help-grid">
+                <div class="help-card">
+                    <div class="help-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3>Account & Login</h3>
+                    <p>Reset password, update profile, manage security settings, and troubleshoot login issues.</p>
+                    <a href="#" class="help-link">
+                        View Guides
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="help-card">
+                    <div class="help-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Courses & Learning</h3>
+                    <p>Enroll in courses, access materials, track progress, and troubleshoot course-related issues.</p>
+                    <a href="#" class="help-link">
+                        View Guides
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="help-card">
+                    <div class="help-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3>Payments & Billing</h3>
+                    <p>Update payment methods, view invoices, request refunds, and resolve billing problems.</p>
+                    <a href="#" class="help-link">
+                        View Guides
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="help-card">
+                    <div class="help-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile App</h3>
+                    <p>Download, install, and troubleshoot the LMS mobile app for iOS and Android devices.</p>
+                    <a href="#" class="help-link">
+                        View Guides
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-sections" id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Quick answers to the most common questions we receive</p>
+            </div>
+            
+            <div class="faq-categories">
+                <div class="faq-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3>For Students</h3>
+                    </div>
+                    <ul class="faq-items">
+                        <li>
+                            <a href="#">
+                                <span>How do I reset my password?</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Can I download courses for offline viewing?</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>How do I get my course certificate?</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>What's your refund policy?</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                    <a href="#" class="view-all">View all student FAQs →</a>
+                </div>
+                
+                <div class="faq-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3>For Instructors</h3>
+                    </div>
+                    <ul class="faq-items">
+                        <li>
+                            <a href="#">
+                                <span>How do I create a course?</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>How are payments processed?</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Can I update my published course?</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>How do I interact with students?</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                    <a href="#" class="view-all">View all instructor FAQs →</a>
+                </div>
+                
+                <div class="faq-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Technical Issues</h3>
+                    </div>
+                    <ul class="faq-items">
+                        <li>
+                            <a href="#">
+                                <span>Video playback issues</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Browser compatibility</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Mobile app troubleshooting</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>System requirements</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                    <a href="#" class="view-all">View all technical FAQs →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="troubleshooting">
+        <div class="container">
+            <div class="section-title">
+                <h2>Troubleshooting Guides</h2>
+                <p>Step-by-step solutions for common technical issues</p>
+            </div>
+            
+            <div class="guide-card">
+                <div class="guide-header">
+                    <i class="fas fa-video"></i>
+                    <h3>Video Playback Issues</h3>
+                </div>
+                <div class="guide-content">
+                    <ol class="steps">
+                        <li>
+                            <h4>Check Your Internet Connection</h4>
+                            <p>Ensure you have a stable internet connection with at least 5 Mbps download speed for HD video.</p>
+                        </li>
+                        <li>
+                            <h4>Clear Browser Cache</h4>
+                            <p>Clear your browser's cache and cookies, then restart the browser and try again.</p>
+                        </li>
+                        <li>
+                            <h4>Try a Different Browser</h4>
+                            <p>Switch to a different browser (Chrome, Firefox, Safari, or Edge) to see if the issue persists.</p>
+                        </li>
+                        <li>
+                            <h4>Update Your Browser</h4>
+                            <p>Make sure you're using the latest version of your web browser.</p>
+                        </li>
+                        <li>
+                            <h4>Contact Support</h4>
+                            <p>If problems continue, contact our support team with details about your issue.</p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="guide-card">
+                <div class="guide-header">
+                    <i class="fas fa-unlock-alt"></i>
+                    <h3>Password Reset Guide</h3>
+                </div>
+                <div class="guide-content">
+                    <ol class="steps">
+                        <li>
+                            <h4>Go to Login Page</h4>
+                            <p>Navigate to the LMS login page and click "Forgot Password" below the login form.</p>
+                        </li>
+                        <li>
+                            <h4>Enter Your Email</h4>
+                            <p>Provide the email address associated with your LMS account.</p>
+                        </li>
+                        <li>
+                            <h4>Check Your Email</h4>
+                            <p>Look for an email from LMS with password reset instructions (check spam folder if needed).</p>
+                        </li>
+                        <li>
+                            <h4>Create New Password</h4>
+                            <p>Click the reset link in the email and create a strong new password for your account.</p>
+                        </li>
+                        <li>
+                            <h4>Login with New Password</h4>
+                            <p>Return to the login page and access your account with your new credentials.</p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-options" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Our Support Team</h2>
+                <p>Choose your preferred method to get in touch with our support specialists</p>
+            </div>
+            
+            <div class="options-grid">
+                <div class="contact-option">
+                    <div class="contact-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Live Chat</h3>
+                    <p>Chat with our support team in real-time for immediate assistance with urgent issues.</p>
+                    <a href="#" class="contact-btn" id="startChat">Start Live Chat</a>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--secondary);">Available 24/7</p>
+                </div>
+                
+                <div class="contact-option">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email Support</h3>
+                    <p>Send us a detailed message and receive a response within 2 hours during business hours.</p>
+                    <a href="mailto:support@lms.com" class="contact-btn">Email Us</a>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--secondary);">support@lms.com</p>
+                </div>
+                
+                <div class="contact-option">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Phone Support</h3>
+                    <p>Speak directly with a support specialist for complex issues that require detailed discussion.</p>
+                    <a href="tel:+18005551234" class="contact-btn">Call Us</a>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--secondary);">+1 (800) 555-1234</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="system-status">
+        <div class="container">
+            <div class="section-title">
+                <h2>System Status</h2>
+                <p>Check the current status of LMS services and platforms</p>
+            </div>
+            
+            <div class="status-container">
+                <div class="status-header">
+                    <h3>All Systems Operational</h3>
+                    <span class="status-badge">Normal</span>
+                </div>
+                
+                <div class="status-grid">
+                    <div class="status-item up">
+                        <i class="fas fa-globe"></i>
+                        <h4>Website</h4>
+                        <span>Operational</span>
+                    </div>
+                    <div class="status-item up">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h4>Mobile Apps</h4>
+                        <span>Operational</span>
+                    </div>
+                    <div class="status-item up">
+                        <i class="fas fa-video"></i>
+                        <h4>Video Streaming</h4>
+                        <span>Operational</span>
+                    </div>
+                    <div class="status-item up">
+                        <i class="fas fa-credit-card"></i>
+                        <h4>Payment System</h4>
+                        <span>Operational</span>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--secondary); text-align: center;">
+                    Last updated: Today, 10:30 AM EST • <a href="#" style="color: var(--primary);">View incident history</a>
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>LMS Support</h3>
+                <p>Your dedicated resource for help, guidance, and technical assistance with our learning platform.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Help Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="#help">Help Center</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#troubleshooting">Troubleshooting</a></li>
+                    <li><a href="#">Community Forums</a></li>
+                    <li><a href="#">Video Tutorials</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Options</h3>
+                <ul class="footer-links">
+                    <li><a href="#contact">Live Chat</a></li>
+                    <li><a href="mailto:support@lms.com">Email Support</a></li>
+                    <li><a href="tel:+2341234567">Phone Support</a></li>
+                    <li><a href="#">Submit a Ticket</a></li>
+                    <li><a href="#">Schedule a Call</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul class="footer-links">
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="cookie.html">Cookie Policy</a></li>
+                    <li><a href="accessibility.html">Accessibility</a></li>
+                    <li><a href="site.html">Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 LMS - Learning Management System. All rights reserved. | <a href="privacy.html" style="color: #aaa;">Privacy Policy</a> | <a href="terms.html" style="color: #aaa;">Terms</a></p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">This is a demo page for educational purposes.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mainNav = document.getElementById('mainNav');
+    
+    mobileToggle.addEventListener('click', function() {
+        mainNav.classList.toggle('active');
+        const icon = mobileToggle.querySelector('i');
+        if (mainNav.classList.contains('active')) {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+        } else {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            if(this.getAttribute('href') === '#') return;
+            
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if(targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if(targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                if(mainNav.classList.contains('active')) {
+                    mainNav.classList.remove('active');
+                    mobileToggle.querySelector('i').classList.remove('fa-times');
+                    mobileToggle.querySelector('i').classList.add('fa-bars');
+                }
+            }
+        });
+    });
+    
+    // Search functionality
+    const helpSearch = document.getElementById('helpSearch');
+    const searchBox = document.querySelector('.search-box');
+    
+    helpSearch.addEventListener('focus', function() {
+        searchBox.style.transform = 'scale(1.02)';
+    });
+    
+    helpSearch.addEventListener('blur', function() {
+        searchBox.style.transform = 'scale(1)';
+    });
+    
+    helpSearch.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            const query = this.value.trim();
+            if (query) {
+                performSearch(query);
+            }
+        }
+    });
+    
+    // Popular search links
+    const popularSearches = document.querySelectorAll('.popular-searches a');
+    popularSearches.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const query = this.textContent;
+            helpSearch.value = query;
+            performSearch(query);
+        });
+    });
+    
+    function performSearch(query) {
+        // Show loading state
+        const originalPlaceholder = helpSearch.placeholder;
+        helpSearch.placeholder = 'Searching...';
+        helpSearch.disabled = true;
+        
+        // Simulate search
+        setTimeout(() => {
+            helpSearch.placeholder = originalPlaceholder;
+            helpSearch.disabled = false;
+            
+            // Show search results notification
+            showMessage(`Searching for: "${query}" - Found 8 relevant articles`, 'success');
+            
+            // In a real application, you would display search results here
+        }, 1500);
+    }
+    
+    // FAQ item interaction
+    const faqItems = document.querySelectorAll('.faq-items a');
+    faqItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const question = this.querySelector('span').textContent;
+            
+            // Simulate opening FAQ answer
+            showMessage(`Opening answer for: "${question}"`, 'success');
+            
+            // In a real application, you would expand to show the answer
+        });
+    });
+    
+    // Help card interaction
+    const helpLinks = document.querySelectorAll('.help-link');
+    helpLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const category = this.closest('.help-card').querySelector('h3').textContent;
+            
+            // Simulate opening help guides
+            showMessage(`Opening guides for: ${category}`, 'success');
+        });
+    });
+    
+    // Live chat simulation
+    const startChatBtn = document.getElementById('startChat');
+    startChatBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Show chat initialization
+        showMessage('Connecting you with a support agent...', 'success');
+        
+        // Simulate chat connection
+        setTimeout(() => {
+            showMessage('Connected! A support agent will be with you shortly.', 'success');
+        }, 2000);
+    });
+    
+    // View all FAQ links
+    const viewAllLinks = document.querySelectorAll('.view-all');
+    viewAllLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const category = this.closest('.faq-category').querySelector('h3').textContent;
+            
+            // Simulate loading more FAQs
+            showMessage(`Loading all ${category} FAQs...`, 'success');
+        });
+    });
+    
+    // System status animation
+    const statusItems = document.querySelectorAll('.status-item');
+    setInterval(() => {
+        statusItems.forEach(item => {
+            if (item.classList.contains('up')) {
+                item.style.animation = 'pulse 2s infinite';
+                setTimeout(() => {
+                    item.style.animation = '';
+                }, 2000);
+            }
+        });
+    }, 10000);
+    
+    // Show message function
+    function showMessage(message, type) {
+        // Remove any existing message
+        const existingMessage = document.querySelector('.notification');
+        if (existingMessage) {
+            existingMessage.remove();
+        }
+        
+        // Create message element
+        const messageEl = document.createElement('div');
+        messageEl.className = `notification notification-${type}`;
+        messageEl.textContent = message;
+        
+        // Style based on type
+        let backgroundColor;
+        switch(type) {
+            case 'error': backgroundColor = '#dc3545'; break;
+            case 'warning': backgroundColor = '#ffc107'; break;
+            default: backgroundColor = '#28a745'; break;
+        }
+        
+        messageEl.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: slideInRight 0.3s ease-out;
+            background-color: ${backgroundColor};
+        `;
+        
+        // Add animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        document.body.appendChild(messageEl);
+        
+        // Remove message after 4 seconds
+        setTimeout(() => {
+            messageEl.style.animation = 'slideOutRight 0.3s ease-out forwards';
+            
+            // Add slide out animation
+            const slideOutStyle = document.createElement('style');
+            slideOutStyle.textContent = `
+                @keyframes slideOutRight {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(slideOutStyle);
+            
+            setTimeout(() => {
+                messageEl.remove();
+            }, 300);
+        }, 4000);
+    }
+    
+    // Simulate system status updates
+    function updateSystemStatus() {
+        const statusBadge = document.querySelector('.status-badge');
+        const statusItems = document.querySelectorAll('.status-item');
+        
+        // Occasionally simulate an issue (for demo purposes)
+        if (Math.random() < 0.1) {
+            const randomItem = statusItems[Math.floor(Math.random() * statusItems.length)];
+            const originalStatus = randomItem.classList.contains('up') ? 'up' : 
+                                  randomItem.classList.contains('down') ? 'down' : 'maintenance';
+            
+            // Temporarily show an issue
+            randomItem.classList.remove('up', 'down', 'maintenance');
+            randomItem.classList.add('maintenance');
+            randomItem.querySelector('span').textContent = 'Maintenance';
+            statusBadge.textContent = 'Partial Outage';
+            statusBadge.style.backgroundColor = '#ffc107';
+            
+            // Revert after 10 seconds
+            setTimeout(() => {
+                randomItem.classList.remove('maintenance');
+                randomItem.classList.add(originalStatus);
+                randomItem.querySelector('span').textContent = 'Operational';
+                statusBadge.textContent = 'Normal';
+                statusBadge.style.backgroundColor = '#28a745';
+            }, 10000);
+        }
+    }
+    
+    // Check system status every 30 seconds
+    setInterval(updateSystemStatus, 30000);
+});
+</script>
+</body>
+</html>

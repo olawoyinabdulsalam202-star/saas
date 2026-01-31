@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accessibility Statement - Learning Management System</title>
+<style>
+    /* Base Styles */
+    :root {
+        --primary-color: #3a6ea5;
+        --primary-dark: #2c5282;
+        --secondary-color: #f0f7ff;
+        --accent-color: #10b981;
+        --accent-light: #d1fae5;
+        --text-color: #333;
+        --light-text: #666;
+        --border-color: #e5e7eb;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --radius: 10px;
+        --transition: all 0.3s ease;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: var(--text-color);
+        background-color: #f9fafb;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    /* Header */
+    header {
+        background-color: white;
+        box-shadow: var(--shadow);
+        padding: 1.5rem 2rem;
+        border-bottom: 4px solid var(--accent-color);
+    }
+    
+    .header-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--primary-dark);
+    }
+    
+    .logo-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        font-size: 1.2rem;
+    }
+    
+    .logo-text h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+    
+    .logo-text p {
+        font-size: 0.9rem;
+        color: var(--light-text);
+    }
+    
+    .accessibility-icon {
+        font-size: 2.5rem;
+        color: var(--accent-color);
+    }
+    
+    /* Main Content */
+    main {
+        flex: 1;
+        max-width: 1000px;
+        width: 90%;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+    
+    /* Page Header */
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        padding: 2rem;
+        background-color: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+    
+    .page-header h2 {
+        font-size: 2.2rem;
+        color: var(--primary-dark);
+        margin-bottom: 1rem;
+        font-weight: 800;
+    }
+    
+    .page-header p {
+        color: var(--light-text);
+        font-size: 1.1rem;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    /* Commitment Banner */
+    .commitment-banner {
+        background: linear-gradient(135deg, var(--accent-color), #0da271);
+        color: white;
+        padding: 2rem;
+        border-radius: var(--radius);
+        margin-bottom: 2.5rem;
+        text-align: center;
+        box-shadow: var(--shadow);
+    }
+    
+    .commitment-banner h3 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+    }
+    
+    .commitment-banner p {
+        font-size: 1.1rem;
+        opacity: 0.95;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    /* Content Sections */
+    .content-section {
+        background-color: white;
+        border-radius: var(--radius);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow);
+    }
+    
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--secondary-color);
+    }
+    
+    .section-icon {
+        width: 50px;
+        height: 50px;
+        background-color: var(--secondary-color);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-color);
+        font-size: 1.5rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+    }
+    
+    /* Feature Grid */
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+    
+    .feature-card {
+        background-color: var(--secondary-color);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        border-left: 4px solid var(--accent-color);
+        transition: var(--transition);
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .feature-icon {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        color: var(--primary-color);
+    }
+    
+    .feature-title {
+        font-weight: 700;
+        margin-bottom: 0.8rem;
+        color: var(--primary-dark);
+        font-size: 1.1rem;
+    }
+    
+    /* Standards Compliance */
+    .standards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+    
+    .standard-card {
+        background-color: white;
+        border: 2px solid var(--border-color);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        text-align: center;
+        transition: var(--transition);
+    }
+    
+    .standard-card:hover {
+        border-color: var(--accent-color);
+        box-shadow: var(--shadow);
+    }
+    
+    .standard-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--accent-color);
+    }
+    
+    .standard-title {
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: var(--primary-dark);
+    }
+    
+    .standard-level {
+        display: inline-block;
+        padding: 0.3rem 0.8rem;
+        background-color: var(--accent-light);
+        color: var(--accent-color);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-top: 0.8rem;
+    }
+    
+    /* Contact Form */
+    .contact-section {
+        background-color: white;
+        border-radius: var(--radius);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow);
+    }
+    
+    .contact-form {
+        margin-top: 1.5rem;
+    }
+    
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--primary-dark);
+    }
+    
+    .form-input, .form-textarea, .form-select {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border: 2px solid var(--border-color);
+        border-radius: var(--radius);
+        font-size: 1rem;
+        transition: var(--transition);
+        font-family: inherit;
+    }
+    
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(58, 110, 165, 0.1);
+    }
+    
+    .form-textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+    
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .checkbox-group input {
+        width: 18px;
+        height: 18px;
+    }
+    
+    /* Buttons */
+    .btn {
+        padding: 0.8rem 1.8rem;
+        border-radius: var(--radius);
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        border: none;
+        font-size: 1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .btn-primary {
+        background-color: var(--primary-color);
+        color: white;
+    }
+    
+    .btn-primary:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+    
+    .btn-accent {
+        background-color: var(--accent-color);
+        color: white;
+    }
+    
+    .btn-accent:hover {
+        background-color: #0da271;
+        transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+        background-color: white;
+        color: var(--primary-color);
+        border: 1px solid var(--primary-color);
+    }
+    
+    .btn-secondary:hover {
+        background-color: var(--secondary-color);
+    }
+    
+    .button-group {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 1.5rem;
+    }
+    
+    /* Progress Section */
+    .progress-section {
+        background-color: white;
+        border-radius: var(--radius);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow);
+    }
+    
+    .progress-item {
+        margin-bottom: 1.8rem;
+    }
+    
+    .progress-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+    }
+    
+    .progress-title {
+        font-weight: 600;
+        color: var(--primary-dark);
+    }
+    
+    .progress-percentage {
+        font-weight: 700;
+        color: var(--accent-color);
+    }
+    
+    .progress-bar {
+        height: 10px;
+        background-color: var(--border-color);
+        border-radius: 5px;
+        overflow: hidden;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background-color: var(--accent-color);
+        border-radius: 5px;
+        transition: width 1s ease;
+    }
+    
+    /* Resource List */
+    .resource-list {
+        list-style: none;
+        margin-top: 1rem;
+    }
+    
+    .resource-list li {
+        padding: 0.8rem 0;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .resource-list li:last-child {
+        border-bottom: none;
+    }
+    
+    .resource-list a {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+    
+    .resource-list a:hover {
+        color: var(--primary-dark);
+        text-decoration: underline;
+    }
+    
+    /* Footer */
+    footer {
+        background-color: var(--primary-dark);
+        color: white;
+        padding: 2rem;
+        margin-top: auto;
+    }
+    
+    .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1.5rem;
+    }
+    
+    .footer-links {
+        display: flex;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+    
+    .footer-links a {
+        color: white;
+        text-decoration: none;
+        transition: var(--transition);
+        font-weight: 500;
+    }
+    
+    .footer-links a:hover {
+        color: #cbd5e0;
+        text-decoration: underline;
+    }
+    
+    .copyright {
+        font-size: 0.95rem;
+        opacity: 0.9;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .header-content {
+            flex-direction: column;
+            gap: 1rem;
+            text-align: center;
+        }
+        
+        .accessibility-icon {
+            display: none;
+        }
+        
+        .feature-grid, .standards-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .button-group {
+            flex-direction: column;
+        }
+        
+        .btn {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .page-header h2 {
+            font-size: 1.8rem;
+        }
+    }
+    
+    /* Animation */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+        animation: fadeIn 0.5s ease forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    
+    /* Confirmation Message */
+    .confirmation {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background-color: var(--accent-color);
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        z-index: 1001;
+        transform: translateX(150%);
+        transition: transform 0.5s ease;
+        max-width: 400px;
+    }
+    
+    .confirmation.show {
+        transform: translateX(0);
+    }
+    
+    /* Skip to Main Content Link */
+    .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 10px;
+        background-color: var(--primary-color);
+        color: white;
+        padding: 0.8rem 1.2rem;
+        text-decoration: none;
+        border-radius: var(--radius);
+        font-weight: 600;
+        z-index: 1002;
+        transition: top 0.3s ease;
+    }
+    
+    .skip-link:focus {
+        top: 10px;
+    }
+</style>
+</head>
+<body>
+    <!-- Skip to Main Content Link (Accessibility Feature) -->
+    <a href="#main-content" class="skip-link">Skip to Main Content</a>
+    
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">LMS</div>
+                <div class="logo-text">
+                    <h1>Learning Management System</h1>
+                    <p>Inclusive Education for All</p>
+                </div>
+            </a>
+            <div class="accessibility-icon">♿</div>
+        </div>
+    </header>
+    
+    <main id="main-content">
+        <!-- Page Header -->
+        <div class="page-header fade-in">
+            <h2>Accessibility Statement</h2>
+            <p>Last Updated: March 15, 2026</p>
+            <p style="margin-top: 1rem;">At LMS, we believe that education should be accessible to everyone, regardless of ability. This statement outlines our commitment to accessibility and the steps we're taking to ensure our platform is inclusive for all learners.</p>
+        </div>
+        
+        <!-- Commitment Banner -->
+        <div class="commitment-banner fade-in">
+            <h3>Our Commitment to Inclusive Education</h3>
+            <p>We are dedicated to ensuring our learning platform meets the highest accessibility standards, providing equal access and opportunity to people with diverse abilities.</p>
+        </div>
+        
+        <!-- Compliance Section -->
+        <div class="content-section fade-in delay-1">
+            <div class="section-header">
+                <div class="section-icon">✓</div>
+                <div class="section-title">Standards Compliance</div>
+            </div>
+            <p>LMS strives to conform to the following accessibility standards and guidelines:</p>
+            
+            <div class="standards-grid">
+                <div class="standard-card">
+                    <div class="standard-icon">Ⓐ</div>
+                    <div class="standard-title">WCAG 2.1</div>
+                    <p>Web Content Accessibility Guidelines</p>
+                    <div class="standard-level">Level AA Conformance</div>
+                </div>
+                <div class="standard-card">
+                    <div class="standard-icon">§</div>
+                    <div class="standard-title">ADA Title III</div>
+                    <p>Americans with Disabilities Act</p>
+                    <div class="standard-level">Compliant</div>
+                </div>
+                <div class="standard-card">
+                    <div class="standard-icon">🇪🇺</div>
+                    <div class="standard-title">EN 301 549</div>
+                    <p>European Accessibility Act</p>
+                    <div class="standard-level">Compliant</div>
+                </div>
+                <div class="standard-card">
+                    <div class="standard-icon">♿</div>
+                    <div class="standard-title">Section 508</div>
+                    <p>U.S. Federal Requirements</p>
+                    <div class="standard-level">Compliant</div>
+                </div>
+            </div>
+            
+            <p style="margin-top: 1.5rem;"><strong>Current Status:</strong> LMS is partially conformant with WCAG 2.1 Level AA. Partially conformant means that some parts of the content do not fully conform to the accessibility standard. We are continuously working to improve accessibility across all platform features.</p>
+        </div>
+        
+        <!-- Accessibility Features -->
+        <div class="content-section fade-in delay-1">
+            <div class="section-header">
+                <div class="section-icon">⚙️</div>
+                <div class="section-title">Accessibility Features</div>
+            </div>
+            <p>Our platform includes the following accessibility features to enhance the learning experience for all users:</p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👁️</div>
+                    <div class="feature-title">Visual Accessibility</div>
+                    <p>High contrast modes, resizable text up to 200%, customizable color schemes, and screen reader compatibility.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎧</div>
+                    <div class="feature-title">Auditory Support</div>
+                    <p>Closed captions for all video content, transcripts for audio materials, and visual alerts for sound-based notifications.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-title">Keyboard Navigation</div>
+                    <div class="feature-icon">⌨️</div>
+                    <p>Full keyboard operability, logical tab order, visible focus indicators, and keyboard shortcuts for common actions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🖱️</div>
+                    <div class="feature-title">Motor & Mobility</div>
+                    <p>Large click targets, sufficient time limits, motion reduction options, and voice command compatibility.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <div class="feature-title">Cognitive Support</div>
+                    <p>Consistent navigation, clear instructions, simplified layouts, and options to reduce distractions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-title">Mobile Accessibility</div>
+                    <p>Responsive design that works across devices, touch-friendly interfaces, and mobile screen reader support.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progress & Roadmap -->
+        <div class="progress-section fade-in delay-2">
+            <div class="section-header">
+                <div class="section-icon">📈</div>
+                <div class="section-title">Accessibility Progress & Roadmap</div>
+            </div>
+            <p>We are continuously improving our platform's accessibility. Here's our current progress and planned improvements:</p>
+            
+            <div class="progress-item">
+                <div class="progress-header">
+                    <div class="progress-title">Platform Core Accessibility</div>
+                    <div class="progress-percentage">95%</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 95%;"></div>
+                </div>
+            </div>
+            
+            <div class="progress-item">
+                <div class="progress-header">
+                    <div class="progress-title">Video Player Accessibility</div>
+                    <div class="progress-percentage">88%</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 88%;"></div>
+                </div>
+            </div>
+            
+            <div class="progress-item">
+                <div class="progress-header">
+                    <div class="progress-title">Assessment Tools</div>
+                    <div class="progress-percentage">75%</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%;"></div>
+                </div>
+            </div>
+            
+            <div class="progress-item">
+                <div class="progress-header">
+                    <div class="progress-title">Mobile App Accessibility</div>
+                    <div class="progress-percentage">92%</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 92%;"></div>
+                </div>
+            </div>
+            
+            <h4 style="margin-top: 2rem; margin-bottom: 1rem; color: var(--primary-dark);">Planned Improvements (2026)</h4>
+            <ul class="resource-list">
+                <li>✅ Enhanced screen reader support for complex interactive elements</li>
+                <li>✅ Alternative input methods for assessments (speech-to-text)</li>
+                <li>🔲 Personalized accessibility profiles for users</li>
+                <li>🔲 Advanced color customization beyond high contrast modes</li>
+                <li>🔲 Integration with third-party assistive technologies</li>
+            </ul>
+        </div>
+        
+        <!-- Contact & Reporting -->
+        <div class="contact-section fade-in delay-2">
+            <div class="section-header">
+                <div class="section-icon">📞</div>
+                <div class="section-title">Report Accessibility Issues</div>
+            </div>
+            <p>We welcome feedback on the accessibility of LMS. Please let us know if you encounter accessibility barriers:</p>
+            
+            <div class="contact-form" id="contact-form">
+                <div class="form-group">
+                    <label for="name" class="form-label">Your Name</label>
+                    <input type="text" id="name" class="form-input" placeholder="Enter your name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" id="email" class="form-input" placeholder="Enter your email address">
+                </div>
+                
+                <div class="form-group">
+                    <label for="issue-type" class="form-label">Type of Issue</label>
+                    <select id="issue-type" class="form-select">
+                        <option value="">Select an issue type</option>
+                        <option value="visual">Visual Accessibility</option>
+                        <option value="auditory">Auditory/Hearing</option>
+                        <option value="motor">Motor/Physical</option>
+                        <option value="cognitive">Cognitive/Learning</option>
+                        <option value="navigation">Navigation/Keyboard</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description" class="form-label">Issue Description</label>
+                    <textarea id="description" class="form-textarea" placeholder="Please describe the accessibility issue you encountered. Include the page URL and specific details about the problem."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="suggestion" class="form-label">Suggested Solution (Optional)</label>
+                    <textarea id="suggestion" class="form-textarea" placeholder="If you have a suggestion for how we could fix or improve this, please share it here."></textarea>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="followup" checked>
+                    <label for="followup">I would like to receive follow-up about this issue</label>
+                </div>
+                
+                <div class="button-group">
+                    <button type="button" class="btn btn-accent" id="submit-report">
+                        📨 Submit Report
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="reset-form">
+                        ↺ Clear Form
+                    </button>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                <h4 style="color: var(--primary-dark); margin-bottom: 1rem;">Alternative Contact Methods</h4>
+                <p>You can also contact us about accessibility issues through:</p>
+                <ul class="resource-list">
+                    <li><strong>Email:</strong> <a href="mailto:accessibility@lms.com">accessibility@lms.com</a></li>
+                    <li><strong>Phone:</strong> <a href="tel:+1-800-555-ACCESS">1-800-555-ACCESS (2223)</a> (TTY available)</li>
+                    <li><strong>Mail:</strong> LMS Accessibility Team, 123 Education Ave, Learning City, LC 12345</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Response Time:</strong> We aim to respond to all accessibility feedback within 3 business days.</p>
+            </div>
+        </div>
+        
+        <!-- Additional Resources -->
+        <div class="content-section fade-in delay-3">
+            <div class="section-header">
+                <div class="section-icon">📚</div>
+                <div class="section-title">Additional Resources</div>
+            </div>
+            <p>Learn more about digital accessibility and how to make the most of assistive technologies:</p>
+            
+            <ul class="resource-list">
+                <li><a href="https://www.w3.org/WAI/" target="_blank" rel="noopener">W3C Web Accessibility Initiative (WAI)</a> - International standards and resources</li>
+                <li><a href="https://webaim.org/" target="_blank" rel="noopener">WebAIM</a> - Practical accessibility guidance and tools</li>
+                <li><a href="accessibility-guide.html">LMS Accessibility User Guide</a> - Platform-specific accessibility features</li>
+                <li><a href="instructor-accessibility.html">Accessibility Guide for Instructors</a> - Creating accessible course content</li>
+                <li><a href="https://www.ada.gov/" target="_blank" rel="noopener">ADA.gov</a> - Americans with Disabilities Act information</li>
+                <li><a href="vpats.html">View our VPAT (Voluntary Product Accessibility Template)</a></li>
+            </ul>
+        </div>
+        
+        <!-- Confirmation Message (Hidden) -->
+        <div class="confirmation" id="confirmation-message">
+            <p>Thank you for your feedback! Your accessibility report has been submitted. We will review it and contact you within 3 business days.</p>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="home.html">Home</a>
+                <a href="courses.html">Courses</a>
+                <a href="teach.html">Teach</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="cookies.html">Cookie Settings</a>
+                <a href="site.html">Site Map</a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Learning Management System (LMS). All rights reserved.<br>
+                Committed to inclusive education and digital accessibility.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // DOM Elements
+        const submitBtn = document.getElementById('submit-report');
+        const resetBtn = document.getElementById('reset-form');
+        const confirmation = document.getElementById('confirmation-message');
+        const contactForm = document.getElementById('contact-form');
+        
+        // Form validation and submission
+        submitBtn.addEventListener('click', function() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const issueType = document.getElementById('issue-type').value;
+            const description = document.getElementById('description').value.trim();
+            
+            // Basic validation
+            if (!name || !email || !issueType || !description) {
+                alert('Please fill in all required fields: Name, Email, Issue Type, and Description.');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            
+            // Simulate form submission
+            console.log('Accessibility Report Submitted:', {
+                name,
+                email,
+                issueType,
+                description,
+                suggestion: document.getElementById('suggestion').value.trim(),
+                followup: document.getElementById('followup').checked
+            });
+            
+            // Show confirmation message
+            confirmation.classList.add('show');
+            
+            // Reset form after 1 second
+            setTimeout(() => {
+                document.getElementById('contact-form').reset();
+            }, 1000);
+            
+            // Hide confirmation after 5 seconds
+            setTimeout(() => {
+                confirmation.classList.remove('show');
+            }, 5000);
+            
+            // In a real implementation, you would send this data to your server
+            // For now, we'll just log it to the console
+        });
+        
+        // Reset form
+        resetBtn.addEventListener('click', function() {
+            document.getElementById('contact-form').reset();
+        });
+        
+        // Animate progress bars on scroll
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            
+            const observerOptions = {
+                threshold: 0.5,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const progressFill = entry.target;
+                        const width = progressFill.style.width;
+                        progressFill.style.width = '0%';
+                        
+                        // Trigger reflow
+                        progressFill.offsetHeight;
+                        
+                        // Animate to the target width
+                        setTimeout(() => {
+                            progressFill.style.width = width;
+                        }, 300);
+                        
+                        observer.unobserve(progressFill);
+                    }
+                });
+            }, observerOptions);
+            
+            progressBars.forEach(bar => {
+                observer.observe(bar);
+            });
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animations to sections
+            const sections = document.querySelectorAll('.content-section, .progress-section, .contact-section');
+            
+            sections.forEach((section, index) => {
+                section.style.animationDelay = `${index * 0.1}s`;
+                section.classList.add('fade-in');
+            });
+            
+            // Animate progress bars
+            setTimeout(animateProgressBars, 500);
+            
+            // Set focus to the first form field if user skipped to main content
+            const skipLink = document.querySelector('.skip-link');
+            const firstInput = document.getElementById('name');
+            
+            skipLink.addEventListener('click', function() {
+                setTimeout(() => {
+                    firstInput.focus();
+                }, 100);
+            });
+            
+            // Make the page more keyboard accessible
+            document.addEventListener('keydown', function(e) {
+                // Add custom keyboard shortcuts if needed
+                if (e.altKey && e.key === '1') {
+                    document.querySelector('.skip-link').focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

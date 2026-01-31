@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Map - Learning Management System</title>
+<style>
+    /* Base Styles */
+    :root {
+        --primary-color: #3a6ea5;
+        --primary-dark: #2c5282;
+        --secondary-color: #f0f7ff;
+        --accent-color: #10b981;
+        --text-color: #333;
+        --light-text: #666;
+        --border-color: #e5e7eb;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --radius: 10px;
+        --transition: all 0.3s ease;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: var(--text-color);
+        background-color: #f9fafb;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    /* Header */
+    header {
+        background-color: white;
+        box-shadow: var(--shadow);
+        padding: 1.5rem 2rem;
+    }
+    
+    .header-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--primary-dark);
+    }
+    
+    .logo-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        font-size: 1.2rem;
+    }
+    
+    .logo-text h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+    
+    .logo-text p {
+        font-size: 0.9rem;
+        color: var(--light-text);
+    }
+    
+    .back-home {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        transition: var(--transition);
+    }
+    
+    .back-home:hover {
+        color: var(--primary-dark);
+        gap: 8px;
+    }
+    
+    /* Main Content */
+    main {
+        flex: 1;
+        max-width: 1200px;
+        width: 90%;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+    
+    .page-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+    }
+    
+    .page-header h2 {
+        font-size: 2.2rem;
+        color: var(--primary-dark);
+        margin-bottom: 0.8rem;
+        font-weight: 800;
+    }
+    
+    .page-header p {
+        color: var(--light-text);
+        font-size: 1.1rem;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    /* Search Section */
+    .search-section {
+        background-color: white;
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        margin-bottom: 2.5rem;
+        box-shadow: var(--shadow);
+        text-align: center;
+    }
+    
+    .search-container {
+        max-width: 700px;
+        margin: 0 auto;
+        position: relative;
+    }
+    
+    .search-icon {
+        position: absolute;
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--light-text);
+    }
+    
+    .search-input {
+        width: 100%;
+        padding: 1rem 1rem 1rem 3rem;
+        border: 2px solid var(--border-color);
+        border-radius: var(--radius);
+        font-size: 1rem;
+        transition: var(--transition);
+    }
+    
+    .search-input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(58, 110, 165, 0.1);
+    }
+    
+    .search-hint {
+        margin-top: 0.8rem;
+        color: var(--light-text);
+        font-size: 0.9rem;
+    }
+    
+    /* Sitemap Categories */
+    .sitemap-categories {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+    
+    .category-card {
+        background-color: white;
+        border-radius: var(--radius);
+        padding: 1.8rem;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        border-top: 4px solid var(--primary-color);
+    }
+    
+    .category-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .category-card.instructors {
+        border-top-color: #10b981;
+    }
+    
+    .category-card.learners {
+        border-top-color: #3a6ea5;
+    }
+    
+    .category-card.company {
+        border-top-color: #8b5cf6;
+    }
+    
+    .category-card.legal {
+        border-top-color: #f59e0b;
+    }
+    
+    .category-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 1.2rem;
+    }
+    
+    .category-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.3rem;
+    }
+    
+    .category-icon.teaching {
+        background-color: #10b981;
+    }
+    
+    .category-icon.learning {
+        background-color: #3a6ea5;
+    }
+    
+    .category-icon.resources {
+        background-color: #8b5cf6;
+    }
+    
+    .category-icon.legal {
+        background-color: #f59e0b;
+    }
+    
+    .category-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+    }
+    
+    .category-description {
+        color: var(--light-text);
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+    }
+    
+    .category-links {
+        list-style: none;
+    }
+    
+    .category-links li {
+        margin-bottom: 0.8rem;
+        padding-bottom: 0.8rem;
+        border-bottom: 1px solid var(--border-color);
+    }
+    
+    .category-links li:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+    
+    .category-links a {
+        text-decoration: none;
+        color: var(--text-color);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: var(--transition);
+        padding: 0.3rem 0;
+    }
+    
+    .category-links a:hover {
+        color: var(--primary-color);
+        padding-left: 5px;
+    }
+    
+    .link-icon {
+        color: var(--primary-color);
+        font-size: 0.9rem;
+    }
+    
+    /* Quick Stats */
+    .quick-stats {
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        border-radius: var(--radius);
+        padding: 2rem;
+        margin-bottom: 3rem;
+        color: white;
+        text-align: center;
+    }
+    
+    .stats-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+    }
+    
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .stat-item {
+        background-color: rgba(255, 255, 255, 0.1);
+        padding: 1.2rem;
+        border-radius: var(--radius);
+        backdrop-filter: blur(10px);
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+        font-size: 0.95rem;
+        opacity: 0.9;
+    }
+    
+    /* Breadcrumb */
+    .breadcrumb {
+        background-color: white;
+        border-radius: var(--radius);
+        padding: 1rem 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        font-size: 0.9rem;
+    }
+    
+    .breadcrumb a {
+        color: var(--primary-color);
+        text-decoration: none;
+    }
+    
+    .breadcrumb a:hover {
+        text-decoration: underline;
+    }
+    
+    .breadcrumb span {
+        color: var(--light-text);
+    }
+    
+    /* Footer */
+    footer {
+        background-color: var(--primary-dark);
+        color: white;
+        padding: 2rem;
+        margin-top: auto;
+    }
+    
+    .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1.5rem;
+    }
+    
+    .footer-links {
+        display: flex;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+    
+    .footer-links a {
+        color: white;
+        text-decoration: none;
+        transition: var(--transition);
+        font-weight: 500;
+    }
+    
+    .footer-links a:hover {
+        color: #cbd5e0;
+        text-decoration: underline;
+    }
+    
+    .copyright {
+        font-size: 0.95rem;
+        opacity: 0.9;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .header-content {
+            flex-direction: column;
+            gap: 1rem;
+            text-align: center;
+        }
+        
+        .sitemap-categories {
+            grid-template-columns: 1fr;
+        }
+        
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .page-header h2 {
+            font-size: 1.8rem;
+        }
+        
+        .category-card {
+            padding: 1.5rem;
+        }
+    }
+    
+    /* Animation */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+        animation: fadeIn 0.5s ease forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    
+    /* Search Results */
+    .search-highlight {
+        background-color: #fff9db;
+        border-radius: 4px;
+        padding: 0 2px;
+    }
+    
+    .no-results {
+        text-align: center;
+        padding: 2rem;
+        color: var(--light-text);
+        font-style: italic;
+    }
+</style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="home.html" class="logo">
+                <div class="logo-icon">LMS</div>
+                <div class="logo-text">
+                    <h1>Learning Management System</h1>
+                    <p>Your path to knowledge</p>
+                </div>
+            </a>
+            <a href="index.html" class="back-home">
+                ← Back to Home
+            </a>
+        </div>
+    </header>
+    
+    <main>
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="home.html">Home</a> &gt; <span>Site Map</span>
+        </div>
+        
+        <!-- Page Header -->
+        <div class="page-header">
+            <h2>LMS Site Map</h2>
+            <p>Navigate through our comprehensive learning platform. Find all important pages and resources organized by category.</p>
+        </div>
+        
+        <!-- Search Section -->
+        <div class="search-section fade-in">
+            <div class="search-container">
+                <div class="search-icon">🔍</div>
+                <input type="text" class="search-input" id="search-input" placeholder="Search for pages, resources, or topics...">
+            </div>
+            <p class="search-hint">Type to filter the site map. We'll highlight matching pages as you type.</p>
+        </div>
+        
+        <!-- Quick Stats -->
+        <div class="quick-stats fade-in">
+            <div class="stats-title">LMS at a Glance</div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" id="course-count">1,250+</div>
+                    <div class="stat-label">Courses Available</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="instructor-count">350+</div>
+                    <div class="stat-label">Expert Instructors</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="student-count">85,000+</div>
+                    <div class="stat-label">Active Learners</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="page-count">50+</div>
+                    <div class="stat-label">Helpful Pages</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sitemap Categories -->
+        <div class="sitemap-categories">
+            <!-- For Instructors -->
+            <div class="category-card instructors fade-in delay-1">
+                <div class="category-header">
+                    <div class="category-icon teaching">👨‍🏫</div>
+                    <div class="category-title">For Instructors</div>
+                </div>
+                <p class="category-description">Resources and tools for educators and content creators to build and share knowledge on our platform.</p>
+                <ul class="category-links">
+                    <li><a href="teach.html"><span class="link-icon">▶</span> Teach on LMS</a></li>
+                    <li><a href="instructor-guide.html"><span class="link-icon">▶</span> Instructor Guide</a></li>
+                    <li><a href="course-creation.html"><span class="link-icon">▶</span> Course Creation Tools</a></li>
+                    <li><a href="instructor-community.html"><span class="link-icon">▶</span> Instructor Community</a></li>
+                    <li><a href="revenue-sharing.html"><span class="link-icon">▶</span> Revenue Sharing</a></li>
+                    <li><a href="instructor-resources.html"><span class="link-icon">▶</span> Teaching Resources</a></li>
+                </ul>
+            </div>
+            
+            <!-- For Learners -->
+            <div class="category-card learners fade-in delay-2">
+                <div class="category-header">
+                    <div class="category-icon learning">📚</div>
+                    <div class="category-title">For Learners</div>
+                </div>
+                <p class="category-description">Everything you need to start, continue, or advance your learning journey with our platform.</p>
+                <ul class="category-links">
+                    <li><a href="courses.html"><span class="link-icon">▶</span> Browse Courses</a></li>
+                    <li><a href="learning-paths.html"><span class="link-icon">▶</span> Learning Paths</a></li>
+                    <li><a href="app.html"><span class="link-icon">▶</span> Get the Mobile App</a></li>
+                    <li><a href="certifications.html"><span class="link-icon">▶</span> Certifications</a></li>
+                    <li><a href="student-discounts.html"><span class="link-icon">▶</span> Student Discounts</a></li>
+                    <li><a href="career-center.html"><span class="link-icon">▶</span> Career Center</a></li>
+                </ul>
+            </div>
+            
+            <!-- Company & Resources -->
+            <div class="category-card company fade-in delay-3">
+                <div class="category-header">
+                    <div class="category-icon resources">🏢</div>
+                    <div class="category-title">Company & Resources</div>
+                </div>
+                <p class="category-description">Learn about our mission, get support, and explore additional resources and opportunities.</p>
+                <ul class="category-links">
+                    <li><a href="about.html"><span class="link-icon">▶</span> About Us</a></li>
+                    <li><a href="contact.html"><span class="link-icon">▶</span> Contact Us</a></li>
+                    <li><a href="blog.html"><span class="link-icon">▶</span> Blog & Articles</a></li>
+                    <li><a href="help.html"><span class="link-icon">▶</span> Help & Support Center</a></li>
+                    <li><a href="affiliate.html"><span class="link-icon">▶</span> Affiliate Program</a></li>
+                    <li><a href="investors.html"><span class="link-icon">▶</span> Investors</a></li>
+                </ul>
+            </div>
+            
+            <!-- Legal & Policies -->
+            <div class="category-card legal fade-in delay-4">
+                <div class="category-header">
+                    <div class="category-icon legal">⚖️</div>
+                    <div class="category-title">Legal & Policies</div>
+                </div>
+                <p class="category-description">Our policies, terms, and legal information to ensure transparency and protect all users.</p>
+                <ul class="category-links">
+                    <li><a href="terms.html"><span class="link-icon">▶</span> Terms of Service</a></li>
+                    <li><a href="privacy.html"><span class="link-icon">▶</span> Privacy Policy</a></li>
+                    <li><a href="cookies.html"><span class="link-icon">▶</span> Cookie Settings</a></li>
+                    <li><a href="accessibility.html"><span class="link-icon">▶</span> Accessibility Statement</a></li>
+                    <li><a href="copyright.html"><span class="link-icon">▶</span> Copyright Policy</a></li>
+                    <li><a href="data-request.html"><span class="link-icon">▶</span> Data Request Form</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Additional Resources -->
+        <div class="search-section fade-in">
+            <h3 style="margin-bottom: 1rem; color: var(--primary-dark);">Additional Resources</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                <a href="faq.html" style="display: block; background-color: var(--secondary-color); padding: 1rem; border-radius: var(--radius); text-decoration: none; color: var(--text-color); transition: var(--transition);">
+                    <div style="font-weight: 600; color: var(--primary-color); margin-bottom: 0.3rem;">📋 FAQ</div>
+                    <div style="font-size: 0.9rem; color: var(--light-text);">Frequently asked questions and answers</div>
+                </a>
+                <a href="system-status.html" style="display: block; background-color: var(--secondary-color); padding: 1rem; border-radius: var(--radius); text-decoration: none; color: var(--text-color); transition: var(--transition);">
+                    <div style="font-weight: 600; color: var(--primary-color); margin-bottom: 0.3rem;">🔧 System Status</div>
+                    <div style="font-size: 0.9rem; color: var(--light-text);">Check platform availability and issues</div>
+                </a>
+                <a href="suggest-feature.html" style="display: block; background-color: var(--secondary-color); padding: 1rem; border-radius: var(--radius); text-decoration: none; color: var(--text-color); transition: var(--transition);">
+                    <div style="font-weight: 600; color: var(--primary-color); margin-bottom: 0.3rem;">💡 Suggest a Feature</div>
+                    <div style="font-size: 0.9rem; color: var(--light-text);">Help us improve the platform</div>
+                </a>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="courses.html">Courses</a>
+                <a href="teach.html">Teach</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+                <a href="sitemap.html">Site Map</a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Learning Management System (LMS). All rights reserved.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // DOM Elements
+        const searchInput = document.getElementById('search-input');
+        const allLinks = document.querySelectorAll('.category-links a');
+        const categoryCards = document.querySelectorAll('.category-card');
+        
+        // Initialize stats with animation
+        function animateStats() {
+            const stats = [
+                { id: 'course-count', target: 1250, suffix: '+' },
+                { id: 'instructor-count', target: 350, suffix: '+' },
+                { id: 'student-count', target: 85000, suffix: '+' },
+                { id: 'page-count', target: 50, suffix: '+' }
+            ];
+            
+            stats.forEach(stat => {
+                const element = document.getElementById(stat.id);
+                let current = 0;
+                const increment = stat.target / 50; // Animate over 50 steps
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= stat.target) {
+                        current = stat.target;
+                        clearInterval(timer);
+                    }
+                    element.textContent = Math.floor(current) + stat.suffix;
+                }, 20);
+            });
+        }
+        
+        // Search functionality
+        function filterSitemap() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                // Reset all links and show all categories
+                allLinks.forEach(link => {
+                    link.style.display = 'flex';
+                    link.innerHTML = link.innerHTML.replace(/<span class="search-highlight">|<\/span>/g, '');
+                });
+                
+                categoryCards.forEach(card => {
+                    card.style.display = 'block';
+                });
+                
+                // Remove any "no results" message
+                const noResults = document.querySelector('.no-results');
+                if (noResults) noResults.remove();
+                
+                return;
+            }
+            
+            let hasResults = false;
+            
+            // Filter links in each category
+            categoryCards.forEach(card => {
+                const links = card.querySelectorAll('.category-links a');
+                let categoryHasResults = false;
+                
+                links.forEach(link => {
+                    const linkText = link.textContent.toLowerCase();
+                    if (linkText.includes(searchTerm)) {
+                        categoryHasResults = true;
+                        hasResults = true;
+                        link.style.display = 'flex';
+                        
+                        // Highlight the search term
+                        const originalHTML = link.innerHTML;
+                        const highlightedHTML = originalHTML.replace(
+                            new RegExp(`(${searchTerm})`, 'gi'),
+                            '<span class="search-highlight">$1</span>'
+                        );
+                        link.innerHTML = highlightedHTML;
+                    } else {
+                        link.style.display = 'none';
+                    }
+                });
+                
+                // Show or hide the category card based on results
+                card.style.display = categoryHasResults ? 'block' : 'none';
+            });
+            
+            // Show "no results" message if needed
+            if (!hasResults) {
+                // Remove any existing message
+                const existingNoResults = document.querySelector('.no-results');
+                if (existingNoResults) existingNoResults.remove();
+                
+                // Create and add new message
+                const noResults = document.createElement('div');
+                noResults.className = 'no-results';
+                noResults.innerHTML = `
+                    <p>No pages found matching "<strong>${searchTerm}</strong>"</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Try a different search term or browse the categories above.</p>
+                `;
+                
+                // Insert after the search section
+                const searchSection = document.querySelector('.search-section');
+                searchSection.parentNode.insertBefore(noResults, searchSection.nextSibling);
+            } else {
+                // Remove "no results" message if it exists
+                const noResults = document.querySelector('.no-results');
+                if (noResults) noResults.remove();
+            }
+        }
+        
+        // Add event listeners
+        searchInput.addEventListener('input', filterSitemap);
+        
+        // Add click tracking for analytics (simulated)
+        allLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                console.log(`Navigating to: ${this.getAttribute('href')}`);
+                // In a real implementation, you would send this data to your analytics platform
+            });
+        });
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            animateStats();
+            
+            // Add animation to category cards on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+            
+            categoryCards.forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

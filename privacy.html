@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy - LMS | Data Protection & Privacy</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary: #007bff;
+    --primary-dark: #0056b3;
+    --secondary: #6c757d;
+    --light: #f8f9fa;
+    --dark: #343a40;
+    --accent: #17a2b8;
+    --success: #28a745;
+    --warning: #ffc107;
+    --danger: #dc3545;
+    --purple: #6f42c1;
+    --orange: #fd7e14;
+    --green: #20c997;
+    --indigo: #6610f2;
+    --teal: #20c997;
+    --cyan: #17a2b8;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Styles */
+header {
+    background: linear-gradient(90deg, var(--teal) 0%, var(--cyan) 100%);
+    color: white;
+    padding: 1.2rem 0;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.logo i {
+    font-size: 2rem;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0.8rem;
+    border-radius: 5px;
+    transition: var(--transition);
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.mobile-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Hero Section */
+.privacy-hero {
+    padding: 4rem 0;
+    background: linear-gradient(rgba(32, 201, 151, 0.85), rgba(23, 162, 184, 0.9)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    opacity: 0.9;
+}
+
+.privacy-badges {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.privacy-badge {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.privacy-badge i {
+    font-size: 1.2rem;
+}
+
+.last-updated {
+    background-color: rgba(255, 255, 255, 0.15);
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    margin-top: 2rem;
+}
+
+/* Privacy Layout */
+.privacy-layout {
+    display: flex;
+    gap: 3rem;
+    padding: 3rem 0 5rem;
+    background-color: white;
+}
+
+.privacy-sidebar {
+    flex: 1;
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+
+.privacy-main {
+    flex: 2;
+}
+
+/* Sidebar Navigation */
+.sidebar-widget {
+    background-color: var(--light);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+}
+
+.widget-title {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: var(--dark);
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid #dee2e6;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.widget-title i {
+    color: var(--teal);
+}
+
+.privacy-nav {
+    list-style: none;
+}
+
+.privacy-nav li {
+    margin-bottom: 0.5rem;
+}
+
+.privacy-nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--dark);
+    text-decoration: none;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    transition: var(--transition);
+    border-left: 3px solid transparent;
+}
+
+.privacy-nav a:hover {
+    background-color: rgba(32, 201, 151, 0.1);
+    color: var(--teal);
+    border-left-color: var(--teal);
+    padding-left: 1.2rem;
+}
+
+.privacy-nav a.active {
+    background-color: rgba(32, 201, 151, 0.1);
+    color: var(--teal);
+    border-left-color: var(--teal);
+    font-weight: 500;
+}
+
+.privacy-nav a i {
+    width: 20px;
+    text-align: center;
+}
+
+.quick-controls {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--cyan) 100%);
+    color: white;
+}
+
+.quick-controls .widget-title {
+    color: white;
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.quick-controls .widget-title i {
+    color: white;
+}
+
+.control-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.control-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.control-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.control-icon {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.3);
+    transition: var(--transition);
+    border-radius: 24px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: var(--transition);
+    border-radius: 50%;
+}
+
+input:checked + .toggle-slider {
+    background-color: white;
+}
+
+input:checked + .toggle-slider:before {
+    transform: translateX(26px);
+    background-color: var(--teal);
+}
+
+.control-btn {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    background-color: white;
+    color: var(--teal);
+    border-radius: 6px;
+    font-weight: 500;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.control-btn:hover {
+    background-color: #f8f9fa;
+    transform: translateY(-2px);
+}
+
+/* Privacy Content */
+.privacy-section {
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.privacy-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.section-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--cyan) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+
+.section-intro {
+    color: var(--secondary);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+.privacy-content {
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.privacy-content h3 {
+    font-size: 1.3rem;
+    margin: 2rem 0 1rem;
+    color: var(--dark);
+    padding-left: 1rem;
+    border-left: 4px solid var(--teal);
+}
+
+.privacy-content h4 {
+    font-size: 1.1rem;
+    margin: 1.5rem 0 0.8rem;
+    color: var(--dark);
+}
+
+.privacy-content p {
+    margin-bottom: 1.2rem;
+}
+
+.privacy-content ul, .privacy-content ol {
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+}
+
+.privacy-content li {
+    margin-bottom: 0.8rem;
+}
+
+.privacy-content ul li::marker {
+    color: var(--teal);
+}
+
+.privacy-content blockquote {
+    border-left: 4px solid var(--teal);
+    padding-left: 1.5rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: var(--secondary);
+}
+
+/* Data Table */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.data-table th, .data-table td {
+    padding: 1rem;
+    border: 1px solid #dee2e6;
+    text-align: left;
+}
+
+.data-table th {
+    background-color: rgba(32, 201, 151, 0.1);
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.data-table tr:nth-child(even) {
+    background-color: var(--light);
+}
+
+/* Notice Boxes */
+.privacy-notice {
+    background-color: #d1ecf1;
+    border-left: 4px solid var(--cyan);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 0 8px 8px 0;
+}
+
+.privacy-notice h4 {
+    color: #0c5460;
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.privacy-notice h4 i {
+    color: var(--cyan);
+}
+
+.privacy-warning {
+    background-color: #fff3cd;
+    border-left: 4px solid var(--warning);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 0 8px 8px 0;
+}
+
+.privacy-warning h4 {
+    color: #856404;
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.privacy-warning h4 i {
+    color: var(--warning);
+}
+
+/* Data Rights Section */
+.rights-section {
+    background: linear-gradient(rgba(32, 201, 151, 0.03), rgba(23, 162, 184, 0.03));
+    padding: 3rem;
+    border-radius: var(--border-radius);
+    margin-top: 3rem;
+}
+
+.rights-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.rights-header h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
+
+.rights-header p {
+    color: var(--secondary);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.rights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.right-card {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.right-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.right-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--cyan) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    margin: 0 auto 1rem;
+}
+
+.right-card h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    color: var(--dark);
+}
+
+.right-card p {
+    font-size: 0.9rem;
+    color: var(--secondary);
+    margin-bottom: 1rem;
+}
+
+.right-action {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: rgba(32, 201, 151, 0.1);
+    color: var(--teal);
+    border-radius: 6px;
+    font-weight: 500;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.right-action:hover {
+    background-color: rgba(32, 201, 151, 0.2);
+}
+
+/* Contact Section */
+.contact-section {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--cyan) 100%);
+    color: white;
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.contact-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.contact-container h3 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.contact-container p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact-item i {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+    opacity: 0.9;
+}
+
+.contact-item span {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.contact-item strong {
+    font-size: 1.1rem;
+    margin-top: 0.3rem;
+}
+
+.contact-btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background-color: white;
+    color: var(--teal);
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.contact-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark);
+    color: white;
+    padding: 3rem 0 1.5rem;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-column h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: white;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: white;
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.social-icons a:hover {
+    background-color: var(--teal);
+    transform: translateY(-3px);
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.privacy-section, .right-card {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.privacy-section:nth-child(1) { animation-delay: 0.1s; }
+.privacy-section:nth-child(2) { animation-delay: 0.2s; }
+.privacy-section:nth-child(3) { animation-delay: 0.3s; }
+.privacy-section:nth-child(4) { animation-delay: 0.4s; }
+.privacy-section:nth-child(5) { animation-delay: 0.5s; }
+.privacy-section:nth-child(6) { animation-delay: 0.6s; }
+.privacy-section:nth-child(7) { animation-delay: 0.7s; }
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .privacy-layout {
+        flex-direction: column;
+    }
+    
+    .privacy-sidebar {
+        position: static;
+        max-height: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .mobile-toggle {
+        display: block;
+        position: absolute;
+        top: 1.2rem;
+        right: 20px;
+    }
+    
+    nav {
+        width: 100%;
+        display: none;
+    }
+    
+    nav.active {
+        display: block;
+    }
+    
+    nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+    
+    .privacy-hero {
+        padding: 3rem 0;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .privacy-layout {
+        padding: 2rem 0 3rem;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .rights-section, .contact-section {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .sidebar-widget {
+        padding: 1.5rem;
+    }
+    
+    .data-table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="container header-content">
+        <div class="logo">
+            <i class="fas fa-shield-alt"></i>
+            <span>LMS Privacy</span>
+        </div>
+        <div class="mobile-toggle" id="mobileToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="#rights">Your Rights</a></li>
+                <li><a href="#controls">Privacy Controls</a></li>
+                <li><a href="#contact">Contact DPO</a></li>
+                <li><a href="terms.html">Terms of Service</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="privacy-hero">
+        <div class="container hero-content">
+            <h1>Privacy Policy</h1>
+            <p>We are committed to protecting your privacy and being transparent about how we collect, use, and safeguard your personal information.</p>
+            
+            <div class="privacy-badges">
+                <div class="privacy-badge">
+                    <i class="fas fa-lock"></i>
+                    <span>GDPR Compliant</span>
+                </div>
+                <div class="privacy-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Data Encrypted</span>
+                </div>
+                <div class="privacy-badge">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Privacy by Design</span>
+                </div>
+            </div>
+            
+            <div class="last-updated">
+                <i class="fas fa-calendar-alt"></i>
+                Last Updated: June 15, 2026 | Effective: June 15, 2026
+            </div>
+        </div>
+    </section>
+
+    <section class="privacy-layout">
+        <div class="container" style="display: flex; gap: 3rem;">
+            <div class="privacy-sidebar">
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">
+                        <i class="fas fa-list-ol"></i>
+                        Contents
+                    </h3>
+                    <ul class="privacy-nav" id="privacyNav">
+                        <li><a href="#introduction" class="active">
+                            <i class="fas fa-info-circle"></i>
+                            <span>1. Introduction</span>
+                        </a></li>
+                        <li><a href="#collection">
+                            <i class="fas fa-database"></i>
+                            <span>2. Data Collection</span>
+                        </a></li>
+                        <li><a href="#usage">
+                            <i class="fas fa-cogs"></i>
+                            <span>3. Data Usage</span>
+                        </a></li>
+                        <li><a href="#sharing">
+                            <i class="fas fa-share-alt"></i>
+                            <span>4. Data Sharing</span>
+                        </a></li>
+                        <li><a href="#security">
+                            <i class="fas fa-lock"></i>
+                            <span>5. Data Security</span>
+                        </a></li>
+                        <li><a href="#rights">
+                            <i class="fas fa-user-check"></i>
+                            <span>6. Your Rights</span>
+                        </a></li>
+                        <li><a href="#cookies">
+                            <i class="fas fa-cookie-bite"></i>
+                            <span>7. Cookies & Tracking</span>
+                        </a></li>
+                        <li><a href="#children">
+                            <i class="fas fa-child"></i>
+                            <span>8. Children's Privacy</span>
+                        </a></li>
+                        <li><a href="#changes">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>9. Policy Changes</span>
+                        </a></li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-widget quick-controls" id="controls">
+                    <h3 class="widget-title">
+                        <i class="fas fa-sliders-h"></i>
+                        Privacy Controls
+                    </h3>
+                    <div class="control-item">
+                        <div class="control-label">
+                            <div class="control-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">Marketing Emails</div>
+                                <div style="font-size: 0.8rem; opacity: 0.9;">Receive promotional content</div>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="marketingToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="control-item">
+                        <div class="control-label">
+                            <div class="control-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">Analytics Tracking</div>
+                                <div style="font-size: 0.8rem; opacity: 0.9;">Help us improve our services</div>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="analyticsToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="control-item">
+                        <div class="control-label">
+                            <div class="control-icon">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">Personalized Ads</div>
+                                <div style="font-size: 0.8rem; opacity: 0.9;">See relevant advertisements</div>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="adsToggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="control-item">
+                        <div class="control-label">
+                            <div class="control-icon">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">Your Data</div>
+                                <div style="font-size: 0.8rem; opacity: 0.9;">Access or download your data</div>
+                            </div>
+                        </div>
+                        <a href="#" class="control-btn" id="dataRequestBtn">
+                            <i class="fas fa-file-export"></i>
+                            Request Data
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="privacy-main">
+                <section class="privacy-section" id="introduction">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div>
+                            <h2>1. Introduction</h2>
+                            <p class="section-intro">Welcome to LMS's Privacy Policy. We respect your privacy and are committed to protecting your personal data.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="privacy-content">
+                        <p>This Privacy Policy explains how LMS Education Inc. ("LMS", "we", "us", or "our") collects, uses, discloses, and safeguards your information when you use our online learning platform, website, and related services (collectively, the "Services").</p>
+                        
+                        <div class="privacy-notice">
+                            <h4><i class="fas fa-lightbulb"></i> Key Principle</h4>
+                            <p>We believe in transparency and giving you control over your personal information. This policy is designed to help you understand what data we collect, why we collect it, and what we do with it.</p>
+                        </div>
+                        
+                        <h3>1.1 Scope of This Policy</h3>
+                        <p>This Privacy Policy applies to:</p>
+                        <ul>
+                            <li>All users of the LMS platform (students, instructors, visitors)</li>
+                            <li>All data collected through our website, mobile applications, and API</li>
+                            <li>All personal information processed in connection with our Services</li>
+                        </ul>
+                        
+                        <h3>1.2 Data Controller</h3>
+                        <p>LMS Education Inc. is the data controller for the personal information processed through our Services. Our contact information is provided in Section 10 of this policy.</p>
+                        
+                        <h3>1.3 Consent</h3>
+                        <p>By using our Services, you consent to the collection, use, and sharing of your information as described in this Privacy Policy. If you do not agree with our policies and practices, please do not use our Services.</p>
+                    </div>
+                </section>
+                
+                <section class="privacy-section" id="collection">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div>
+                            <h2>2. Data We Collect</h2>
+                            <p class="section-intro">We collect several types of information to provide and improve our Services.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="privacy-content">
+                        <h3>2.1 Information You Provide Directly</h3>
+                        <p>When you create an account, enroll in courses, or interact with our Services, you may provide:</p>
+                        
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Data Category</th>
+                                    <th>Examples</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Account Information</strong></td>
+                                    <td>Name, email, password, profile picture</td>
+                                    <td>Account creation and authentication</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Profile Information</strong></td>
+                                    <td>Bio, location, educational background</td>
+                                    <td>Personalizing your learning experience</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Payment Information</strong></td>
+                                    <td>Billing address, payment method (processed by third parties)</td>
+                                    <td>Processing transactions and subscriptions</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Educational Content</strong></td>
+                                    <td>Course submissions, assignments, forum posts</td>
+                                    <td>Providing educational services and assessment</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Communications</strong></td>
+                                    <td>Support requests, feedback, survey responses</td>
+                                    <td>Customer service and improvement</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <h3>2.2 Information Collected Automatically</h3>
+                        <p>When you use our Services, we automatically collect:</p>
+                        <ul>
+                            <li><strong>Usage Data:</strong> Pages visited, features used, time spent</li>
+                            <li><strong>Device Information:</strong> IP address, browser type, operating system</li>
+                            <li><strong>Location Data:</strong> Approximate location based on IP address</li>
+                            <li><strong>Cookies and Tracking Technologies:</strong> As described in Section 7</li>
+                        </ul>
+                        
+                        <h3>2.3 Information from Third Parties</h3>
+                        <p>We may receive information about you from:</p>
+                        <ul>
+                            <li>Social media platforms when you connect your account</li>
+                            <li>Payment processors when you make purchases</li>
+                            <li>Analytics providers about your interaction with our Services</li>
+                            <li>Educational institutions in enterprise partnerships</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <section class="privacy-section" id="usage">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div>
+                            <h2>3. How We Use Your Data</h2>
+                            <p class="section-intro">We use your information to provide, improve, and personalize our Services.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="privacy-content">
+                        <h3>3.1 Primary Purposes</h3>
+                        <p>We use your information to:</p>
+                        <ul>
+                            <li><strong>Provide and maintain our Services:</strong> Enable course access, track progress, issue certificates</li>
+                            <li><strong>Process transactions:</strong> Handle payments, subscriptions, and refunds</li>
+                            <li><strong>Communicate with you:</strong> Send service updates, support responses, and administrative messages</li>
+                            <li><strong>Personalize your experience:</strong> Recommend courses, customize content, and adapt learning paths</li>
+                            <li><strong>Ensure security:</strong> Detect and prevent fraud, abuse, and security incidents</li>
+                            <li><strong>Improve our Services:</strong> Analyze usage patterns and gather feedback for enhancements</li>
+                            <li><strong>Comply with legal obligations:</strong> Meet regulatory requirements and respond to legal requests</li>
+                        </ul>
+                        
+                        <div class="privacy-notice">
+                            <h4><i class="fas fa-balance-scale"></i> Legal Basis for Processing</h4>
+                            <p>Under GDPR and similar regulations, we process your data based on: (1) your consent, (2) performance of a contract with you, (3) our legitimate interests, and (4) compliance with legal obligations.</p>
+                        </div>
+                        
+                        <h3>3.2 Marketing Communications</h3>
+                        <p>With your consent, we may send you promotional emails about new courses, features, and special offers. You can opt out of marketing communications at any time using the unsubscribe link in our emails or through your account settings.</p>
+                    </div>
+                </section>
+                
+                <section class="privacy-section" id="sharing">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <div>
+                            <h2>4. How We Share Your Data</h2>
+                            <p class="section-intro">We only share your information in limited circumstances as described below.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="privacy-content">
+                        <h3>4.1 Service Providers</h3>
+                        <p>We share information with trusted third-party service providers who assist us in operating our Services, such as:</p>
+                        <ul>
+                            <li><strong>Payment processors:</strong> Stripe, PayPal for transaction processing</li>
+                            <li><strong>Cloud hosting providers:</strong> AWS, Google Cloud for data storage</li>
+                            <li><strong>Analytics services:</strong> Google Analytics, Mixpanel for usage analysis</li>
+                            <li><strong>Email service providers:</strong> SendGrid, Mailchimp for communications</li>
+                            <li><strong>Customer support platforms:</strong> Zendesk, Intercom for support services</li>
+                        </ul>
+                        <p>These providers are contractually obligated to protect your information and only use it for the services they provide to us.</p>
+                        
+                        <h3>4.2 Educational Context</h3>
+                        <p>If you enroll in a course:</p>
+                        <ul>
+                            <li>Instructors can see your name, progress, and assignment submissions</li>
+                            <li>Other students may see your name and forum posts (depending on course settings)</li>
+                            <li>Enterprise customers (for corporate training) may receive progress reports</li>
+                        </ul>
+                        
+                        <div class="privacy-warning">
+                            <h4><i class="fas fa-exclamation-triangle"></i> Important Notice</h4>
+                            <p>Be mindful of what you share in public forums or course discussions, as this information may be visible to other users.</p>
+                        </div>
+                        
+                        <h3>4.3 Legal Requirements</h3>
+                        <p>We may disclose your information if required by law, such as to:</p>
+                        <ul>
+                            <li>Comply with a legal obligation or court order</li>
+                            <li>Protect the rights, property, or safety of LMS, our users, or others</li>
+                            <li>Prevent or investigate possible wrongdoing in connection with our Services</li>
+                            <li>Defend against legal claims</li>
+                        </ul>
+                        
+                        <h3>4.4 Business Transfers</h3>
+                        <p>In the event of a merger, acquisition, or sale of assets, your information may be transferred as part of that transaction. We will notify you of any such change and outline your choices.</p>
+                    </div>
+                </section>
+                
+                <section class="privacy-section" id="security">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div>
+                            <h2>5. Data Security</h2>
+                            <p class="section-intro">We implement robust security measures to protect your information.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="privacy-content">
+                        <h3>5.1 Security Measures</h3>
+                        <p>We employ administrative, technical, and physical security measures designed to protect your information, including:</p>
+                        <ul>
+                            <li><strong>Encryption:</strong> Data in transit (TLS/SSL) and at rest (AES-256)</li>
+                            <li><strong>Access Controls:</strong> Role-based access and least privilege principles</li>
+                            <li><strong>Network Security:</strong> Firewalls, intrusion detection, and DDoS protection</li>
+                            <li><strong>Regular Audits:</strong> Security assessments and penetration testing</li>
+                            <li><strong>Employee Training:</strong> Privacy and security awareness programs</li>
+                        </ul>
+                        
+                        <h3>5.2 Data Retention</h3>
+                        <p>We retain your information only for as long as necessary to fulfill the purposes outlined in this policy, unless a longer retention period is required or permitted by law. Typical retention periods include:</p>
+                        <ul>
+                            <li><strong>Account data:</strong> While your account is active plus 2 years</li>
+                            <li><strong>Payment records:</strong> 7 years for tax and accounting purposes</li>
+                            <li><strong>Course content:</strong> As long as needed for educational records</li>
+                            <li><strong>Communication logs:</strong> 3 years for customer service improvement</li>
+                        </ul>
+                        
+                        <h3>5.3 International Data Transfers</h3>
+                        <p>As a global platform, your information may be transferred to and processed in countries other than your own. We ensure appropriate safeguards are in place for such transfers, including Standard Contractual Clauses approved by the European Commission.</p>
+                    </div>
+                </section>
+                
+                <section class="rights-section" id="rights">
+                    <div class="rights-header">
+                        <h3>Your Privacy Rights</h3>
+                        <p>You have important rights regarding your personal information. Depending on your location, these may include:</p>
+                    </div>
+                    
+                    <div class="rights-grid">
+                        <div class="right-card">
+                            <div class="right-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <h4>Right to Access</h4>
+                            <p>Request a copy of the personal information we hold about you.</p>
+                            <a href="#" class="right-action" id="accessRequest">Request Access</a>
+                        </div>
+                        
+                        <div class="right-card">
+                            <div class="right-icon">
+                                <i class="fas fa-edit"></i>
+                            </div>
+                            <h4>Right to Rectification</h4>
+                            <p>Request correction of inaccurate or incomplete information.</p>
+                            <a href="#" class="right-action">Update Information</a>
+                        </div>
+                        
+                        <div class="right-card">
+                            <div class="right-icon">
+                                <i class="fas fa-trash-alt"></i>
+                            </div>
+                            <h4>Right to Erasure</h4>
+                            <p>Request deletion of your personal information in certain circumstances.</p>
+                            <a href="#" class="right-action">Request Deletion</a>
+                        </div>
+                        
+                        <div class="right-card">
+                            <div class="right-icon">
+                                <i class="fas fa-ban"></i>
+                            </div>
+                            <h4>Right to Restrict</h4>
+                            <p>Request restriction of processing in certain situations.</p>
+                            <a href="#" class="right-action">Restrict Processing</a>
+                        </div>
+                        
+                        <div class="right-card">
+                            <div class="right-icon">
+                                <i class="fas fa-file-export"></i>
+                            </div>
+                            <h4>Right to Portability</h4>
+                            <p>Receive your information in a structured, commonly used format.</p>
+                            <a href="#" class="right-action">Request Data Portability</a>
+                        </div>
+                        
+                        <div class="right-card">
+                            <div class="right-icon">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <h4>Right to Object</h4>
+                            <p>Object to processing based on legitimate interests or for direct marketing.</p>
+                            <a href="#" class="right-action">Object to Processing</a>
+                        </div>
+                    </div>
+                    
+                    <p style="text-align: center; margin-top: 2rem; color: var(--secondary); font-size: 0.9rem;">
+                        To exercise any of these rights, please contact our Data Protection Officer using the information below.
+                    </p>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-container">
+                <h3>Contact Our Data Protection Officer</h3>
+                <p>If you have questions about this Privacy Policy or wish to exercise your privacy rights, please contact our Data Protection Officer.</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Data Protection Officer</span>
+                        <strong>Jennifer Parker</strong>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email</span>
+                        <strong>privacy@lms.com</strong>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>Phone</span>
+                        <strong>+1 (212) 555-7890 ext. 2</strong>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Mailing Address</span>
+                        <strong>123 Privacy St, New York, NY 10001</strong>
+                    </div>
+                </div>
+                
+                <a href="mailto:privacy@lms.com" class="contact-btn">Email DPO</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>LMS Privacy Center</h3>
+                <p>Your trusted resource for understanding how we protect and manage your personal information.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fas fa-rss"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Privacy Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">Data Processing Addendum</a></li>
+                    <li><a href="#">Security Practices</a></li>
+                    <li><a href="#">GDPR Compliance</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="help.html">Help Center</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">Report a Security Issue</a></li>
+                    <li><a href="#">Accessibility</a></li>
+                    <li><a href="#">Status Page</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul class="footer-links">
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="#">Acceptable Use Policy</a></li>
+                    <li><a href="#">Instructor Agreement</a></li>
+                    <li><a href="#">Copyright Policy</a></li>
+                    <li><a href="#">Impressum</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 LMS Education Inc. All rights reserved. | <a href="privacy.html" style="color: #aaa;">Privacy Policy</a> | <a href="terms.html" style="color: #aaa;">Terms of Service</a></p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">This is a demo page for educational purposes. LMS is a fictional company.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mainNav = document.getElementById('mainNav');
+    
+    mobileToggle.addEventListener('click', function() {
+        mainNav.classList.toggle('active');
+        const icon = mobileToggle.querySelector('i');
+        if (mainNav.classList.contains('active')) {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+        } else {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+    });
+    
+    // Privacy navigation highlighting
+    const privacyNav = document.getElementById('privacyNav');
+    const navLinks = privacyNav.querySelectorAll('a');
+    const sections = document.querySelectorAll('.privacy-section, .rights-section');
+    
+    function highlightNavOnScroll() {
+        let currentSection = '';
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 100;
+            const sectionHeight = section.clientHeight;
+            const sectionId = section.getAttribute('id');
+            
+            if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                currentSection = sectionId;
+            }
+        });
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${currentSection}`) {
+                link.classList.add('active');
+            }
+        });
+    }
+    
+    // Smooth scrolling for navigation links
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            
+            if (targetElement) {
+                // Update active state
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Scroll to section
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // Track scroll for highlighting
+    window.addEventListener('scroll', highlightNavOnScroll);
+    
+    // Initialize highlighting
+    highlightNavOnScroll();
+    
+    // Privacy control toggles
+    const marketingToggle = document.getElementById('marketingToggle');
+    const analyticsToggle = document.getElementById('analyticsToggle');
+    const adsToggle = document.getElementById('adsToggle');
+    
+    marketingToggle.addEventListener('change', function() {
+        showPrivacyNotification(
+            this.checked ? 
+            'Marketing emails enabled. You will receive promotional content.' : 
+            'Marketing emails disabled. You will only receive essential service communications.',
+            this.checked ? 'success' : 'info'
+        );
+    });
+    
+    analyticsToggle.addEventListener('change', function() {
+        showPrivacyNotification(
+            this.checked ? 
+            'Analytics tracking enabled. Thank you for helping us improve our services.' : 
+            'Analytics tracking disabled. Your usage data will not be used for analytics.',
+            this.checked ? 'success' : 'info'
+        );
+    });
+    
+    adsToggle.addEventListener('change', function() {
+        showPrivacyNotification(
+            this.checked ? 
+            'Personalized ads enabled. You may see more relevant advertisements.' : 
+            'Personalized ads disabled. You will see generic advertisements.',
+            this.checked ? 'success' : 'info'
+        );
+    });
+    
+    // Data request buttons
+    const dataRequestBtn = document.getElementById('dataRequestBtn');
+    const accessRequestBtn = document.getElementById('accessRequest');
+    
+    [dataRequestBtn, accessRequestBtn].forEach(btn => {
+        if (btn) {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showDataRequestModal();
+            });
+        }
+    });
+    
+    // Other rights actions
+    document.querySelectorAll('.right-action').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const action = this.textContent.trim();
+            showPrivacyNotification(`Your ${action} request has been submitted. Our Data Protection Officer will contact you within 30 days.`, 'success');
+        });
+    });
+    
+    function showDataRequestModal() {
+        const modal = document.createElement('div');
+        modal.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease-out;
+        `;
+        
+        modal.innerHTML = `
+            <div style="background-color: white; padding: 2.5rem; border-radius: var(--border-radius); max-width: 500px; width: 90%; box-shadow: var(--shadow);">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--teal) 0%, var(--cyan) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: white; font-size: 2rem;">
+                        <i class="fas fa-file-export"></i>
+                    </div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--dark);">Data Access Request</h3>
+                    <p style="color: var(--secondary); margin-bottom: 2rem;">We will prepare a report of all personal data we hold about you. Where would you like us to send it?</p>
+                </div>
+                
+                <form id="dataRequestForm" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--dark);">Email Address</label>
+                        <input type="email" required style="width: 100%; padding: 1rem; border: 2px solid #e9ecef; border-radius: 8px; font-size: 1rem; transition: var(--transition);" placeholder="your.email@example.com">
+                    </div>
+                    
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--dark);">Data Format</label>
+                        <div style="display: flex; gap: 1rem;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="radio" name="format" value="pdf" checked>
+                                <span>PDF Document</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="radio" name="format" value="csv">
+                                <span>CSV Spreadsheet</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="radio" name="format" value="json">
+                                <span>JSON File</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;">
+                        <button type="submit" style="padding: 1rem 2rem; background-color: var(--teal); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: var(--transition);">
+                            Submit Request
+                        </button>
+                        <button type="button" id="cancelRequest" style="padding: 1rem 2rem; background-color: transparent; color: var(--dark); border: 1px solid #dee2e6; border-radius: 8px; font-weight: 600; cursor: pointer; transition: var(--transition);">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        `;
+        
+        // Add animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        document.body.appendChild(modal);
+        
+        // Handle form submission
+        modal.querySelector('#dataRequestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            submitBtn.disabled = true;
+            
+            // Simulate processing
+            setTimeout(() => {
+                modal.style.animation = 'fadeOut 0.3s ease-out forwards';
+                
+                // Add fade out animation
+                const fadeOutStyle = document.createElement('style');
+                fadeOutStyle.textContent = `
+                    @keyframes fadeOut {
+                        from { opacity: 1; }
+                        to { opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(fadeOutStyle);
+                
+                setTimeout(() => {
+                    modal.remove();
+                    showPrivacyNotification('Your data access request has been submitted. You will receive an email with your data report within 30 days.', 'success');
+                }, 300);
+            }, 1500);
+        });
+        
+        // Close modal on cancel
+        modal.querySelector('#cancelRequest').addEventListener('click', function() {
+            modal.style.animation = 'fadeOut 0.3s ease-out forwards';
+            
+            // Add fade out animation
+            const fadeOutStyle = document.createElement('style');
+            fadeOutStyle.textContent = `
+                @keyframes fadeOut {
+                    from { opacity: 1; }
+                    to { opacity: 0; }
+                }
+            `;
+            document.head.appendChild(fadeOutStyle);
+            
+            setTimeout(() => {
+                modal.remove();
+            }, 300);
+        });
+        
+        // Close modal on background click
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.animation = 'fadeOut 0.3s ease-out forwards';
+                
+                // Add fade out animation
+                const fadeOutStyle = document.createElement('style');
+                fadeOutStyle.textContent = `
+                    @keyframes fadeOut {
+                        from { opacity: 1; }
+                        to { opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(fadeOutStyle);
+                
+                setTimeout(() => {
+                    modal.remove();
+                }, 300);
+            }
+        });
+    }
+    
+    // Show privacy notification
+    function showPrivacyNotification(message, type) {
+        // Remove any existing notification
+        const existingNotification = document.querySelector('.privacy-notification');
+        if (existingNotification) {
+            existingNotification.remove();
+        }
+        
+        // Create notification element
+        const notification = document.createElement('div');
+        notification.className = `privacy-notification notification-${type}`;
+        notification.innerHTML = `
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div style="width: 40px; height: 40px; background-color: ${type === 'success' ? 'var(--success)' : 'var(--info)'}; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">
+                    <i class="fas fa-${type === 'success' ? 'check' : 'info'}"></i>
+                </div>
+                <div>${message}</div>
+            </div>
+        `;
+        
+        notification.style.cssText = `
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-hover);
+            z-index: 1000;
+            animation: slideInUp 0.3s ease-out;
+            max-width: 400px;
+        `;
+        
+        // Add animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInUp {
+                from { transform: translateY(100px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        document.body.appendChild(notification);
+        
+        // Remove notification after 5 seconds
+        setTimeout(() => {
+            notification.style.animation = 'slideOutDown 0.3s ease-out forwards';
+            
+            // Add slide out animation
+            const slideOutStyle = document.createElement('style');
+            slideOutStyle.textContent = `
+                @keyframes slideOutDown {
+                    from { transform: translateY(0); opacity: 1; }
+                    to { transform: translateY(100px); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(slideOutStyle);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 300);
+        }, 5000);
+    }
+    
+    // Print functionality
+    const printButton = document.createElement('button');
+    printButton.innerHTML = '<i class="fas fa-print"></i> Print Policy';
+    printButton.style.cssText = `
+        position: fixed;
+        bottom: 30px;
+        left: 30px;
+        padding: 1rem 1.5rem;
+        background: linear-gradient(135deg, var(--teal) 0%, var(--cyan) 100%);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        transition: var(--transition);
+    `;
+    
+    printButton.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-5px)';
+        this.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.2)';
+    });
+    
+    printButton.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+        this.style.boxShadow = 'var(--shadow)';
+    });
+    
+    printButton.addEventListener('click', function() {
+        window.print();
+    });
+    
+    document.body.appendChild(printButton);
+    
+    // Print styles
+    const printStyles = document.createElement('style');
+    printStyles.textContent = `
+        @media print {
+            header, .privacy-sidebar, .rights-section, .contact-section, footer, button {
+                display: none !important;
+            }
+            
+            .privacy-layout {
+                display: block !important;
+                padding: 0 !important;
+            }
+            
+            .privacy-section {
+                page-break-inside: avoid;
+                margin-bottom: 2rem !important;
+                padding-bottom: 2rem !important;
+            }
+            
+            .privacy-notice, .privacy-warning {
+                border: 1px solid #ddd !important;
+                page-break-inside: avoid;
+            }
+            
+            body {
+                background: white !important;
+                font-size: 12pt !important;
+            }
+            
+            .data-table {
+                page-break-inside: avoid;
+            }
+        }
+    `;
+    document.head.appendChild(printStyles);
+});
+</script>
+</body>
+</html>

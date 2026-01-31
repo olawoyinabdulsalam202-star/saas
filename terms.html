@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service - LMS | Legal Agreement</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary: #007bff;
+    --primary-dark: #0056b3;
+    --secondary: #6c757d;
+    --light: #f8f9fa;
+    --dark: #343a40;
+    --accent: #17a2b8;
+    --success: #28a745;
+    --warning: #ffc107;
+    --danger: #dc3545;
+    --purple: #6f42c1;
+    --orange: #fd7e14;
+    --green: #20c997;
+    --indigo: #6610f2;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Styles */
+header {
+    background: linear-gradient(90deg, var(--dark) 0%, #2c3e50 100%);
+    color: white;
+    padding: 1.2rem 0;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.logo i {
+    font-size: 2rem;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0.8rem;
+    border-radius: 5px;
+    transition: var(--transition);
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.mobile-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Hero Section */
+.terms-hero {
+    padding: 4rem 0;
+    background: linear-gradient(rgba(52, 58, 64, 0.85), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    opacity: 0.9;
+}
+
+.last-updated {
+    background-color: rgba(255, 255, 255, 0.1);
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    margin-top: 1.5rem;
+}
+
+/* Terms Layout */
+.terms-layout {
+    display: flex;
+    gap: 3rem;
+    padding: 3rem 0 5rem;
+    background-color: white;
+}
+
+.terms-sidebar {
+    flex: 1;
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+
+.terms-main {
+    flex: 2;
+}
+
+/* Sidebar Navigation */
+.sidebar-widget {
+    background-color: var(--light);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+}
+
+.widget-title {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: var(--dark);
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.terms-nav {
+    list-style: none;
+}
+
+.terms-nav li {
+    margin-bottom: 0.5rem;
+}
+
+.terms-nav a {
+    display: block;
+    color: var(--dark);
+    text-decoration: none;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    transition: var(--transition);
+    border-left: 3px solid transparent;
+}
+
+.terms-nav a:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+    color: var(--primary);
+    border-left-color: var(--primary);
+    padding-left: 1.2rem;
+}
+
+.terms-nav a.active {
+    background-color: rgba(0, 123, 255, 0.1);
+    color: var(--primary);
+    border-left-color: var(--primary);
+    font-weight: 500;
+}
+
+.quick-info {
+    background: linear-gradient(135deg, var(--dark) 0%, #2c3e50 100%);
+    color: white;
+}
+
+.quick-info .widget-title {
+    color: white;
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.info-icon {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* Terms Content */
+.terms-section {
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.terms-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.section-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--dark) 0%, #2c3e50 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+
+.section-intro {
+    color: var(--secondary);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+.terms-content {
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.terms-content h3 {
+    font-size: 1.3rem;
+    margin: 2rem 0 1rem;
+    color: var(--dark);
+    padding-left: 1rem;
+    border-left: 4px solid var(--primary);
+}
+
+.terms-content h4 {
+    font-size: 1.1rem;
+    margin: 1.5rem 0 0.8rem;
+    color: var(--dark);
+}
+
+.terms-content p {
+    margin-bottom: 1.2rem;
+}
+
+.terms-content ul, .terms-content ol {
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+}
+
+.terms-content li {
+    margin-bottom: 0.8rem;
+}
+
+.terms-content ul li::marker {
+    color: var(--primary);
+}
+
+.terms-content blockquote {
+    border-left: 4px solid var(--primary);
+    padding-left: 1.5rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: var(--secondary);
+}
+
+.terms-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+}
+
+.terms-content th, .terms-content td {
+    padding: 1rem;
+    border: 1px solid #dee2e6;
+    text-align: left;
+}
+
+.terms-content th {
+    background-color: var(--light);
+    font-weight: 600;
+}
+
+.important-note {
+    background-color: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 0 8px 8px 0;
+}
+
+.important-note h4 {
+    color: #856404;
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.important-note h4 i {
+    color: #ffc107;
+}
+
+/* Acceptance Section */
+.acceptance-section {
+    background: linear-gradient(rgba(52, 58, 64, 0.03), rgba(44, 62, 80, 0.03));
+    padding: 3rem;
+    border-radius: var(--border-radius);
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.acceptance-content h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--dark);
+}
+
+.acceptance-content p {
+    margin-bottom: 2rem;
+    color: var(--secondary);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.acceptance-options {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.acceptance-btn {
+    padding: 1rem 2.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    display: inline-block;
+    border: 2px solid transparent;
+}
+
+.acceptance-btn.agree {
+    background-color: var(--primary);
+    color: white;
+}
+
+.acceptance-btn.agree:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 123, 255, 0.2);
+}
+
+.acceptance-btn.decline {
+    background-color: transparent;
+    color: var(--dark);
+    border-color: #dee2e6;
+}
+
+.acceptance-btn.decline:hover {
+    background-color: #f8f9fa;
+    transform: translateY(-3px);
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark);
+    color: white;
+    padding: 3rem 0 1.5rem;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-column h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: white;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: white;
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.social-icons a:hover {
+    background-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.terms-section {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.terms-section:nth-child(1) { animation-delay: 0.1s; }
+.terms-section:nth-child(2) { animation-delay: 0.2s; }
+.terms-section:nth-child(3) { animation-delay: 0.3s; }
+.terms-section:nth-child(4) { animation-delay: 0.4s; }
+.terms-section:nth-child(5) { animation-delay: 0.5s; }
+.terms-section:nth-child(6) { animation-delay: 0.6s; }
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .terms-layout {
+        flex-direction: column;
+    }
+    
+    .terms-sidebar {
+        position: static;
+        max-height: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .mobile-toggle {
+        display: block;
+        position: absolute;
+        top: 1.2rem;
+        right: 20px;
+    }
+    
+    nav {
+        width: 100%;
+        display: none;
+    }
+    
+    nav.active {
+        display: block;
+    }
+    
+    nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+    
+    .terms-hero {
+        padding: 3rem 0;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .terms-layout {
+        padding: 2rem 0 3rem;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .acceptance-section {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .acceptance-options {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .acceptance-btn {
+        width: 100%;
+        max-width: 300px;
+        text-align: center;
+    }
+    
+    .sidebar-widget {
+        padding: 1.5rem;
+    }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="container header-content">
+        <div class="logo">
+            <i class="fas fa-balance-scale"></i>
+            <span>LMS Legal</span>
+        </div>
+        <div class="mobile-toggle" id="mobileToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="#acceptance">Accept Terms</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="help.html">Help Center</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="terms-hero">
+        <div class="container hero-content">
+            <h1>Terms of Service</h1>
+            <p>These terms govern your use of the LMS platform. Please read them carefully before accessing or using our services.</p>
+            <div class="last-updated">
+                <i class="fas fa-calendar-alt"></i>
+                Last Updated: June 15, 2026
+            </div>
+        </div>
+    </section>
+
+    <section class="terms-layout">
+        <div class="container" style="display: flex; gap: 3rem;">
+            <div class="terms-sidebar">
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">Table of Contents</h3>
+                    <ul class="terms-nav" id="termsNav">
+                        <li><a href="#acceptance" class="active">1. Acceptance of Terms</a></li>
+                        <li><a href="#account">2. Account Registration</a></li>
+                        <li><a href="#services">3. Services Provided</a></li>
+                        <li><a href="#user-content">4. User Content</a></li>
+                        <li><a href="#payments">5. Payments & Refunds</a></li>
+                        <li><a href="#intellectual">6. Intellectual Property</a></li>
+                        <li><a href="#termination">7. Termination</a></li>
+                        <li><a href="#liability">8. Liability & Disclaimer</a></li>
+                        <li><a href="#privacy">9. Privacy & Data</a></li>
+                        <li><a href="#governing">10. Governing Law</a></li>
+                        <li><a href="#changes">11. Changes to Terms</a></li>
+                        <li><a href="#contact">12. Contact Information</a></li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-widget quick-info">
+                    <h3 class="widget-title">Quick Info</h3>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Document Type</div>
+                            <div>Terms of Service</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Effective Date</div>
+                            <div>June 15, 2026</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">User Agreement</div>
+                            <div>Required for all users</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Reading Time</div>
+                            <div>Approx. 15 minutes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="terms-main">
+                <section class="terms-section" id="acceptance">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div>
+                            <h2>1. Acceptance of Terms</h2>
+                            <p class="section-intro">By accessing or using the LMS platform, you agree to be bound by these Terms of Service.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="terms-content">
+                        <p>Welcome to LMS (the "Platform"). These Terms of Service ("Terms") constitute a legally binding agreement between you ("User", "you", or "your") and LMS Education Inc. ("LMS", "we", "us", or "our") regarding your use of our website, applications, and services (collectively, the "Services").</p>
+                        
+                        <div class="important-note">
+                            <h4><i class="fas fa-exclamation-triangle"></i> Important Notice</h4>
+                            <p>By accessing or using our Services, you acknowledge that you have read, understood, and agree to be bound by these Terms. If you do not agree to these Terms, you must not access or use our Services.</p>
+                        </div>
+                        
+                        <h3>1.1 Eligibility</h3>
+                        <p>To use our Services, you must:</p>
+                        <ul>
+                            <li>Be at least 13 years of age (or the minimum legal age in your jurisdiction)</li>
+                            <li>Have the legal capacity to enter into a binding agreement</li>
+                            <li>Not be prohibited from receiving our Services under applicable laws</li>
+                            <li>Provide accurate and complete registration information</li>
+                        </ul>
+                        
+                        <h3>1.2 Modifications to Terms</h3>
+                        <p>We reserve the right to modify these Terms at any time. We will provide notice of material changes by:</p>
+                        <ul>
+                            <li>Posting the revised Terms on our website</li>
+                            <li>Sending email notifications to registered users</li>
+                            <li>Displaying a notice within the Services</li>
+                        </ul>
+                        <p>Your continued use of the Services after such modifications constitutes your acceptance of the revised Terms.</p>
+                    </div>
+                </section>
+                
+                <section class="terms-section" id="account">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div>
+                            <h2>2. Account Registration</h2>
+                            <p class="section-intro">Requirements and responsibilities for creating and maintaining your LMS account.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="terms-content">
+                        <h3>2.1 Account Creation</h3>
+                        <p>To access certain features of our Services, you must register for an account. When creating an account, you agree to:</p>
+                        <ul>
+                            <li>Provide accurate, current, and complete information</li>
+                            <li>Maintain and promptly update your account information</li>
+                            <li>Maintain the security of your account credentials</li>
+                            <li>Accept responsibility for all activities that occur under your account</li>
+                            <li>Notify us immediately of any unauthorized access or security breach</li>
+                        </ul>
+                        
+                        <h3>2.2 Account Types</h3>
+                        <p>We offer different account types with varying features:</p>
+                        
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Account Type</th>
+                                    <th>Features</th>
+                                    <th>Requirements</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Student</strong></td>
+                                    <td>Course access, progress tracking, certifications</td>
+                                    <td>Email verification, age confirmation</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Instructor</strong></td>
+                                    <td>Course creation, student management, earnings dashboard</td>
+                                    <td>Identity verification, qualification submission</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Enterprise</strong></td>
+                                    <td>Team management, analytics, custom branding</td>
+                                    <td>Business verification, contract agreement</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <h3>2.3 Account Suspension & Termination</h3>
+                        <p>We reserve the right to suspend or terminate your account if we determine, in our sole discretion, that you have violated these Terms or applicable laws.</p>
+                    </div>
+                </section>
+                
+                <section class="terms-section" id="services">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div>
+                            <h2>3. Services Provided</h2>
+                            <p class="section-intro">Description of the educational services available on our platform.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="terms-content">
+                        <h3>3.1 Educational Content</h3>
+                        <p>LMS provides a platform for educational content including:</p>
+                        <ul>
+                            <li>Online courses and tutorials</li>
+                            <li>Interactive learning materials</li>
+                            <li>Assessment and certification programs</li>
+                            <li>Instructor-led and self-paced learning options</li>
+                            <li>Community discussion forums</li>
+                        </ul>
+                        
+                        <h3>3.2 Service Availability</h3>
+                        <p>We strive to maintain 24/7 availability of our Services but do not guarantee uninterrupted access. We may perform maintenance, updates, or improvements that temporarily affect service availability.</p>
+                        
+                        <h3>3.3 Modifications to Services</h3>
+                        <p>We reserve the right to modify, suspend, or discontinue any aspect of our Services at any time, with or without notice. We are not liable to you or any third party for any modification, suspension, or discontinuance of the Services.</p>
+                    </div>
+                </section>
+                
+                <section class="terms-section" id="user-content">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-file-upload"></i>
+                        </div>
+                        <div>
+                            <h2>4. User Content</h2>
+                            <p class="section-intro">Rights and responsibilities regarding content you upload to our platform.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="terms-content">
+                        <h3>4.1 Content Ownership</h3>
+                        <p>You retain ownership of any content you create, upload, or share on our platform ("User Content"). However, by submitting User Content, you grant LMS a worldwide, non-exclusive, royalty-free license to use, reproduce, modify, and display your User Content in connection with providing the Services.</p>
+                        
+                        <div class="important-note">
+                            <h4><i class="fas fa-lightbulb"></i> Important for Instructors</h4>
+                            <p>Instructors maintain ownership of their course content but grant LMS the license necessary to host, distribute, and promote their courses to students worldwide.</p>
+                        </div>
+                        
+                        <h3>4.2 Content Standards</h3>
+                        <p>You agree not to upload, post, or share User Content that:</p>
+                        <ul>
+                            <li>Violates any laws or regulations</li>
+                            <li>Infringes on intellectual property rights</li>
+                            <li>Contains hate speech, harassment, or threats</li>
+                            <li>Is fraudulent, misleading, or deceptive</li>
+                            <li>Contains malware, viruses, or harmful code</li>
+                            <li>Violates others' privacy or publicity rights</li>
+                        </ul>
+                        
+                        <h3>4.3 Content Moderation</h3>
+                        <p>We reserve the right to review, modify, or remove any User Content that we determine, in our sole discretion, violates these Terms or is otherwise objectionable.</p>
+                    </div>
+                </section>
+                
+                <section class="terms-section" id="payments">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div>
+                            <h2>5. Payments & Refunds</h2>
+                            <p class="section-intro">Financial terms for purchases and subscriptions on our platform.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="terms-content">
+                        <h3>5.1 Pricing & Payments</h3>
+                        <p>All prices are listed in U.S. dollars unless otherwise specified. You agree to pay all fees and charges associated with your purchases, including applicable taxes. We use third-party payment processors and do not store your full payment card information.</p>
+                        
+                        <h3>5.2 Refund Policy</h3>
+                        <p>We offer a 30-day money-back guarantee for course purchases, subject to the following conditions:</p>
+                        <ul>
+                            <li>Refund requests must be made within 30 days of purchase</li>
+                            <li>No more than 25% of course content may have been completed</li>
+                            <li>Refunds are not available for subscription renewals after 30 days</li>
+                            <li>Refunds may take 5-10 business days to process</li>
+                        </ul>
+                        
+                        <h3>5.3 Instructor Payments</h3>
+                        <p>Instructors receive a percentage of revenue generated from their courses, as detailed in our Instructor Agreement. Payments are made monthly via approved payment methods, subject to minimum payout thresholds.</p>
+                    </div>
+                </section>
+                
+                <section class="terms-section" id="intellectual">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-copyright"></i>
+                        </div>
+                        <div>
+                            <h2>6. Intellectual Property</h2>
+                            <p class="section-intro">Protection of intellectual property rights on our platform.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="terms-content">
+                        <h3>6.1 LMS Intellectual Property</h3>
+                        <p>All rights, title, and interest in and to the Services, including our website, applications, software, trademarks, logos, and proprietary technology, are owned by or licensed to LMS and are protected by intellectual property laws.</p>
+                        
+                        <h3>6.2 Limited License</h3>
+                        <p>Subject to your compliance with these Terms, we grant you a limited, non-exclusive, non-transferable, revocable license to access and use our Services for personal, non-commercial purposes.</p>
+                        
+                        <h3>6.3 Copyright Infringement</h3>
+                        <p>We respect intellectual property rights and comply with the Digital Millennium Copyright Act (DMCA). If you believe your copyright has been infringed, please contact us at <a href="mailto:copyright@lms.com">copyright@lms.com</a> with the required information specified in the DMCA.</p>
+                    </div>
+                </section>
+                
+                <div class="acceptance-section" id="contact">
+                    <div class="acceptance-content">
+                        <h3>Accept These Terms</h3>
+                        <p>By accessing or using the LMS platform, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service. If you have any questions about these Terms, please contact us before proceeding.</p>
+                        
+                        <div class="acceptance-options">
+                            <a href="#" class="acceptance-btn agree" id="agreeButton">
+                                <i class="fas fa-check-circle"></i>
+                                I Accept These Terms
+                            </a>
+                            <a href="home.html" class="acceptance-btn decline">
+                                <i class="fas fa-times-circle"></i>
+                                I Do Not Accept
+                            </a>
+                        </div>
+                        
+                        <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--secondary);">
+                            Need help understanding these terms? <a href="help.html" style="color: var(--primary);">Contact our support team</a> for clarification.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>LMS Legal</h3>
+                <p>Comprehensive legal documentation for users, instructors, and partners of the LMS educational platform.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fas fa-rss"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Legal Documents</h3>
+                <ul class="footer-links">
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">Instructor Agreement</a></li>
+                    <li><a href="#">Affiliate Terms</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="help.html">Help Center</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">Report Copyright</a></li>
+                    <li><a href="#">Report Abuse</a></li>
+                    <li><a href="#">Accessibility</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html">About LMS</a></li>
+                    <li><a href="investors.html">Investor Relations</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 LMS Education Inc. All rights reserved. | <a href="privacy.html" style="color: #aaa;">Privacy Policy</a> | <a href="terms.html" style="color: #aaa;">Terms of Service</a></p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">This is a demo page for educational purposes. LMS is a fictional company.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mainNav = document.getElementById('mainNav');
+    
+    mobileToggle.addEventListener('click', function() {
+        mainNav.classList.toggle('active');
+        const icon = mobileToggle.querySelector('i');
+        if (mainNav.classList.contains('active')) {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+        } else {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+    });
+    
+    // Terms navigation highlighting
+    const termsNav = document.getElementById('termsNav');
+    const navLinks = termsNav.querySelectorAll('a');
+    const sections = document.querySelectorAll('.terms-section');
+    
+    function highlightNavOnScroll() {
+        let currentSection = '';
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 100;
+            const sectionHeight = section.clientHeight;
+            const sectionId = section.getAttribute('id');
+            
+            if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                currentSection = sectionId;
+            }
+        });
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${currentSection}`) {
+                link.classList.add('active');
+            }
+        });
+    }
+    
+    // Smooth scrolling for navigation links
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            
+            if (targetElement) {
+                // Update active state
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Scroll to section
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // Track scroll for highlighting
+    window.addEventListener('scroll', highlightNavOnScroll);
+    
+    // Initialize highlighting
+    highlightNavOnScroll();
+    
+    // Terms agreement button
+    const agreeButton = document.getElementById('agreeButton');
+    if (agreeButton) {
+        agreeButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Show confirmation modal
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 2000;
+                animation: fadeIn 0.3s ease-out;
+            `;
+            
+            modal.innerHTML = `
+                <div style="background-color: white; padding: 2.5rem; border-radius: var(--border-radius); max-width: 500px; width: 90%; box-shadow: var(--shadow);">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: white; font-size: 2rem;">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--dark);">Terms Accepted</h3>
+                        <p style="color: var(--secondary); margin-bottom: 2rem;">Thank you for accepting our Terms of Service. You may now continue using the LMS platform.</p>
+                    </div>
+                    <div style="display: flex; gap: 1rem; justify-content: center;">
+                        <button id="continueBtn" style="padding: 1rem 2rem; background-color: var(--primary); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: var(--transition);">
+                            Continue to LMS
+                        </button>
+                        <button id="closeModal" style="padding: 1rem 2rem; background-color: transparent; color: var(--dark); border: 1px solid #dee2e6; border-radius: 8px; font-weight: 600; cursor: pointer; transition: var(--transition);">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Add animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeIn {
+                    from { opacity: 0; }
+                    to { opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            document.body.appendChild(modal);
+            
+            // Close modal on continue
+            modal.querySelector('#continueBtn').addEventListener('click', function() {
+                modal.style.animation = 'fadeOut 0.3s ease-out forwards';
+                
+                // Add fade out animation
+                const fadeOutStyle = document.createElement('style');
+                fadeOutStyle.textContent = `
+                    @keyframes fadeOut {
+                        from { opacity: 1; }
+                        to { opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(fadeOutStyle);
+                
+                setTimeout(() => {
+                    modal.remove();
+                    // In a real application, you would redirect or update user status
+                    window.location.href = 'index.html';
+                }, 300);
+            });
+            
+            // Close modal on close button
+            modal.querySelector('#closeModal').addEventListener('click', function() {
+                modal.style.animation = 'fadeOut 0.3s ease-out forwards';
+                
+                // Add fade out animation
+                const fadeOutStyle = document.createElement('style');
+                fadeOutStyle.textContent = `
+                    @keyframes fadeOut {
+                        from { opacity: 1; }
+                        to { opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(fadeOutStyle);
+                
+                setTimeout(() => {
+                    modal.remove();
+                }, 300);
+            });
+            
+            // Close modal on background click
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.animation = 'fadeOut 0.3s ease-out forwards';
+                    
+                    // Add fade out animation
+                    const fadeOutStyle = document.createElement('style');
+                    fadeOutStyle.textContent = `
+                        @keyframes fadeOut {
+                            from { opacity: 1; }
+                            to { opacity: 0; }
+                        }
+                    `;
+                    document.head.appendChild(fadeOutStyle);
+                    
+                    setTimeout(() => {
+                        modal.remove();
+                    }, 300);
+                }
+            });
+        });
+    }
+    
+    // Reading progress indicator
+    const readingProgress = document.createElement('div');
+    readingProgress.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+        z-index: 9999;
+        transition: width 0.3s ease;
+    `;
+    document.body.appendChild(readingProgress);
+    
+    function updateReadingProgress() {
+        const windowHeight = window.innerHeight;
+        const documentHeight = document.documentElement.scrollHeight - windowHeight;
+        const scrolled = window.scrollY;
+        
+        const progress = (scrolled / documentHeight) * 100;
+        readingProgress.style.width = `${progress}%`;
+    }
+    
+    window.addEventListener('scroll', updateReadingProgress);
+    updateReadingProgress();
+    
+    // Print functionality
+    const printButton = document.createElement('button');
+    printButton.innerHTML = '<i class="fas fa-print"></i> Print Terms';
+    printButton.style.cssText = `
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        padding: 1rem 1.5rem;
+        background: linear-gradient(135deg, var(--dark) 0%, #2c3e50 100%);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        transition: var(--transition);
+    `;
+    
+    printButton.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-5px)';
+        this.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.2)';
+    });
+    
+    printButton.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+        this.style.boxShadow = 'var(--shadow)';
+    });
+    
+    printButton.addEventListener('click', function() {
+        window.print();
+    });
+    
+    document.body.appendChild(printButton);
+    
+    // Print styles
+    const printStyles = document.createElement('style');
+    printStyles.textContent = `
+        @media print {
+            header, .terms-sidebar, .acceptance-section, footer, button {
+                display: none !important;
+            }
+            
+            .terms-layout {
+                display: block !important;
+                padding: 0 !important;
+            }
+            
+            .terms-section {
+                page-break-inside: avoid;
+                margin-bottom: 2rem !important;
+                padding-bottom: 2rem !important;
+            }
+            
+            .important-note {
+                border: 1px solid #ffc107 !important;
+                page-break-inside: avoid;
+            }
+            
+            body {
+                background: white !important;
+                font-size: 12pt !important;
+            }
+        }
+    `;
+    document.head.appendChild(printStyles);
+});
+</script>
+</body>
+</html>

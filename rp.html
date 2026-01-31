@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report a Problem | Support Center</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    .logo i {
+      font-size: 2.5rem;
+      margin-right: 15px;
+    }
+
+    .logo h1 {
+      font-size: 2.2rem;
+    }
+
+    .tagline {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 40px 0;
+      gap: 30px;
+    }
+
+    .problem-form {
+      flex: 1;
+      min-width: 300px;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-header {
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .form-header h2 {
+      color: #1e3c72;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-header i {
+      margin-right: 10px;
+      color: #2a5298;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #444;
+    }
+
+    .required::after {
+      content: " *";
+      color: #e74c3c;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: border 0.3s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #2a5298;
+      box-shadow: 0 0 0 2px rgba(42, 82, 152, 0.1);
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    .problem-type-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .problem-type-option {
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+    }
+
+    .problem-type-option:hover {
+      border-color: #a0c1f1;
+      background-color: #f5f9ff;
+    }
+
+    .problem-type-option.selected {
+      border-color: #2a5298;
+      background-color: #e8effd;
+    }
+
+    .problem-type-option i {
+      font-size: 1.5rem;
+      color: #2a5298;
+      margin-bottom: 8px;
+    }
+
+    .priority-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .priority-btn {
+      padding: 10px 20px;
+      border: 2px solid #e0e0e0;
+      border-radius: 50px;
+      background: white;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .priority-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .priority-low {
+      border-color: #27ae60;
+      color: #27ae60;
+    }
+
+    .priority-low.selected {
+      background-color: #27ae60;
+      color: white;
+    }
+
+    .priority-medium {
+      border-color: #f39c12;
+      color: #f39c12;
+    }
+
+    .priority-medium.selected {
+      background-color: #f39c12;
+      color: white;
+    }
+
+    .priority-high {
+      border-color: #e74c3c;
+      color: #e74c3c;
+    }
+
+    .priority-high.selected {
+      background-color: #e74c3c;
+      color: white;
+    }
+
+    .file-upload {
+      border: 2px dashed #ddd;
+      border-radius: 5px;
+      padding: 25px;
+      text-align: center;
+      cursor: pointer;
+      transition: border 0.3s;
+    }
+
+    .file-upload:hover {
+      border-color: #2a5298;
+    }
+
+    .file-upload i {
+      font-size: 2rem;
+      color: #2a5298;
+      margin-bottom: 10px;
+    }
+
+    .file-list {
+      margin-top: 15px;
+      display: none;
+    }
+
+    .file-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8f9fa;
+      padding: 10px 15px;
+      border-radius: 5px;
+      margin-bottom: 8px;
+    }
+
+    .remove-file {
+      color: #e74c3c;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: 600;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 14px rgba(42, 82, 152, 0.2);
+    }
+
+    .submit-btn:active {
+      transform: translateY(-1px);
+    }
+
+    .info-panel {
+      flex: 0 0 300px;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .info-panel h3 {
+      color: #1e3c72;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .contact-methods {
+      margin-top: 25px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .contact-item i {
+      width: 40px;
+      height: 40px;
+      background: #e8effd;
+      color: #2a5298;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+    }
+
+    .tips {
+      margin-top: 30px;
+    }
+
+    .tip-item {
+      display: flex;
+      margin-bottom: 15px;
+    }
+
+    .tip-item i {
+      color: #27ae60;
+      margin-right: 10px;
+      margin-top: 5px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      color: #666;
+      border-top: 1px solid #eee;
+    }
+
+    .confirmation {
+      display: none;
+      background: #d4edda;
+      color: #155724;
+      padding: 20px;
+      border-radius: 5px;
+      margin-top: 20px;
+      border-left: 4px solid #27ae60;
+    }
+
+    .error-message {
+      color: #e74c3c;
+      font-size: 0.9rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      main {
+        flex-direction: column;
+      }
+
+      .info-panel {
+        order: -1;
+      }
+
+      .problem-type-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">
+        <i class="fas fa-headset"></i>
+        <h1>Support Center</h1>
+      </div>
+      <p class="tagline">We're here to help! Please fill out the form below to report any issues you're experiencing,
+        and our team will get back to you as soon as possible.</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <main>
+      <div class="problem-form">
+        <div class="form-header">
+          <h2><i class="fas fa-exclamation-triangle"></i> Report a Problem</h2>
+          <p>Fill out the form below to submit your issue</p>
+        </div>
+
+        <form id="problemForm">
+          <div class="form-group">
+            <label for="name" class="required">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+            <div class="error-message" id="nameError">Please enter your name</div>
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="required">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+            <div class="error-message" id="emailError">Please enter a valid email address</div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject" class="required">Problem Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Brief description of the problem" required>
+            <div class="error-message" id="subjectError">Please enter a subject for your problem</div>
+          </div>
+
+          <div class="form-group">
+            <label class="required">Problem Type</label>
+            <div class="problem-type-options">
+              <div class="problem-type-option" data-type="technical">
+                <i class="fas fa-tools"></i>
+                <div>Technical Issue</div>
+              </div>
+              <div class="problem-type-option" data-type="billing">
+                <i class="fas fa-credit-card"></i>
+                <div>Billing Problem</div>
+              </div>
+              <div class="problem-type-option" data-type="account">
+                <i class="fas fa-user-circle"></i>
+                <div>Account Access</div>
+              </div>
+              <div class="problem-type-option" data-type="bug">
+                <i class="fas fa-bug"></i>
+                <div>Bug Report</div>
+              </div>
+              <div class="problem-type-option" data-type="feature">
+                <i class="fas fa-lightbulb"></i>
+                <div>Feature Request</div>
+              </div>
+              <div class="problem-type-option" data-type="other">
+                <i class="fas fa-question-circle"></i>
+                <div>Other</div>
+              </div>
+            </div>
+            <input type="hidden" id="problemType" name="problemType" required>
+            <div class="error-message" id="typeError">Please select a problem type</div>
+          </div>
+
+          <div class="form-group">
+            <label for="description" class="required">Problem Description</label>
+            <textarea id="description" name="description"
+              placeholder="Please provide detailed information about the problem you're experiencing. Include steps to reproduce if applicable."
+              required></textarea>
+            <div class="error-message" id="descriptionError">Please provide a description of the problem</div>
+          </div>
+
+          <div class="form-group">
+            <label>Priority Level</label>
+            <div class="priority-selector">
+              <button type="button" class="priority-btn priority-low" data-priority="low">Low</button>
+              <button type="button" class="priority-btn priority-medium selected" data-priority="medium">Medium</button>
+              <button type="button" class="priority-btn priority-high" data-priority="high">High</button>
+            </div>
+            <input type="hidden" id="priority" name="priority" value="medium">
+          </div>
+
+          <div class="form-group">
+            <label for="attachments">Attachments (Optional)</label>
+            <div class="file-upload" id="fileUpload">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <p>Click to upload files or drag and drop</p>
+              <p><small>Maximum file size: 10MB. Supported formats: JPG, PNG, PDF, DOC</small></p>
+            </div>
+            <input type="file" id="attachments" name="attachments" multiple style="display: none;"
+              accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+            <div class="file-list" id="fileList"></div>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-paper-plane"></i> Submit Problem Report
+          </button>
+
+          <div class="confirmation" id="confirmation">
+            <h3><i class="fas fa-check-circle"></i> Thank You!</h3>
+            <p>Your problem report has been submitted successfully. We've sent a confirmation to your email. Our support
+              team will review your issue and get back to you within 24-48 hours.</p>
+            <p><strong>Reference ID: #SUP-<span id="referenceId">0000</span></strong></p>
+          </div>
+        </form>
+      </div>
+
+      <div class="info-panel">
+        <h3><i class="fas fa-info-circle"></i> Before You Submit</h3>
+        <p>To help us resolve your issue faster, please ensure you've:</p>
+
+        <div class="tips">
+          <div class="tip-item">
+            <i class="fas fa-check"></i>
+            <div>Checked our <a href="#" style="color: #2a5298;">FAQ page</a> for common solutions</div>
+          </div>
+          <div class="tip-item">
+            <i class="fas fa-check"></i>
+            <div>Included specific error messages if you received any</div>
+          </div>
+          <div class="tip-item">
+            <i class="fas fa-check"></i>
+            <div>Provided steps to reproduce the problem</div>
+          </div>
+          <div class="tip-item">
+            <i class="fas fa-check"></i>
+            <div>Included screenshots if applicable</div>
+          </div>
+        </div>
+
+        <div class="contact-methods">
+          <h3><i class="fas fa-phone-alt"></i> Other Contact Methods</h3>
+
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <strong>Phone Support</strong>
+              <p>1-800-123-4567</p>
+              <p><small>Mon-Fri 9am-6pm EST</small></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <i class="fas fa-comments"></i>
+            <div>
+              <strong>Live Chat</strong>
+              <p>Available on our website</p>
+              <p><small>Mon-Fri 9am-8pm EST</small></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <strong>Email</strong>
+              <p>support@example.com</p>
+              <p><small>Response within 24 hours</small></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2023 Support Center. All rights reserved.</p>
+      <p>Average response time: 4 hours | Problem resolution rate: 94%</p>
+    </footer>
+  </div>
+
+  <script>
+    // DOM elements
+    const problemForm = document.getElementById('problemForm');
+    const fileUpload = document.getElementById('fileUpload');
+    const fileInput = document.getElementById('attachments');
+    const fileList = document.getElementById('fileList');
+    const confirmation = document.getElementById('confirmation');
+    const referenceId = document.getElementById('referenceId');
+
+    // Problem type selection
+    const problemTypeOptions = document.querySelectorAll('.problem-type-option');
+    const problemTypeInput = document.getElementById('problemType');
+
+    problemTypeOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        problemTypeOptions.forEach(opt => opt.classList.remove('selected'));
+        option.classList.add('selected');
+        problemTypeInput.value = option.getAttribute('data-type');
+        document.getElementById('typeError').style.display = 'none';
+      });
+    });
+
+    // Priority selection
+    const priorityBtns = document.querySelectorAll('.priority-btn');
+    const priorityInput = document.getElementById('priority');
+
+    priorityBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        priorityBtns.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        priorityInput.value = btn.getAttribute('data-priority');
+      });
+    });
+
+    // File upload handling
+    fileUpload.addEventListener('click', () => {
+      fileInput.click();
+    });
+
+    fileUpload.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      fileUpload.style.borderColor = '#2a5298';
+      fileUpload.style.backgroundColor = '#f5f9ff';
+    });
+
+    fileUpload.addEventListener('dragleave', () => {
+      fileUpload.style.borderColor = '#ddd';
+      fileUpload.style.backgroundColor = '';
+    });
+
+    fileUpload.addEventListener('drop', (e) => {
+      e.preventDefault();
+      fileUpload.style.borderColor = '#ddd';
+      fileUpload.style.backgroundColor = '';
+
+      if (e.dataTransfer.files.length) {
+        fileInput.files = e.dataTransfer.files;
+        updateFileList();
+      }
+    });
+
+    fileInput.addEventListener('change', updateFileList);
+
+    function updateFileList() {
+      if (fileInput.files.length > 0) {
+        fileList.innerHTML = '';
+        fileList.style.display = 'block';
+
+        Array.from(fileInput.files).forEach((file, index) => {
+          const fileItem = document.createElement('div');
+          fileItem.className = 'file-item';
+
+          const fileInfo = document.createElement('div');
+          fileInfo.innerHTML = `<strong>${file.name}</strong> <small>(${(file.size / 1024).toFixed(1)} KB)</small>`;
+
+          const removeBtn = document.createElement('button');
+          removeBtn.className = 'remove-file';
+          removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+          removeBtn.addEventListener('click', () => {
+            removeFile(index);
+          });
+
+          fileItem.appendChild(fileInfo);
+          fileItem.appendChild(removeBtn);
+          fileList.appendChild(fileItem);
+        });
+      } else {
+        fileList.style.display = 'none';
+      }
+    }
+
+    function removeFile(index) {
+      const dt = new DataTransfer();
+      const files = fileInput.files;
+
+      for (let i = 0; i < files.length; i++) {
+        if (i !== index) {
+          dt.items.add(files[i]);
+        }
+      }
+
+      fileInput.files = dt.files;
+      updateFileList();
+    }
+
+    // Form validation and submission
+    problemForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      let isValid = true;
+
+      // Validate name
+      const name = document.getElementById('name');
+      const nameError = document.getElementById('nameError');
+      if (!name.value.trim()) {
+        nameError.style.display = 'block';
+        name.style.borderColor = '#e74c3c';
+        isValid = false;
+      } else {
+        nameError.style.display = 'none';
+        name.style.borderColor = '#ddd';
+      }
+
+      // Validate email
+      const email = document.getElementById('email');
+      const emailError = document.getElementById('emailError');
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email.value.trim() || !emailRegex.test(email.value)) {
+        emailError.style.display = 'block';
+        email.style.borderColor = '#e74c3c';
+        isValid = false;
+      } else {
+        emailError.style.display = 'none';
+        email.style.borderColor = '#ddd';
+      }
+
+      // Validate subject
+      const subject = document.getElementById('subject');
+      const subjectError = document.getElementById('subjectError');
+      if (!subject.value.trim()) {
+        subjectError.style.display = 'block';
+        subject.style.borderColor = '#e74c3c';
+        isValid = false;
+      } else {
+        subjectError.style.display = 'none';
+        subject.style.borderColor = '#ddd';
+      }
+
+      // Validate problem type
+      const typeError = document.getElementById('typeError');
+      if (!problemTypeInput.value) {
+        typeError.style.display = 'block';
+        isValid = false;
+      } else {
+        typeError.style.display = 'none';
+      }
+
+      // Validate description
+      const description = document.getElementById('description');
+      const descriptionError = document.getElementById('descriptionError');
+      if (!description.value.trim()) {
+        descriptionError.style.display = 'block';
+        description.style.borderColor = '#e74c3c';
+        isValid = false;
+      } else {
+        descriptionError.style.display = 'none';
+        description.style.borderColor = '#ddd';
+      }
+
+      if (isValid) {
+        // Generate a random reference ID
+        const refId = Math.floor(1000 + Math.random() * 9000);
+        referenceId.textContent = refId;
+
+        // Show confirmation message
+        confirmation.style.display = 'block';
+        problemForm.reset();
+
+        // Reset UI elements
+        problemTypeOptions.forEach(opt => opt.classList.remove('selected'));
+        problemTypeInput.value = '';
+
+        priorityBtns.forEach(b => b.classList.remove('selected'));
+        document.querySelector('.priority-btn[data-priority="medium"]').classList.add('selected');
+        priorityInput.value = 'medium';
+
+        fileList.style.display = 'none';
+        fileInput.value = '';
+
+        // Scroll to confirmation
+        confirmation.scrollIntoView({ behavior: 'smooth' });
+
+        // In a real application, you would send the form data to a server here
+        console.log('Form submitted successfully!');
+        console.log({
+          name: name.value,
+          email: email.value,
+          subject: subject.value,
+          problemType: problemTypeInput.value,
+          description: description.value,
+          priority: priorityInput.value,
+          attachments: fileInput.files.length
+        });
+      }
+    });
+
+    // Initialize the form with some default values for demonstration
+    window.addEventListener('DOMContentLoaded', () => {
+      // Set a default problem type
+      document.querySelector('.problem-type-option[data-type="technical"]').classList.add('selected');
+      problemTypeInput.value = 'technical';
+    });
+  </script>
+</body>
+
+</html>
